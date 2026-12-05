@@ -362,7 +362,7 @@ public class HandPoser : MonoBehaviour
         }
         if (!desktopFallback)
             return;
-        if (GillaFreecam.On)
+        if (DreafulFreecam.On)
             return;
         Mouse mouse = Mouse.current;
         if (mouse != null)

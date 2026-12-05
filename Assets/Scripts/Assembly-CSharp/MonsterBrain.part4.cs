@@ -261,7 +261,7 @@ public partial class MonsterBrain : MonoBehaviour
                 {
                     head = ape.head;
                 }
-                if (!GillaBackroomsSwitch.SameSide(head.position, transform.position))
+                if (!DreafulBackroomsSwitch.SameSide(head.position, transform.position))
                     continue;
                 Target t = new Target();
                 t.head = head;
@@ -272,7 +272,7 @@ public partial class MonsterBrain : MonoBehaviour
             }
         }
         else if (!IgnoreLocal && KillCam.Local != null && !KillCam.Local.Busy && !MonsterPlayer.IsMonster
-                 && GillaBackroomsSwitch.SameSide(KillCam.Local.head.position, transform.position))
+                 && DreafulBackroomsSwitch.SameSide(KillCam.Local.head.position, transform.position))
         {
             if (localMic == null)
             {
@@ -287,11 +287,11 @@ public partial class MonsterBrain : MonoBehaviour
             targets.Add(t);
         }
 
-        foreach (GillaDummy d in GillaDummy.All)
+        foreach (DreafulDummy d in DreafulDummy.All)
         {
             if (d == null || !d.Standing || d.head == null)
                 continue;
-            if (!GillaBackroomsSwitch.SameSide(d.head.position, transform.position))
+            if (!DreafulBackroomsSwitch.SameSide(d.head.position, transform.position))
                 continue;
             Target t = new Target();
             t.head = d.head;

@@ -51,7 +51,7 @@ public partial class CosmeticTerminal : MonoBehaviour
         ButtonRect = new RectInt(404, 158, 100, 88);
         Black = new Color32(6, 6, 6, 255);
         Scan = new Color32(13, 13, 13, 255);
-        Line = GillaBoardLook.Solid;
+        Line = DreafulBoardLook.Solid;
         Dim = new Color32(96, 96, 96, 255);
         Dark = new Color32(40, 40, 40, 255);
         Bright = new Color32(255, 255, 255, 255);
@@ -59,10 +59,10 @@ public partial class CosmeticTerminal : MonoBehaviour
         Warn = new Color32(150, 150, 150, 255);
         Grey = new Color32(70, 70, 70, 255);
         Coin = new Color32(232, 232, 232, 255);
-        Plain = GillaBoardLook.Soft;
-        Picked = GillaBoardLook.White;
-        DimText = GillaBoardLook.Dim;
-        Warning = GillaBoardLook.Dim;
+        Plain = DreafulBoardLook.Soft;
+        Picked = DreafulBoardLook.White;
+        DimText = DreafulBoardLook.Dim;
+        Warning = DreafulBoardLook.Dim;
         DarkText = new Color32[] { new Color32(6, 6, 6, 255), new Color32(6, 6, 6, 255) };
     }
 
@@ -76,7 +76,7 @@ public partial class CosmeticTerminal : MonoBehaviour
     private void DrawUi()
     {
         bool ready = false;
-        GillaBoardLook.Frame(px, 512, 256, 3);
+        DreafulBoardLook.Frame(px, 512, 256, 3);
         Text(title, 10, 6, "DREAFUL-LAB", Plain, 2, false);
         Text(text, ShowRect.x + 6, ShowRect.y + 5, "CHANGER", DimText, 1, false);
         Clipped(new RectInt(10, 30, 116, 190), DrawUi_b__148_0);
@@ -293,7 +293,7 @@ public partial class CosmeticTerminal : MonoBehaviour
             ly += 10;
         }
         int bottom = Mathf.Max(top, top + boxH);
-        string name = Fit(GillaName.Current.ToUpperInvariant(), r.width - 10, 1);
+        string name = Fit(DreafulName.Current.ToUpperInvariant(), r.width - 10, 1);
         int cx = r.x + r.width / 2;
         Text(text, cx, bottom - 12, name, new Color32[] { White, White }, 1, true);
         string label;

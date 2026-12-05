@@ -170,8 +170,8 @@ PlayerSettings:
   androidMaxAspectRatio: 2.4
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Android: com.gillaredux.stripes
-    Standalone: com.gillaredux.stripes
+    Android: com.dreafulapes.game
+    Standalone: com.dreafulapes.game
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -732,14 +732,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: Gilla
+  metroPackageName: Dreaful
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: Gilla
+  metroApplicationDescription: Dreaful
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0
@@ -813,7 +813,7 @@ PlayerSettings:
   cloudProjectId: 1f770d69-5747-424b-977a-666956617418
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Gilla Redux
+  projectName: DreafulApes
   organizationId: gorillatagcreator69
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

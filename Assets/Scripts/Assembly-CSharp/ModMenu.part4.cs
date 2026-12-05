@@ -250,9 +250,9 @@ public partial class ModMenu : MonoBehaviour
     private void HideToy(bool hide)
     {
         CosmeticToy toy = null;
-        if (hide && (int)GillaToys.Held == 0)
+        if (hide && (int)DreafulToys.Held == 0)
         {
-            toy = GillaToys.Toy;
+            toy = DreafulToys.Toy;
         }
         if (hiddenToy != null)
         {
@@ -350,7 +350,7 @@ public partial class ModMenu : MonoBehaviour
     private static bool MenuButton()
     {
         bool pressed = false;
-        if (GillaDynamite.InHand(0))
+        if (DreafulDynamite.InHand(0))
         {
             return false;
         }

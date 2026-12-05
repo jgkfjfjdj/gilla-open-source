@@ -271,7 +271,7 @@ public partial class KillCam : MonoBehaviour
         {
             if (!MonsterPlayer.IsMonster)
             {
-                if (!GillaMapVote.OutOfHunt && Time.time - backAt >= NotHeldAfterBack)
+                if (!DreafulMapVote.OutOfHunt && Time.time - backAt >= NotHeldAfterBack)
                 {
                     if (!Knocked)
                     {
@@ -576,7 +576,7 @@ public partial class KillCam : MonoBehaviour
     {
         if (Local == this)
         {
-            GillaWounds.Pump();
+            DreafulWounds.Pump();
         }
         if (restoreInterp && body != null)
         {
@@ -726,7 +726,7 @@ public partial class KillCam : MonoBehaviour
         float end = hold + fadeFor + blackSeconds;
         if (end <= since)
         {
-            if (!GillaWounds.Pending || end + GoreWait <= since)
+            if (!DreafulWounds.Pending || end + GoreWait <= since)
             {
                 backAt = Time.time;
                 Heal();

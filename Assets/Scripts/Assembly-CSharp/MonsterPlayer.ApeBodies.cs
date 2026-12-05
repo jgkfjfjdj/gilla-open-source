@@ -1,4 +1,4 @@
-// Redux addition (not in the original game): apes can pick up what's left of a body.
+// DreafulApes addition (not in the original game): apes can pick up what's left of a body.
 // The original only let monsters (and owners with punches on) hold bodies and torn-off parts.
 // This runs the same grab code for an ordinary ape: grip near a body or a loose arm, leg or
 // head to hold it, let go to drop or throw it. It goes through the same RPCs as a monster's
@@ -29,8 +29,8 @@ public partial class MonsterPlayer
         gripL = !HandTaken(0) && (TestGrips < 0 ? Grip(XRNode.LeftHand) : (TestGrips & 1) != 0);
         gripR = !HandTaken(1) && (TestGrips < 0 ? Grip(XRNode.RightHand) : ((TestGrips >> 1) & 1) != 0);
         // an item within reach wins: that grip is the item's
-        if (gripL && !wasGripL && bodyOf[0] < 0 && GillaHands.Reaches(0)) gripL = false;
-        if (gripR && !wasGripR && bodyOf[1] < 0 && GillaHands.Reaches(1)) gripR = false;
+        if (gripL && !wasGripL && bodyOf[0] < 0 && DreafulHands.Reaches(0)) gripL = false;
+        if (gripR && !wasGripR && bodyOf[1] < 0 && DreafulHands.Reaches(1)) gripR = false;
 
         Vector3 l = leftFollower.position;
         Vector3 r = rightFollower.position;

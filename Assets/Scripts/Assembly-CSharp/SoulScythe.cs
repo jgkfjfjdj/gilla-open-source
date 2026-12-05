@@ -21,7 +21,7 @@ public class SoulScythe : MonoBehaviour, IToyMove
     public float cooldown = 0.7f;
     [Tooltip("Seconds between yanks, and before the same player can be yanked again.")]
     public float perPlayer = 2.5f;
-    [Tooltip("The soul's look (Gilla/SoulGhost).")]
+    [Tooltip("The soul's look (Dreaful/SoulGhost).")]
     public Material ghost;
     public AudioClip[] swishes;
     public AudioClip[] yanks;

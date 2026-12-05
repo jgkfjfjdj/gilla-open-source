@@ -16,7 +16,7 @@ public partial class ModMenu : MonoBehaviour
             toastUntil = Time.unscaledTime + 2.2f;
             return;
         }
-        if (GillaItem.All.Count >= ItemsAtMost)
+        if (DreafulItem.All.Count >= ItemsAtMost)
         {
             toast = "THAT'S PLENTY";
             toastUntil = Time.unscaledTime + 2.2f;
@@ -76,7 +76,7 @@ public partial class ModMenu : MonoBehaviour
     private void SpawnDummy()
     {
         Transform head = Head();
-        GillaDummy dummy = PutDummy(head, transform.forward, Toast);
+        DreafulDummy dummy = PutDummy(head, transform.forward, Toast);
         if (dummy != null)
         {
             toast = "DUMMY SPAWNED";
@@ -84,9 +84,9 @@ public partial class ModMenu : MonoBehaviour
         }
     }
 
-    public static GillaDummy PutDummy(Transform head, Vector3 otherwise, Action<string> say)
+    public static DreafulDummy PutDummy(Transform head, Vector3 otherwise, Action<string> say)
     {
-        GillaSpawnables spawnables = GillaSpawnables.Get();
+        DreafulSpawnables spawnables = DreafulSpawnables.Get();
         GameObject prefab = spawnables != null ? spawnables.dummy : null;
         if (prefab == null)
         {
@@ -131,23 +131,23 @@ public partial class ModMenu : MonoBehaviour
             NetworkObject spawned = runner.Spawn(netObj, new Vector3?(floor.point), new Quaternion?(rotation), null, null, (NetworkSpawnFlags)4);
             if (spawned != null)
             {
-                return spawned.GetComponent<GillaDummy>();
+                return spawned.GetComponent<DreafulDummy>();
             }
             Debug.LogError("[ModMenu] the network didn't take " + prefab.name);
             return null;
         }
         GameObject made = Instantiate<GameObject>(prefab, floor.point, rotation);
         made.name = prefab.name;
-        return made.GetComponent<GillaDummy>();
+        return made.GetComponent<DreafulDummy>();
     }
 
     private void ClearDummies()
     {
-        GillaDummy[] all = GillaDummy.All.ToArray();
+        DreafulDummy[] all = DreafulDummy.All.ToArray();
         int cleared = 0;
         for (int i = 0; i < all.Length; i++)
         {
-            GillaDummy dummy = all[i];
+            DreafulDummy dummy = all[i];
             if (dummy == null) continue;
             if (!dummy.Mine) continue;
             if (dummy.Object != null && dummy.Object.Runner && dummy.Object.Runner.Exists(dummy.Object) /* ? */)

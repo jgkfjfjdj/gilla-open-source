@@ -196,7 +196,7 @@ GameObject:
   - component: {fileID: 4492842699383957}
   - component: {fileID: 137150646884989824}
   m_Layer: 12
-  m_Name: Gilla_ArmL
+  m_Name: Dreaful_ArmL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -386,7 +386,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4722951815217645}
   m_Layer: 12
-  m_Name: Gilla
+  m_Name: Dreaful
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -487,7 +487,7 @@ GameObject:
   - component: {fileID: 4924050743934937}
   - component: {fileID: 137215879266689626}
   m_Layer: 12
-  m_Name: Gilla_Torso
+  m_Name: Dreaful_Torso
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1751,7 +1751,7 @@ GameObject:
   - component: {fileID: 4123703392571528}
   - component: {fileID: 137855482821919830}
   m_Layer: 12
-  m_Name: Gilla_Head
+  m_Name: Dreaful_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2190,7 +2190,7 @@ GameObject:
   - component: {fileID: 4880619614767448}
   - component: {fileID: 137167524263268962}
   m_Layer: 12
-  m_Name: Gilla_ArmR
+  m_Name: Dreaful_ArmR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

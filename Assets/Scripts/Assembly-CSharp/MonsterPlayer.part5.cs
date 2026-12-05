@@ -9,7 +9,7 @@ public partial class MonsterPlayer : MonoBehaviour
 {
     private void Bodies(float reach, bool grab)
     {
-        GillaCorpse corpse = null;
+        DreafulCorpse corpse = null;
         Transform link = null;
         int part = 0;
         for (int i = 0; i < 2; i++)
@@ -32,7 +32,7 @@ public partial class MonsterPlayer : MonoBehaviour
             if (bodyOf[i] >= 0) continue;
             if ((held != null && heldRight == right) || SlabIn(right)) continue;
             Transform hand = right ? rightFollower : leftFollower;
-            if (!GillaCorpse.Nearest(hand.position, reach, out corpse, out part)) continue;
+            if (!DreafulCorpse.Nearest(hand.position, reach, out corpse, out part)) continue;
 
             bool doRip = false;
             bool whole = false;
@@ -74,7 +74,7 @@ public partial class MonsterPlayer : MonoBehaviour
         {
             return;
         }
-        GillaCorpse c = GillaCorpse.Find(ripBody);
+        DreafulCorpse c = DreafulCorpse.Find(ripBody);
         if (c == null || bodyOf[ripBodyRight ? 0 : 1] != ripBody || !c.Has(ripBodyPart) || c.IsOff(ripBodyPart))
         {
             ripBody = -1;
@@ -101,7 +101,7 @@ public partial class MonsterPlayer : MonoBehaviour
         }
         else
         {
-            GillaCorpse.TearOff(PlayerRef.None, ripBodyRight, c.Id, code, inHand.Item2);
+            DreafulCorpse.TearOff(PlayerRef.None, ripBodyRight, c.Id, code, inHand.Item2);
         }
         int idx = ripBodyRight ? 1 : 0;
         bodyOf[idx] = c.Id;
@@ -126,7 +126,7 @@ public partial class MonsterPlayer : MonoBehaviour
             bool grip = awaitRight ? gripR : gripL;
             if (grip && Time.time <= awaitUntil)
             {
-                GillaCorpse c = GillaCorpse.Find(awaitBody);
+                DreafulCorpse c = DreafulCorpse.Find(awaitBody);
                 if (c == null) return;
                 if (!c.IsOff(awaitPart)) return;
                 if (!c.Has(awaitPart)) return;
@@ -148,8 +148,8 @@ public partial class MonsterPlayer : MonoBehaviour
             NetworkObject obj = you.Object;
             if (!obj.Runner) return;
             if (!obj.Runner.IsRunning /* ? */) return;
-            MethodInfo newlyAtRest = typeof(GillaCorpse).GetMethod("NewlyAtRest", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic); /* ? */
-            foreach (GillaCorpse c in GillaCorpse.All)
+            MethodInfo newlyAtRest = typeof(DreafulCorpse).GetMethod("NewlyAtRest", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic); /* ? */
+            foreach (DreafulCorpse c in DreafulCorpse.All)
             {
                 if (c == null) continue;
                 for (int i = 0; i < 4; i++)
@@ -198,7 +198,7 @@ public partial class MonsterPlayer : MonoBehaviour
         return (inv * offset, inv * thing.rotation);
     }
 
-    private void HoldBody(GillaCorpse c, int part, bool right, bool byMiddle)
+    private void HoldBody(DreafulCorpse c, int part, bool right, bool byMiddle)
     {
         float d = 0f;
         int part0 = c.IsOff(part) ? part : 0;
@@ -228,7 +228,7 @@ public partial class MonsterPlayer : MonoBehaviour
         }
         else
         {
-            GillaCorpse.HoldIt(PlayerRef.None, right, c.Id, code, pos, inHand.Item2);
+            DreafulCorpse.HoldIt(PlayerRef.None, right, c.Id, code, pos, inHand.Item2);
         }
         int me = right ? 1 : 0;
         int other = me ^ 1;
@@ -244,7 +244,7 @@ public partial class MonsterPlayer : MonoBehaviour
     private void LetGoBody(bool right, Vector3 velocity)
     {
         int idx = right ? 1 : 0;
-        GillaCorpse c = GillaCorpse.Find(bodyOf[idx]);
+        DreafulCorpse c = DreafulCorpse.Find(bodyOf[idx]);
         int part = bodyPart[idx];
         bodyOf[idx] = -1;
         if (c == null) return;
@@ -258,7 +258,7 @@ public partial class MonsterPlayer : MonoBehaviour
             local.RPC_LetGoCorpse(right, thing.position, thing.rotation, velocity, Vector3.zero);
             return;
         }
-        GillaCorpse.LetGo(PlayerRef.None, right, thing.position, thing.rotation, velocity, Vector3.zero);
+        DreafulCorpse.LetGo(PlayerRef.None, right, thing.position, thing.rotation, velocity, Vector3.zero);
     }
 
     public bool Ripping
@@ -311,14 +311,14 @@ public partial class MonsterPlayer : MonoBehaviour
         }
         if (ape == null)
         {
-            GillaDummy dummy = GillaDummy.Nearest(head.position, reach * 0.7f, out d);
+            DreafulDummy dummy = DreafulDummy.Nearest(head.position, reach * 0.7f, out d);
             if (dummy == null && gripL && !wasGripL)
             {
-                dummy = GillaDummy.Nearest(leftFollower.position, reach, out d);
+                dummy = DreafulDummy.Nearest(leftFollower.position, reach, out d);
             }
             if (dummy == null && gripR && !wasGripR)
             {
-                dummy = GillaDummy.Nearest(rightFollower.position, reach, out d);
+                dummy = DreafulDummy.Nearest(rightFollower.position, reach, out d);
             }
             if (dummy != null)
             {
@@ -361,7 +361,7 @@ public partial class MonsterPlayer : MonoBehaviour
         if (a == null) return false;
         if (a.IsLocal || a.IsMonster) return false;
         if (a.head == null) return false;
-        GillaModeRound round = GillaModeRound.Current;
+        DreafulModeRound round = DreafulModeRound.Current;
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         object drawn = typeof(NetworkApe).GetField("drawn", flags)?.GetValue(a); /* ? */
         if (drawn != null && drawn is UnityEngine.Object drawnObj ? drawnObj != null : drawn != null)
@@ -378,7 +378,7 @@ public partial class MonsterPlayer : MonoBehaviour
             return false;
         }
         object ownerVal = typeof(NetworkApe).GetField("owner", flags)?.GetValue(a); /* ? */
-        GillaCorpse c = ownerVal is int owner ? GillaCorpse.Find(owner) : null;
+        DreafulCorpse c = ownerVal is int owner ? DreafulCorpse.Find(owner) : null;
         if (c != null && c.Has(0))
         {
             return 3f <= Time.time - c.MadeAt;
@@ -437,12 +437,12 @@ public partial class MonsterPlayer : MonoBehaviour
         {
             return false;
         }
-        float nearest = GillaSkin.Nearest(body, touching);
+        float nearest = DreafulSkin.Nearest(body, touching);
         if (nearest != float.PositiveInfinity)
         {
             return nearest < touch;
         }
-        GillaWounds wounds = GillaWounds.On(body);
+        DreafulWounds wounds = DreafulWounds.On(body);
         if (wounds == null)
         {
             return false;

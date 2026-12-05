@@ -47,7 +47,7 @@ public class FallRespawn : MonoBehaviour
 		head = src.transform;
 		spawnFeet = transform.position;
 		spawnFacing = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
-		GillaTeleport.To(spawnFeet, spawnFacing);
+		DreafulTeleport.To(spawnFeet, spawnFacing);
 		Collider[] colliders = Object.FindObjectsByType<Collider>((FindObjectsInactive)1, (FindObjectsSortMode)0);
 		float lowest = float.PositiveInfinity;
 		for (int i = 0; i < colliders.Length; i++)

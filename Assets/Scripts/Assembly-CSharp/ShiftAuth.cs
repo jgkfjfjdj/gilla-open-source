@@ -1,9 +1,9 @@
-// Anti-cheat removed for the Gilla Redux test build.
+// Anti-cheat removed for the DreafulApes test build.
 // The original ShiftAuth (about 1,500 lines) logged in to the original game's auth server,
 // attested the device with a hardware key, scanned for hooks and mod loaders, locked out and
 // closed the game on a "security violation", verified other players' proofs and reported kicks.
 // None of that runs here. This file keeps only the names the rest of the game refers to.
-// The original is backed up in D:\GillaUnity\removed\anticheat.
+// The original is backed up in D:\DreafulUnity\removed\anticheat.
 using System;
 using System.Collections;
 
@@ -27,9 +27,9 @@ public static class ShiftAuth
         public FailKind Kind;
     }
 
-    public const string AppId = "gilla";
+    public const string AppId = "dreaful";
     public const string Build = "BETA";
-    public const string DevKeyPref = "Gilla.ShiftAuth.DevKey";
+    public const string DevKeyPref = "Dreaful.ShiftAuth.DevKey";
 
     public static bool IsLoggedIn;
     public static bool IsOffline = true;

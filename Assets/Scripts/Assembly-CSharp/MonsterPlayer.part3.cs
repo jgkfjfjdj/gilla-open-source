@@ -58,7 +58,7 @@ public partial class MonsterPlayer
                 NetworkApe a = held;
                 held = second;
                 second = a;
-                GillaDummy dm = heldDummy;
+                DreafulDummy dm = heldDummy;
                 heldDummy = secondDummy;
                 secondDummy = dm;
                 bool r = heldRight;
@@ -205,7 +205,7 @@ public partial class MonsterPlayer
             }
             held.RPC_Tear((byte)ripPart);
             int owner = held.Owner.PlayerId /* ? */;
-            awaitPart = GillaCorpse.Part(ripPart);
+            awaitPart = DreafulCorpse.Part(ripPart);
             awaitBody = owner;
             awaitRight = !heldRight;
             awaitUntil = Time.time + 1f;
@@ -264,7 +264,7 @@ public partial class MonsterPlayer
 
     private void GrabbingDummy(float reach)
     {
-        GillaDummy d = heldDummy;
+        DreafulDummy d = heldDummy;
         if (d == null || !d.HeldBy(You, heldRight))
         {
             heldDummy = null;
@@ -387,11 +387,11 @@ public partial class MonsterPlayer
             Transform holdHand = heldRight ? rightFollower : leftFollower;
             if (ripWhole)
             {
-                GillaPull.MineMiddle(tearing, holding, otherHand, holdHand, scale);
+                DreafulPull.MineMiddle(tearing, holding, otherHand, holdHand, scale);
             }
             else
             {
-                GillaPull.Mine(tearing, null, ripPart, holding, otherHand, holdHand, scale);
+                DreafulPull.Mine(tearing, null, ripPart, holding, otherHand, holdHand, scale);
             }
             done = true;
         }
@@ -405,14 +405,14 @@ public partial class MonsterPlayer
             {
                 return;
             }
-            GillaCorpse body = GillaCorpse.Find(ripBody);
+            DreafulCorpse body = DreafulCorpse.Find(ripBody);
             Transform holding = Holding(ripBodyRight);
             Transform a = ripBodyRight ? rightFollower : leftFollower;
             Transform b = ripBodyRight ? leftFollower : rightFollower;
-            GillaPull.Mine(null, body, (ApePart)(ripBodyPart - 1), holding, a, b, scale);
+            DreafulPull.Mine(null, body, (ApePart)(ripBodyPart - 1), holding, a, b, scale);
         }
 
-        float strain = GillaPull.MineStrain;
+        float strain = DreafulPull.MineStrain;
         if (strain < 0.05f)
         {
             return;
@@ -486,7 +486,7 @@ public partial class MonsterPlayer
         return slammed;
     }
 
-    private bool SlammingDummy(GillaDummy d)
+    private bool SlammingDummy(DreafulDummy d)
     {
         Vector3 middle = Holding(heldRight).position;
         Transform eyesAt = d.head != null ? d.head : Holding(heldRight);
@@ -540,7 +540,7 @@ public partial class MonsterPlayer
             {
                 off = Vector3.zero;
             }
-            GillaWounds wounds = GillaWounds.On(held.tearing);
+            DreafulWounds wounds = DreafulWounds.On(held.tearing);
             Vector3 at = holdHand.position + RealHand(!right) - RealHand(right) + off;
             if (!wounds.Hit(at, size * punchReach, swing, out section, out point))
             {
@@ -752,7 +752,7 @@ public partial class MonsterPlayer
             {
                 continue;
             }
-            GillaWounds wounds = GillaWounds.On(a.tearing);
+            DreafulWounds wounds = DreafulWounds.On(a.tearing);
             if ((!walled && wounds.Hit(real, reach, swing, out sec, out pt)) || wounds.Hit(drawn, reach, swing, out sec, out pt))
             {
                 section = sec;

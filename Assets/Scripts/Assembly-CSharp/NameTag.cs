@@ -218,8 +218,8 @@ public class NameTag : MonoBehaviour
 			d = (copies == null || copies.Length == 0) ? null : copies[0];
 		}
 		tag.parts = d;
-		GillaName.Changed -= NameChanged;
-		GillaName.Changed += NameChanged;
+		DreafulName.Changed -= NameChanged;
+		DreafulName.Changed += NameChanged;
 		nameChanged = true;
 		Yours = tag;
 	}
@@ -271,7 +271,7 @@ public class NameTag : MonoBehaviour
 		{
 			nameChanged = false;
 			nameFor = id;
-			SetName(GillaName.Current);
+			SetName(DreafulName.Current);
 		}
 		if (titleAt <= Time.unscaledTime)
 		{

@@ -43,7 +43,7 @@ public static class Sfx
 
     public static void Play(AudioClip[] clips, Vector3 at, float volume, float pitchMin, float pitchMax)
     {
-        if (clips == null || !GillaBackroomsSwitch.OnYourSide(at) || clips.Length == 0)
+        if (clips == null || !DreafulBackroomsSwitch.OnYourSide(at) || clips.Length == 0)
         {
             return;
         }

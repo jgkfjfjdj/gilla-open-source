@@ -24,7 +24,7 @@ public partial class NetworkApe : NetworkBehaviour
         {
             if (rig.tearing != null)
             {
-                GillaWounds.ThenAll(() => TearYou_b__294_0(part, rig) /* ? */);
+                DreafulWounds.ThenAll(() => TearYou_b__294_0(part, rig) /* ? */);
             }
         }
     }
@@ -45,7 +45,7 @@ public partial class NetworkApe : NetworkBehaviour
     public void RPC_Rip(PlayerRef by, byte seed, NetworkBool plusInRight, Quaternion rotRight, Quaternion rotLeft)
     {
         rippedAt = Time.time;
-        GillaCorpse corpse = GillaCorpse.Find(owner);
+        DreafulCorpse corpse = DreafulCorpse.Find(owner);
         if (corpse == null || !corpse.Has(0) || 2f < Time.time - corpse.MadeAt)
         {
             byte torn;
@@ -63,7 +63,7 @@ public partial class NetworkApe : NetworkBehaviour
             }
             BodyHere(torn, Vector3.zero, true);
         }
-        GillaCorpse.RipIt(by, owner, seed, plusInRight, rotRight, rotLeft, true);
+        DreafulCorpse.RipIt(by, owner, seed, plusInRight, rotRight, rotLeft, true);
         if (!HasStateAuthority)
         {
             if (ape != null)
@@ -126,7 +126,7 @@ public partial class NetworkApe : NetworkBehaviour
         {
             return;
         }
-        GillaCorpse corpse = GillaCorpse.Find(owner);
+        DreafulCorpse corpse = DreafulCorpse.Find(owner);
         if (corpse != null)
         {
             if (corpse.Has(0) && Time.time - corpse.MadeAt < 2f)
@@ -188,7 +188,7 @@ public partial class NetworkApe : NetworkBehaviour
         }
         if (cam != null && cam.BlownApart)
         {
-            int seed = GillaRip.PickSeed();
+            int seed = DreafulRip.PickSeed();
             RPC_BlownApart((byte)(coming | mask), velocity, (byte)seed);
             return;
         }
@@ -200,7 +200,7 @@ public partial class NetworkApe : NetworkBehaviour
     {
         if (3f <= Time.time - rippedAt && 3f <= Time.time - bodyHereAt)
         {
-            GillaWounds.ThenAll(() => RPC_Corpse_b__301_0(torn, velocity) /* ? */);
+            DreafulWounds.ThenAll(() => RPC_Corpse_b__301_0(torn, velocity) /* ? */);
         }
     }
 
@@ -208,11 +208,11 @@ public partial class NetworkApe : NetworkBehaviour
     {
         if (limp != null && limp.IsDown)
         {
-            GillaCorpse corpse = BodyHere(torn, limp.Going, false);
+            DreafulCorpse corpse = BodyHere(torn, limp.Going, false);
             if (corpse != null)
             {
-                object way = typeof(GillaLimp).GetField("way", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(limp) /* ? */;
-                typeof(GillaCorpse).GetMethod("FallsFlat", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(corpse, new object[] { way }) /* ? */;
+                object way = typeof(DreafulLimp).GetField("way", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(limp) /* ? */;
+                typeof(DreafulCorpse).GetMethod("FallsFlat", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(corpse, new object[] { way }) /* ? */;
             }
             limp.End(false);
         }
@@ -263,15 +263,15 @@ public partial class NetworkApe : NetworkBehaviour
                 }
                 m.Invoke(m.IsStatic ? null : this, args);
             }
-            GillaWounds.ThenAll(() => CallHelper("RPC_BlownApart_b__303_0")) /* ? */;
-            GillaWounds.ThenAll(() => CallHelper("RPC_BlownApart_b__303_1")) /* ? */;
+            DreafulWounds.ThenAll(() => CallHelper("RPC_BlownApart_b__303_0")) /* ? */;
+            DreafulWounds.ThenAll(() => CallHelper("RPC_BlownApart_b__303_1")) /* ? */;
         }
     }
 
-    private GillaCorpse BodyHere(byte torn, Vector3 velocity, bool quiet)
+    private DreafulCorpse BodyHere(byte torn, Vector3 velocity, bool quiet)
     {
-        GillaCorpse corpse = GillaCorpse.Make(tornFrom, owner, torn, velocity, quiet);
-        GillaModeRound round = GillaModeRound.Current;
+        DreafulCorpse corpse = DreafulCorpse.Make(tornFrom, owner, torn, velocity, quiet);
+        DreafulModeRound round = DreafulModeRound.Current;
         if (corpse != null)
         {
             if (round != null)
@@ -281,7 +281,7 @@ public partial class NetworkApe : NetworkBehaviour
                     return corpse;
                 }
             }
-            corpse.GoIn(GillaCorpse.OutOfHunt);
+            corpse.GoIn(DreafulCorpse.OutOfHunt);
         }
         return corpse;
     }
@@ -317,36 +317,36 @@ public partial class NetworkApe : NetworkBehaviour
 
     private void OnPartTorn(ApePart part, GameObject piece)
     {
-        GillaCorpse.Torn(tornFrom, owner, (int)part, piece);
+        DreafulCorpse.Torn(tornFrom, owner, (int)part, piece);
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_PlaceCorpse(int corpse, byte part, Vector3 at, Quaternion rot)
     {
-        GillaCorpse.Place(corpse, part, at, rot);
+        DreafulCorpse.Place(corpse, part, at, rot);
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_HoldCorpse(int corpse, byte part, NetworkBool right, Vector3 pos, Quaternion rot)
     {
-        GillaCorpse.HoldIt(ownerRef, right, corpse, part, pos, rot);
+        DreafulCorpse.HoldIt(ownerRef, right, corpse, part, pos, rot);
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_TearCorpse(int corpse, byte part, NetworkBool right, Quaternion rot)
     {
-        GillaCorpse.TearOff(ownerRef, right, corpse, part, rot);
+        DreafulCorpse.TearOff(ownerRef, right, corpse, part, rot);
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_RipCorpse(int corpse, byte seed, NetworkBool plusInRight, Quaternion rotRight, Quaternion rotLeft)
     {
-        GillaCorpse.RipIt(ownerRef, corpse, seed, plusInRight, rotRight, rotLeft, true);
+        DreafulCorpse.RipIt(ownerRef, corpse, seed, plusInRight, rotRight, rotLeft, true);
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_LetGoCorpse(NetworkBool right, Vector3 at, Quaternion rot, Vector3 velocity, Vector3 spin)
     {
-        GillaCorpse.LetGo(ownerRef, right, at, rot, velocity, spin);
+        DreafulCorpse.LetGo(ownerRef, right, at, rot, velocity, spin);
     }
 }

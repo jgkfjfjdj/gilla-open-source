@@ -1,4 +1,4 @@
-// DreafulApes: the shop's big glowing word used to spell the old name in 3D letters (ShopWordGilla,
+// DreafulApes: the shop's big glowing word used to spell the old name in 3D letters (ShopWordDreaful,
 // baked into the scene's static batch). When a scene loads this hides that word and puts the new
 // name in its place, in the same glowing letter material and on the same steel rail, made of the
 // game's own 5x7 pixel letters (PixelFont) pushed out into blocks, on two lines so it fits the
@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 
 public static class DreafulApesSign
 {
-    private const string OldWord = "ShopWordGilla";
+    private const string OldWord = "ShopWordDreaful";
     private const string NewName = "DreafulApes_ShopWord";
     private static readonly string[] Lines = { "DREAFUL", "APES" };
 

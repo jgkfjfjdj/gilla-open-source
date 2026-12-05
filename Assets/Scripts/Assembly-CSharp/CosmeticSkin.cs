@@ -13,9 +13,9 @@ public class CosmeticSkin : MonoBehaviour
 	public Material blood;
 	[Tooltip("Only the body pieces whose names have one of these in them (Torso, Arm, Head); none: every piece.")]
 	public string[] pieces = new string[0];
-	[Tooltip("A suit worn over the body, as Lethal Ape Redux's VIP suit: a mesh over each body piece it covers (made from that piece: the same bones), drawn on it in Suit Material. The fur under it stays as it is.")]
+	[Tooltip("A suit worn over the body, as the VIP suit: a mesh over each body piece it covers (made from that piece: the same bones), drawn on it in Suit Material. The fur under it stays as it is.")]
 	public Mesh[] suitMeshes = new Mesh[0];
-	[Tooltip("Which body piece each suit mesh goes over (its renderer's name: Gilla_Torso, Gilla_ArmL...).")]
+	[Tooltip("Which body piece each suit mesh goes over (its renderer's name: Dreaful_Torso, Dreaful_ArmL...).")]
 	public string[] suitPieces = new string[0];
 	public Material suitMaterial;
 	[Tooltip("Worn with the suit over the torso piece, bent with it on its bones (its weights the suit's own where it lies): the VIP's jacket front, its first part in Suit Material (the lapels), its second in Suit Cloth (the shirt, its collar, the buttons, the pocket square). Not on your first-person body (your eyes are inside the suit's neck), nor on a body left behind.")]

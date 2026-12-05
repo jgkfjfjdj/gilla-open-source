@@ -353,7 +353,7 @@ public class MonsterDirector : MonoBehaviour
         if (!lookedForArea)
         {
             lookedForArea = true;
-            haveArea = GillaPlaces.AreaNamed("the base", out baseArea);
+            haveArea = DreafulPlaces.AreaNamed("the base", out baseArea);
             if (haveArea)
             {
                 baseArea.Expand(10f);

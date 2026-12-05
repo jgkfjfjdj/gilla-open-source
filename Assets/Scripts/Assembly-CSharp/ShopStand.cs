@@ -17,7 +17,7 @@ public class ShopStand : MonoBehaviour
     public string sells;
     [Tooltip("Or a whole bundle, by its name (the OG pack's, the VIP's, a tube's): its price, every piece of it worn when it's bought. One for real money shows what comes with it and COMING SOON, and has no orb, till that's set up.")]
     public string bundle;
-    [Header("Parts (GillaSetup.Shop builds them)")]
+    [Header("Parts (DreafulSetup.Shop builds them)")]
     [Tooltip("The screen: a quad, its front -Z, scaled to the screen's size.")]
     public Renderer screen;
     [Tooltip("The orb you drag, and where its track starts and ends (in the screen's frame, unscaled: TrackFrame).")]
@@ -46,14 +46,14 @@ public class ShopStand : MonoBehaviour
     private const int H = 128;
     private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
     private static readonly Color32 Black = new Color32(6, 6, 6, 255);
-    private static readonly Color32 Line = GillaBoardLook.Solid;
+    private static readonly Color32 Line = DreafulBoardLook.Solid;
     private static readonly Color32 Dim = new Color32(96, 96, 96, 255);
     private static readonly Color32 Bright = new Color32(255, 255, 255, 255);
     private static readonly Color32 Coin = new Color32(232, 232, 232, 255);
     private static readonly Color32 White = new Color32(255, 255, 255, 255);
-    private static readonly Color32[] Plain = GillaBoardLook.Soft;
-    private static readonly Color32[] Picked = GillaBoardLook.White;
-    private static readonly Color32[] Warning = GillaBoardLook.Dim;
+    private static readonly Color32[] Plain = DreafulBoardLook.Soft;
+    private static readonly Color32[] Picked = DreafulBoardLook.White;
+    private static readonly Color32[] Warning = DreafulBoardLook.Dim;
     private byte id;
     private GameObject item;
     private Texture2D tex;
@@ -421,7 +421,7 @@ public class ShopStand : MonoBehaviour
                 messageBad = true;
                 dirty = true;
                 message = 2f;
-                GillaToast.NotEnough(h, e.price);
+                DreafulToast.NotEnough(h, e.price);
                 Play(errorSound, 0.8f);
                 return;
             }
@@ -451,7 +451,7 @@ public class ShopStand : MonoBehaviour
                 messageBad = true;
                 dirty = true;
                 message = 2f;
-                GillaToast.NotEnough(h, coins);
+                DreafulToast.NotEnough(h, coins);
                 Play(errorSound, 0.8f);
                 return;
             }
@@ -462,7 +462,7 @@ public class ShopStand : MonoBehaviour
             what = b.label;
             message = 2f;
         }
-        GillaToast.Bought(h, what, coins);
+        DreafulToast.Bought(h, what, coins);
         Play(buySound, 0.9f);
         Play(coinSound, 0.7f);
         Play(sparkleSound, 0.5f);
@@ -530,8 +530,8 @@ public class ShopStand : MonoBehaviour
     private void Draw()
     {
         dirty = false;
-        GillaBoardLook.Clear(px, 256, 128);
-        GillaBoardLook.Frame(px, 256, 128, 3);
+        DreafulBoardLook.Clear(px, 256, 128);
+        DreafulBoardLook.Frame(px, 256, 128, 3);
         CosmeticCatalog.Entry e = CosmeticCatalog.Of(id);
         CosmeticCatalog.Bundle b = Bundle;
         if (b != null || e != null)

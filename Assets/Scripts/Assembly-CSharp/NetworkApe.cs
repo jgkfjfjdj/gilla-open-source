@@ -41,8 +41,8 @@ public partial class NetworkApe : NetworkBehaviour
     private int appliedTorn = -1;
     private byte tornHere;
     private float tornHereAt;
-    internal GillaHeldApe drawn;
-    private GillaLimp limp;
+    internal DreafulHeldApe drawn;
+    private DreafulLimp limp;
     private int appliedMonster;
     private long appliedCos = -1;
     private CosmeticWearer wearer;
@@ -78,7 +78,7 @@ public partial class NetworkApe : NetworkBehaviour
     private AudioSource voiceOut;
     private bool mutedHere;
     public static readonly List<NetworkApe> All = new List<NetworkApe>();
-    private static GillaGoreAssets gore;
+    private static DreafulGoreAssets gore;
     private float squashedAt = -10f;
     private static byte tearsComing;
     private static readonly HashSet<string> proofsYes = new HashSet<string>();
@@ -138,7 +138,7 @@ public partial class NetworkApe : NetworkBehaviour
 
     private static void CallChunks(Vector3 at, Vector3 dir, Mesh mesh, Material mat, int count, float min, float max, float speed, float spread)
     {
-        var m = typeof(GillaWounds).GetMethod("Chunks", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic,
+        var m = typeof(DreafulWounds).GetMethod("Chunks", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic,
             null, new Type[] { typeof(Vector3), typeof(Vector3), typeof(Mesh), typeof(Material), typeof(int), typeof(float), typeof(float), typeof(float), typeof(float) }, null);
         if (m != null) m.Invoke(null, new object[] { at, dir, mesh, mat, count, min, max, speed, spread }); /* ? */
     }
@@ -213,7 +213,7 @@ public partial class NetworkApe : NetworkBehaviour
             shape.radius = 0.07f;
             ps2.Play();
 
-            GillaGoreAssets g = Gore; /* ? */ // was Blood.Gore
+            DreafulGoreAssets g = Gore; /* ? */ // was Blood.Gore
             if (g == null) return;
             if (g.chunk == null) return;
             CallChunks(at, dir, g.chunk, g.chunkMaterial, Mathf.RoundToInt(amount * 26f), 0.009f, 0.034f, 1.35f, 60f); /* ? */
@@ -224,7 +224,7 @@ public partial class NetworkApe : NetworkBehaviour
 
     private static void CrushGore_b__293_1(Vector3 at)
     {
-        GillaSplatter.Around(at, 2f, null);
+        DreafulSplatter.Around(at, 2f, null);
     }
 
     private static void TearYou_b__294_0(ApePart part, NetworkBootstrap rig)
@@ -264,7 +264,7 @@ public partial class NetworkApe : NetworkBehaviour
 
     private void RPC_BlownApart_b__303_1(byte seed)
     {
-        GillaCorpse.RipSoon(owner, seed);
+        DreafulCorpse.RipSoon(owner, seed);
     }
 
     private IEnumerator VerifyProof(string player, string session, string sig, string account, string nick, string room)

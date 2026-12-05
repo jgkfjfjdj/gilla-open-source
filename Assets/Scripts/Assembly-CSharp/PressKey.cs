@@ -98,7 +98,7 @@ public class PressKey : MonoBehaviour
 			Press(hand);
 		}
 		touching = hand >= 0;
-		if (!XRSettings.isDeviceActive && !GillaFreecam.On && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Camera.main != null)
+		if (!XRSettings.isDeviceActive && !DreafulFreecam.On && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Camera.main != null)
 		{
 			Camera cam = Camera.main;
 			Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -232,7 +232,7 @@ public class PressKey : MonoBehaviour
 			voice.maxDistance = 20f;
 		}
 		voice.transform.position = at;
-		GillaSounds sounds = GillaSounds.Get();
+		DreafulSounds sounds = DreafulSounds.Get();
 		if (sounds != null)
 		{
 			AudioClip[] clips = sounds.keyPresses;

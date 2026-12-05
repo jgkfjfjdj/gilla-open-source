@@ -1,6 +1,6 @@
 // Desktop controls for testing without a headset.
 // The original build had a small editor-only rig here (WASD slid the player around at a fixed
-// height). This Redux version replaces it with Roblox-style keyboard and mouse movement.
+// height). This DreafulApes version replaces it with Roblox-style keyboard and mouse movement.
 // It only runs on PC (editor, Windows, Mac, Linux) and only when no headset is active;
 // on the Quest it switches itself off and the VR arm-swing locomotion is untouched.
 using UnityEngine;
@@ -107,7 +107,7 @@ public class DesktopTestRig : MonoBehaviour
     private void Update()
     {
         if (!active || head == null) return;
-        if (GillaFreecam.On) { wish = Vector3.zero; return; }
+        if (DreafulFreecam.On) { wish = Vector3.zero; return; }
         // While the game has hold of you (grabbed, being killed, dead, respawning) the kill
         // camera owns the head, hands and body: keyboard and mouse stand down until it lets go.
         if (Held) { wish = Vector3.zero; jumpQueued = false; return; }
@@ -154,8 +154,8 @@ public class DesktopTestRig : MonoBehaviour
         bool gl = click || Key(UnityEngine.InputSystem.Key.Z, KeyCode.Z);
         bool gr = click || Key(UnityEngine.InputSystem.Key.C, KeyCode.C);
         MonsterPlayer.TestGrips = (gl ? 1 : 0) | (gr ? 2 : 0);
-        GillaSticks.DeskOn = true;
-        GillaSticks.DeskLeft = Vector2.ClampMagnitude(new Vector2(h, v), 1f);
+        DreafulSticks.DeskOn = true;
+        DreafulSticks.DeskLeft = Vector2.ClampMagnitude(new Vector2(h, v), 1f);
 
         Quaternion flat = Quaternion.Euler(0f, yaw, 0f);
         Vector3 dir = Vector3.ClampMagnitude(flat * new Vector3(h, 0f, v), 1f);

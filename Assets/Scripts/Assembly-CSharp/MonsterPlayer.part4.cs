@@ -1,5 +1,5 @@
 // Reconstructed from the IL2CPP build (decompiled, not the original source).
-// NOTE: CS0122 errors on NetworkApe.drawn/owner/ownerRef, GillaCorpse.PlusX() and GillaDummy.hits
+// NOTE: CS0122 errors on NetworkApe.drawn/owner/ownerRef, DreafulCorpse.PlusX() and DreafulDummy.hits
 // cannot be fixed from this file; those members must be made internal/public in their own files.
 using System;
 using System.Collections.Generic;
@@ -90,7 +90,7 @@ public partial class MonsterPlayer : MonoBehaviour
                 deadBody[i] = -1;
                 continue;
             }
-            GillaCorpse corpse = GillaCorpse.Find(deadBody[i]);
+            DreafulCorpse corpse = DreafulCorpse.Find(deadBody[i]);
             if (corpse != null && corpse.Has(0) && !corpse.IsHalf && deadSince[i] <= corpse.MadeAt)
             {
                 HoldBody(corpse, 0, i == 1, false);
@@ -105,13 +105,13 @@ public partial class MonsterPlayer : MonoBehaviour
         NetworkApe local = NetworkApe.Local;
         Vector3 r = rightFollower.position;
         Vector3 l = leftFollower.position;
-        GillaWounds wounds = GillaWounds.On(held.tearing);
+        DreafulWounds wounds = DreafulWounds.On(held.tearing);
         Vector3 plusX = wounds.PlusX();
         Quaternion rot = held.tearing.transform.rotation;
         NetworkApe ape = held;
         PlayerRef by = local != null ? local.ownerRef : PlayerRef.None;
         float dot = Vector3.Dot(r - l, plusX);
-        int seed = GillaRip.PickSeed();
+        int seed = DreafulRip.PickSeed();
         NetworkBool plusInRight = dot > 0f;
         Quaternion rotRight = rot * Quaternion.Inverse(rightFollower.rotation);
         Quaternion rotLeft = rot * Quaternion.Inverse(leftFollower.rotation);
@@ -130,8 +130,8 @@ public partial class MonsterPlayer : MonoBehaviour
         for (int i = 0; i < 2; i++)
         {
             bool first = i == 0;
-            int half = GillaCorpse.HalfId(id, first != plusInRight ? 1 : -1);
-            if (GillaCorpse.Find(half) == null)
+            int half = DreafulCorpse.HalfId(id, first != plusInRight ? 1 : -1);
+            if (DreafulCorpse.Find(half) == null)
             {
                 half = -1;
             }
@@ -140,12 +140,12 @@ public partial class MonsterPlayer : MonoBehaviour
         }
     }
 
-    private void RipBody(GillaCorpse body)
+    private void RipBody(DreafulCorpse body)
     {
         Vector3 r = rightFollower.position;
         Vector3 l = leftFollower.position;
         Vector3 plusX = body.PlusX();
-        int seed = GillaRip.PickSeed();
+        int seed = DreafulRip.PickSeed();
         Quaternion rot = body.transform.rotation;
         Quaternion rotRight = rot * Quaternion.Inverse(rightFollower.rotation);
         Quaternion rotLeft = rot * Quaternion.Inverse(leftFollower.rotation);
@@ -158,7 +158,7 @@ public partial class MonsterPlayer : MonoBehaviour
         }
         else
         {
-            GillaCorpse.RipIt(PlayerRef.None, id, (byte)seed, dot > 0f, rotRight, rotLeft, true);
+            DreafulCorpse.RipIt(PlayerRef.None, id, (byte)seed, dot > 0f, rotRight, rotLeft, true);
         }
         HalvesInHands(id, dot > 0f);
     }
@@ -247,7 +247,7 @@ public partial class MonsterPlayer : MonoBehaviour
         NetworkApe a = held;
         held = second;
         second = a;
-        GillaDummy d = heldDummy;
+        DreafulDummy d = heldDummy;
         heldDummy = secondDummy;
         secondDummy = d;
         bool r = heldRight;
@@ -302,7 +302,7 @@ public partial class MonsterPlayer : MonoBehaviour
             }
             if (grip)
             {
-                GillaDummy d = heldDummy;
+                DreafulDummy d = heldDummy;
                 Vector3 handPos = Holding(heldRight).position;
                 Transform target = d.head != null ? d.head : Holding(heldRight);
                 RaycastHit hit;
@@ -397,7 +397,7 @@ public partial class MonsterPlayer : MonoBehaviour
                 return;
             }
         }
-        GillaDummy d = GillaDummy.Nearest(point, reach, out dist);
+        DreafulDummy d = DreafulDummy.Nearest(point, reach, out dist);
         if (d == null)
         {
             return;
@@ -427,7 +427,7 @@ public partial class MonsterPlayer : MonoBehaviour
 
     private void HoldingDummy(float reach)
     {
-        GillaDummy d = heldDummy;
+        DreafulDummy d = heldDummy;
         if (d == null || !d.HeldBy(You, heldRight))
         {
             heldDummy = null;
@@ -524,7 +524,7 @@ public partial class MonsterPlayer : MonoBehaviour
         }
     }
 
-    private bool PunchingDummy(GillaDummy d)
+    private bool PunchingDummy(DreafulDummy d)
     {
         float scale = transform.localScale.x;
         bool right = heldRight;
@@ -554,7 +554,7 @@ public partial class MonsterPlayer : MonoBehaviour
             {
                 fistOff = Vector3.zero;
             }
-            GillaWounds wounds = GillaWounds.On(d.tearing);
+            DreafulWounds wounds = DreafulWounds.On(d.tearing);
             Vector3 at = holdHand.position + RealHand(!right) - RealHand(right) + fistOff;
             if (!wounds.Hit(at, scale * punchReach, s, out var part, out var point))
             {
@@ -578,23 +578,23 @@ public partial class MonsterPlayer : MonoBehaviour
         return false;
     }
 
-    private void DummyDied(GillaDummy d)
+    private void DummyDied(DreafulDummy d)
     {
         ExpectBody(d.BodyId, heldRight);
         heldDummy = null;
         ripping = false;
     }
 
-    private void RipDummy(GillaDummy d)
+    private void RipDummy(DreafulDummy d)
     {
         int id = d.BodyId;
         Vector3 r = rightFollower.position;
         Vector3 l = leftFollower.position;
-        GillaWounds wounds = GillaWounds.On(d.tearing);
+        DreafulWounds wounds = DreafulWounds.On(d.tearing);
         Vector3 plusX = wounds.PlusX();
         Quaternion rot = d.tearing.transform.rotation;
         PlayerRef by = You;
-        int seed = GillaRip.PickSeed();
+        int seed = DreafulRip.PickSeed();
         Quaternion rotRight = rot * Quaternion.Inverse(rightFollower.rotation);
         bool plusInRight = Vector3.Dot(r - l, plusX) > 0f;
         Quaternion rotLeft = rot * Quaternion.Inverse(leftFollower.rotation);

@@ -1,6 +1,6 @@
 // Reconstructed from the IL2CPP build (decompiled, not the original source).
-// NOTE: GillaWounds.World, NearestSkin, Later and the (string, Vector3) OnBody overload must be made
-// internal/public in GillaWounds; those CS0122/CS7036 errors cannot be fixed from this file.
+// NOTE: DreafulWounds.World, NearestSkin, Later and the (string, Vector3) OnBody overload must be made
+// internal/public in DreafulWounds; those CS0122/CS7036 errors cannot be fixed from this file.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -296,7 +296,7 @@ public partial class MonsterWounds : MonoBehaviour
             ArmComesOff(a, false);
             return;
         }
-        GillaWounds.Later(() => ArmComesOff(a, true) /* ? */);
+        DreafulWounds.Later(() => ArmComesOff(a, true) /* ? */);
     }
 
     private void ArmComesOff(MonsterGore.Arm a, bool loud)
@@ -339,13 +339,13 @@ public partial class MonsterWounds : MonoBehaviour
         t.position = p;
         Blood.Spray(t, dir, mat, bleedSeconds, gushDroplets, bleedPulses, 1f);
         Destroy(t.gameObject, bleedSeconds + 2f);
-        GillaSplatter.Around(p, 0.9f, x /* ? */);
+        DreafulSplatter.Around(p, 0.9f, x /* ? */);
         if (thrown == null)
         {
             return;
         }
         Transform tt = thrown.transform;
-        GillaStrands.Between(parent, tt, p, outWay, Vector3.zero, across, a.radius * perUnit * 1.3f, 15, 0f);
+        DreafulStrands.Between(parent, tt, p, outWay, Vector3.zero, across, a.radius * perUnit * 1.3f, 15, 0f);
     }
 
     private static Dismemberment Tearing()
@@ -461,7 +461,7 @@ public partial class MonsterWounds : MonoBehaviour
             at.position = wounds.World(a.upper, a.cut);
             Blood.Spray(at, -outWay, mat, 2f, 45, 3, 1f);
         }
-        GillaDoor.OutOfSlabs(go.transform, renderer.bounds, body);
+        DreafulDoor.OutOfSlabs(go.transform, renderer.bounds, body);
         return go;
     }
 
@@ -471,7 +471,7 @@ public partial class MonsterWounds : MonoBehaviour
         {
             return;
         }
-        GillaWounds.Later(Died_b__105_0 /* ? */);
+        DreafulWounds.Later(Died_b__105_0 /* ? */);
     }
 
     public float StepLoud()

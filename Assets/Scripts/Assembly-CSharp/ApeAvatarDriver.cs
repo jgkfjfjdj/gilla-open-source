@@ -45,7 +45,7 @@ public class ApeAvatarDriver : MonoBehaviour
     [Range(0, 1)]
     public float forearmTwist = 0.6f;
     [Header("Hands")]
-    [Tooltip("Size of the hands against the rest of the ape, scaled at the wrist. The setup pass sets it so the hand is a real one's size (GillaSetup.HandLength): at the model's Gorilla Tag size they were far too big.")]
+    [Tooltip("Size of the hands against the rest of the ape, scaled at the wrist. The setup pass sets it so the hand is a real one's size (DreafulSetup.HandLength): at the model's Gorilla Tag size they were far too big.")]
     public float handScale = 1f;
     [Tooltip("How far a straightened finger points from the controller's grip axis, degrees. The grip pose the controllers report runs through your closed fist, along the handle; on every Quest controller a straightened finger (OpenXR's palm and aim poses) points 60 degrees round from it, toward the front of the controller.")]
     public float handPitch = 60f;

@@ -27,10 +27,10 @@ public partial class MonsterBrain : MonoBehaviour
         public PlayerRef player;
         public bool local;
         public float voice;
-        public GillaDummy dummy;
+        public DreafulDummy dummy;
     }
 
-    [Header("Parts (set by Gilla > Monsters > Build Monster Prefabs)")]
+    [Header("Parts (set by Dreaful > Monsters > Build Monster Prefabs)")]
     public Animator animator;
     [Tooltip("Where the victim's head is held during the Kill clip (the rig's 'grab' bone).")]
     public Transform grabSocket;
@@ -90,7 +90,7 @@ public partial class MonsterBrain : MonoBehaviour
     public AudioClip chaseLoop;
     public float chaseLoopVolume = 1f;
     [Header("Hurt (dynamite)")]
-    [Tooltip("How much harm kills it (the user, 2026-11-04: the monsters \"have a lot more health, so they won't take as much damage\"): a stick of dynamite does GillaBlast.monsterDamage at its heart, less further off.")]
+    [Tooltip("How much harm kills it (the user, 2026-11-04: the monsters \"have a lot more health, so they won't take as much damage\"): a stick of dynamite does DreafulBlast.monsterDamage at its heart, less further off.")]
     public float health = 400f;
     [Tooltip("Seconds it reels after a blast: stopped where it is, shoved back.")]
     public float staggerSeconds = 1.1f;
@@ -106,9 +106,9 @@ public partial class MonsterBrain : MonoBehaviour
     public float breakStand = 0.35f;
     [Tooltip("Where it stands to pry: its feet this far from the door's face (m; Blender lethal_anim PRY_D x 1.8).")]
     public float pryStand = 0.61f;
-    [Tooltip("Its Pry clip, from where it plays from (its first blow on the door; s): when the door gives (GillaDoor.Pry starts it up its slow pried way: lethal_anim PRY_LIFT), and when it lets go of it at the top and runs on through (PRY_LET_GO).")]
+    [Tooltip("Its Pry clip, from where it plays from (its first blow on the door; s): when the door gives (DreafulDoor.Pry starts it up its slow pried way: lethal_anim PRY_LIFT), and when it lets go of it at the top and runs on through (PRY_LET_GO).")]
     public float pryLiftSeconds = 1.53f;
-    [Tooltip("Its Pry clip, from where it plays from (its first blow on the door; s): when the door gives (GillaDoor.Pry starts it up its slow pried way: lethal_anim PRY_LIFT), and when it lets go of it at the top and runs on through (PRY_LET_GO).")]
+    [Tooltip("Its Pry clip, from where it plays from (its first blow on the door; s): when the door gives (DreafulDoor.Pry starts it up its slow pried way: lethal_anim PRY_LIFT), and when it lets go of it at the top and runs on through (PRY_LET_GO).")]
     public float pryDoneSeconds = 5.67f;
     [Header("Climbing")]
     [Tooltip("How fast it goes up a climbable wall (m/s).")]
@@ -235,7 +235,7 @@ public partial class MonsterBrain : MonoBehaviour
     public MonsterWounds Hurt { get; private set; }
     public float SnareLeft { get; private set; }
     public float ClimbPitch { get; private set; }
-    public GillaDoor PryDoor { get; private set; }
+    public DreafulDoor PryDoor { get; private set; }
     public bool Prying { get; private set; }
     public bool Puppet { get; set; }
     public float AnimSpeed { get; private set; }
@@ -326,7 +326,7 @@ public partial class MonsterBrain : MonoBehaviour
             return;
         }
         AudioSource src = voice;
-        src.mute = !GillaBackroomsSwitch.OnYourSide(transform.position);
+        src.mute = !DreafulBackroomsSwitch.OnYourSide(transform.position);
         bool loud = Chasing && (!Frozen || Puppet);
         float target = loud ? chaseLoopVolume : 0f;
         float rate = loud ? 0.25f : 1.2f;
@@ -377,13 +377,13 @@ public partial class MonsterBrain : MonoBehaviour
         All.Remove(this);
         if (livesBelow)
         {
-            GillaBackroomsSwitch.ForMonster = false;
+            DreafulBackroomsSwitch.ForMonster = false;
         }
     }
 
     private bool Asleep()
     {
-        GillaBackroomsSwitch sw = GillaBackroomsSwitch.Instance;
+        DreafulBackroomsSwitch sw = DreafulBackroomsSwitch.Instance;
         if (sw == null)
         {
             return false;
@@ -403,7 +403,7 @@ public partial class MonsterBrain : MonoBehaviour
                     break;
                 }
             }
-            GillaBackroomsSwitch.ForMonster = found;
+            DreafulBackroomsSwitch.ForMonster = found;
         }
         bool allOn = sw.AllOn;
         bool sleep = !allOn;

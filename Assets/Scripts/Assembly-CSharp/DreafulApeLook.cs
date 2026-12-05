@@ -1,4 +1,4 @@
-// DreafulApes: the player character's own look, so a DreafulApe is never mistaken for the old Gilla ape.
+// DreafulApes: the player character's own look, so a DreafulApe is never mistaken for the original ape it was built from.
 // It keeps the ape's rig, mesh, animation, dismemberment and collision exactly as they were and adds,
 // at run time, a pair of curled bone horns on the head and a ridge of spikes down the back, built
 // from the body's own skinned meshes (read in the mesh's bind pose, so they fit any ape size) and

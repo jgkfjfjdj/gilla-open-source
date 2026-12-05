@@ -97,7 +97,7 @@ public class MonsterDread : MonoBehaviour
 			foreach (MonsterBrain brain in MonsterBrain.All)
 			{
 				if (brain != null && brain.isActiveAndEnabled
-					&& GillaBackroomsSwitch.SameSide(brain.transform.position, transform.position))
+					&& DreafulBackroomsSwitch.SameSide(brain.transform.position, transform.position))
 				{
 					float d = Vector3.Distance(brain.transform.position, transform.position);
 					nearest = System.Math.Min(d, nearest);

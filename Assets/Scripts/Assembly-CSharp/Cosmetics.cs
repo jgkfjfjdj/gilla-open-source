@@ -82,7 +82,7 @@ public static class Cosmetics
 		worn[(int)slot] = id;
 		PlayerPrefs.SetInt(Key(slot), id);
 		PlayerPrefs.Save();
-		GillaCloud.ProfileChanged();
+		DreafulCloud.ProfileChanged();
 	}
 
 	public static void Adopt(string[] names)
@@ -107,7 +107,7 @@ public static class Cosmetics
 
 	private static string Key(CosmeticSlot slot)
 	{
-		return "Gilla.Cosmetic." + slot.ToString();
+		return "Dreaful.Cosmetic." + slot.ToString();
 	}
 
 	private static void Load()

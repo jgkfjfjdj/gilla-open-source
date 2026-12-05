@@ -26,25 +26,25 @@ public partial class MonsterWounds : MonoBehaviour
         {
             Blood.Burst(at, Vector3.up + transform.forward * 0.3f, tearing.bloodMaterial, 0.9f);
         }
-        GillaGoreAssets assets = Resources.Load<GillaGoreAssets>("GillaGore");
+        DreafulGoreAssets assets = Resources.Load<DreafulGoreAssets>("DreafulGore");
         if (assets != null)
         {
             const BindingFlags any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
             AudioClip[] clips = null;
-            FieldInfo clipsField = typeof(GillaGoreAssets).GetField("deathClips", any); /* ? */
+            FieldInfo clipsField = typeof(DreafulGoreAssets).GetField("deathClips", any); /* ? */
             if (clipsField != null)
             {
                 clips = clipsField.GetValue(assets) as AudioClip[];
             }
             else
             {
-                PropertyInfo clipsProp = typeof(GillaGoreAssets).GetProperty("deathClips", any); /* ? */
+                PropertyInfo clipsProp = typeof(DreafulGoreAssets).GetProperty("deathClips", any); /* ? */
                 if (clipsProp != null)
                 {
                     clips = clipsProp.GetValue(assets) as AudioClip[];
                 }
             }
-            bool onSide = GillaBackroomsSwitch.OnYourSide(at);
+            bool onSide = DreafulBackroomsSwitch.OnYourSide(at);
             if (clips != null && onSide && clips.Length != 0)
             {
                 AudioClip clip = clips[UnityEngine.Random.Range(0, clips.Length)];

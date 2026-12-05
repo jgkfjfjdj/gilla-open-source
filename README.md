@@ -1,22 +1,16 @@
 <p align="center">
-  <img src=".github/stripes-banner-v2.png" alt="Claudes Plan" width="100%">
-</p>
-
-<p align="center">
-  <a href="https://github.com/stripesvr/Gilla-Open-Source/stargazers"><img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/stars.svg" alt="Stars" height="68"></a>
-  <a href="https://github.com/stripesvr/Gilla-Open-Source/forks"><img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/forks.svg" alt="Forks" height="68"></a>
-  <img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/views.svg" alt="Views" height="68">
+  <img src=".github/dreafulapes-banner.png" alt="DreafulApes" width="100%">
 </p>
 
 # DreafulApes
 
-DreafulApes is a VR monster-horror ape game for Quest and PC, built on the Gilla open-source project and rebranded with its own player character.
+DreafulApes is a VR monster-horror ape game for Quest and PC.
 
 ## $\color{#FF6A1C}{\textsf{Project Summary}}$
 
 - $\color{#FF6A1C}{\textsf{The DreafulApe}}$, a violet ape with curled bone horns and a spiked back ridge
 - $\color{#FF6A1C}{\textsf{Monsters}}$ that hunt, grab and tear players apart, and you can play as one
-- $\color{#FF6A1C}{\textsf{Game modes}}$, including Be The Monster and Don't Splash
+- $\color{#FF6A1C}{\textsf{Game modes}}$, including Be The Monster (in the Bloodworks and the Pale Halls) and Don't Splash (in the blood pools)
 - $\color{#FF6A1C}{\textsf{Gold{,} bolts and torn-off body parts}}$ you can grab and throw
 - $\color{#FF6A1C}{\textsf{Doors}}$ that crush your arms off
 - $\color{#FF6A1C}{\textsf{A shop}}$ with colours, cosmetics and a size menu
@@ -58,3 +52,7 @@ The private keys and backend aren't included. To play online, add your own free 
 ## $\color{#FF6A1C}{\textsf{Notes}}$
 
 This is a hobby project, so it's not perfect. Some textures and shaders are approximations of the original, and some systems are still rough. Bug reports, fixes and ideas are welcome.
+
+## $\color{#FF6A1C}{\textsf{Credits}}$
+
+Based on an earlier open-source VR ape game project.

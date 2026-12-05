@@ -26,7 +26,7 @@ public partial class TornArm : MonoBehaviour
         {
             return;
         }
-        Transform hand = (Transform)typeof(GillaCorpse).GetMethod("Hand", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).Invoke(null, new object[] { heldBy, heldRight }) /* ? */;
+        Transform hand = (Transform)typeof(DreafulCorpse).GetMethod("Hand", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).Invoke(null, new object[] { heldBy, heldRight }) /* ? */;
         if (hand == null)
         {
             return;
@@ -77,7 +77,7 @@ public partial class TornArm : MonoBehaviour
         {
             return;
         }
-        Transform hand = (Transform)typeof(GillaCorpse).GetMethod("Hand", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).Invoke(null, new object[] { heldBy, heldRight }) /* ? */;
+        Transform hand = (Transform)typeof(DreafulCorpse).GetMethod("Hand", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).Invoke(null, new object[] { heldBy, heldRight }) /* ? */;
         if (hand == null)
         {
             return;

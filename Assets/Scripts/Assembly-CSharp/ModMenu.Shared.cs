@@ -1,4 +1,4 @@
-// Redux: lets other panels (the jukebox's music panel) use the mod menu's own look.
+// DreafulApes: lets other panels (the jukebox's music panel) use the mod menu's own look.
 using UnityEngine;
 
 public partial class ModMenu

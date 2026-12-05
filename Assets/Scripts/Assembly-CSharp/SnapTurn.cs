@@ -25,9 +25,9 @@ public class SnapTurn : MonoBehaviour
 		}
 		else
 		{
-			x = GillaSticks.Read(XRNode.RightHand, 0f).x;
+			x = DreafulSticks.Read(XRNode.RightHand, 0f).x;
 		}
-		int mode = GillaTurn.Mode;
+		int mode = DreafulTurn.Mode;
 		if (mode == 1)
 		{
 			float dz = smoothDeadzone;
@@ -35,7 +35,7 @@ public class SnapTurn : MonoBehaviour
 			float over = Mathf.Abs(x) - dz;
 			if (0f < over)
 			{
-				float degPerSec = GillaTurn.DegreesPerSecond;
+				float degPerSec = DreafulTurn.DegreesPerSecond;
 				float dt = Time.deltaTime;
 				float signed = 0f <= x ? over : -over;
 				player.Turn(signed / (1f - dz) * degPerSec * dt);
@@ -46,7 +46,7 @@ public class SnapTurn : MonoBehaviour
 		{
 			if (!latched && deadzone < Mathf.Abs(x))
 			{
-				int angle = GillaTurn.SnapAngle;
+				int angle = DreafulTurn.SnapAngle;
 				player.Turn(0f <= x ? (float)angle : -(float)angle);
 				latched = true;
 				return;

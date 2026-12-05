@@ -108,12 +108,12 @@ public partial class CosmeticWearer : MonoBehaviour
 
     private Material Unwounded(Material m)
     {
-        GillaWounds wounds = null;
+        DreafulWounds wounds = null;
         if (body != null)
         {
-            if (body.TryGetComponent<GillaWounds>(out wounds))
+            if (body.TryGetComponent<DreafulWounds>(out wounds))
             {
-                MethodInfo method = typeof(GillaWounds).GetMethod("Unwounded", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[] { typeof(Material) }, null); /* ? */
+                MethodInfo method = typeof(DreafulWounds).GetMethod("Unwounded", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[] { typeof(Material) }, null); /* ? */
                 if (method != null)
                 {
                     m = (Material)method.Invoke(wounds, new object[] { m }); /* ? */

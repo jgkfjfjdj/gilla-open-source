@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Dreaful_PoolWater2
+  m_Shader: {fileID: 4800000, guid: 113208123588a654899b80f0c4d59cb0, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _FoamTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NoiseTex:
+        m_Texture: {fileID: 2800000, guid: 284bcf794edc6cf48865464fa54bf1d3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _AlphaDown: 0.66
+      _AlphaFar: 0.97
+      _BandAt: 0.62
+      _Cell: 0.125
+      _DotSize: 2
+      _FoamRange: 2.4
+      _ShadeAt: 1.15
+      _WhiteAt: 0.24
+    m_Colors:
+      _Band: {r: 0.736, g: 0.414, b: 0.6486, a: 1}
+      _Bright: {r: 0.8188, g: 0.7544, b: 0.92, a: 1}
+      _Deep: {r: 0.4232, g: 0.0736, b: 0.4416, a: 1}
+      _Dots: {r: 0.7636, g: 0.46, b: 0.8464, a: 1}
+      _Foam: {r: 0.92, g: 0.8924, b: 0.897, a: 1}
+      _FoamRect: {r: 0.92, g: 0.46, b: 0, a: 1}
+      _Lines: {r: 0.8096, g: 0.506, b: 0.805, a: 1}
+      _Patches: {r: 0, g: 0.2392, b: 0.6624, a: 0}
+      _Tiers: {r: 0.966, g: 0.253, b: 0.184, a: 1.75}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

@@ -2,7 +2,7 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Gilla/Monster Catalog")]
+[CreateAssetMenu(menuName = "Dreaful/Monster Catalog")]
 public class MonsterCatalog : ScriptableObject
 {
     [Serializable]

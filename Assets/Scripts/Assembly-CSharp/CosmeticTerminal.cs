@@ -22,7 +22,7 @@ public partial class CosmeticTerminal : MonoBehaviour
         public RectInt place;
     }
 
-    [Header("Parts (GillaSetup.Shop builds them)")]
+    [Header("Parts (DreafulSetup.Shop builds them)")]
     [Tooltip("The screen: a quad, its front -Z, scaled to the screen's size.")]
     public Renderer screen;
     [Tooltip("In the screen's place and turn, unscaled: the 3D tiles go under it.")]
@@ -33,9 +33,9 @@ public partial class CosmeticTerminal : MonoBehaviour
     public ParticleSystem buyCoins;
     [Tooltip("The points that poke it (the first-person ape's index fingertips), left then right.")]
     public Transform[] fingertips;
-    [Tooltip("Assets/Gilla/Fonts: the title's (PixelOperatorHB8), everything else's (GillaLCD).")]
+    [Tooltip("Assets/Dreaful/Fonts: the title's (PixelOperatorHB8), everything else's (DreafulLCD).")]
     public TextAsset titleFont;
-    [Tooltip("Assets/Gilla/Fonts: the title's (PixelOperatorHB8), everything else's (GillaLCD).")]
+    [Tooltip("Assets/Dreaful/Fonts: the title's (PixelOperatorHB8), everything else's (DreafulLCD).")]
     public TextAsset textFont;
     [Tooltip("The tiles' wire boxes, and the brighter one for the one picked (unlit).")]
     public Material wire;
@@ -83,7 +83,7 @@ public partial class CosmeticTerminal : MonoBehaviour
     private static readonly RectInt ButtonRect = new RectInt(404, 158, 100, 88);
     private static readonly Color32 Black = new Color32(6, 6, 6, 255);
     private static readonly Color32 Scan = new Color32(13, 13, 13, 255);
-    private static readonly Color32 Line = GillaBoardLook.Solid;
+    private static readonly Color32 Line = DreafulBoardLook.Solid;
     private static readonly Color32 Dim = new Color32(96, 96, 96, 255);
     private static readonly Color32 Dark = new Color32(40, 40, 40, 255);
     private static readonly Color32 Bright = new Color32(255, 255, 255, 255);
@@ -91,10 +91,10 @@ public partial class CosmeticTerminal : MonoBehaviour
     private static readonly Color32 Warn = new Color32(150, 150, 150, 255);
     private static readonly Color32 Grey = new Color32(70, 70, 70, 255);
     private static readonly Color32 Coin = new Color32(232, 232, 232, 255);
-    private static readonly Color32[] Plain = GillaBoardLook.Soft;
-    private static readonly Color32[] Picked = GillaBoardLook.White;
-    private static readonly Color32[] DimText = GillaBoardLook.Dim;
-    private static readonly Color32[] Warning = GillaBoardLook.Dim;
+    private static readonly Color32[] Plain = DreafulBoardLook.Soft;
+    private static readonly Color32[] Picked = DreafulBoardLook.White;
+    private static readonly Color32[] DimText = DreafulBoardLook.Dim;
+    private static readonly Color32[] Warning = DreafulBoardLook.Dim;
     private static readonly Color32[] DarkText = new[] { new Color32(6, 6, 6, 255), new Color32(6, 6, 6, 255) };
     private const float GlideRate = 12f;
     private Texture2D tex;
@@ -168,7 +168,7 @@ public partial class CosmeticTerminal : MonoBehaviour
         Texture2D t = new Texture2D(512, 256, TextureFormat.RGBA32, true);
         t.filterMode = FilterMode.Point;
         t.wrapMode = TextureWrapMode.Clamp;
-        t.name = "GillaLab";
+        t.name = "DreafulLab";
         t.hideFlags = HideFlags.DontSave;
         tex = t;
         px = new Color32[131072];
@@ -184,7 +184,7 @@ public partial class CosmeticTerminal : MonoBehaviour
         Texture2D t = new Texture2D(512, 256, TextureFormat.RGBA32, true);
         t.filterMode = FilterMode.Point;
         t.wrapMode = TextureWrapMode.Clamp;
-        t.name = "GillaLab";
+        t.name = "DreafulLab";
         tex = t;
         px = new Color32[131072];
         title = titleFont != null ? new ScreenFont(titleFont.text) : null;
@@ -695,7 +695,7 @@ public partial class CosmeticTerminal : MonoBehaviour
             if (prev != id)
             {
                 picked = id;
-                GillaQuests.Report(GillaQuests.Stat.TryOn, 1);
+                DreafulQuests.Report(DreafulQuests.Stat.TryOn, 1);
             }
             for (int i = 0; i < tiles.Length; i++)
             {
@@ -715,7 +715,7 @@ public partial class CosmeticTerminal : MonoBehaviour
             if (prev != i)
             {
                 pickedBundle = i;
-                GillaQuests.Report(GillaQuests.Stat.TryOn, 1);
+                DreafulQuests.Report(DreafulQuests.Stat.TryOn, 1);
             }
             for (int k = 0; k < tiles.Length; k++)
             {

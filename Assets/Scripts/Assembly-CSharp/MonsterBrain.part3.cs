@@ -391,7 +391,7 @@ public partial class MonsterBrain
             if (Physics.Raycast(pos + up * 0.4f, dir, out hit, 7f, Solid, QueryTriggerInteraction.Ignore)
                 && 0.8f <= hit.distance && Mathf.Abs(hit.normal.y) <= 0.2f)
             {
-                if (hit.collider.GetComponentInParent<GillaDoor>() != null) continue;
+                if (hit.collider.GetComponentInParent<DreafulDoor>() != null) continue;
                 Vector3 off = hit.point + hit.normal * 0.35f;
                 if (Physics.Raycast(off, Vector3.up, lurkHeight + 0.6f, Solid, QueryTriggerInteraction.Ignore)) continue;
                 Vector3 n = hit.normal;

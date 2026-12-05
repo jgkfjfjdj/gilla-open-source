@@ -72,7 +72,7 @@ public partial class KillCam : MonoBehaviour
             handsOk = !locomotion.leftHandDisabled && !locomotion.rightHandDisabled;
         else
             handsOk = true;
-        GillaWounds.FinishAll();
+        DreafulWounds.FinishAll();
         if (dismember != null)
             dismember.ResetAll();
         if (!handsOk)
@@ -135,8 +135,8 @@ public partial class KillCam : MonoBehaviour
         Player player = Player.Instance;
         if (player == null) return;
         if (player.headCollider == null) return;
-        GillaPlaces.Prepare(pos);
-        GillaBackroomsSwitch.Prepare(pos);
+        DreafulPlaces.Prepare(pos);
+        DreafulBackroomsSwitch.Prepare(pos);
         Transform rig = player.transform;
         Transform headT = player.headCollider.transform;
         RaycastHit hit;
@@ -171,7 +171,7 @@ public partial class KillCam : MonoBehaviour
 
     private static Transform ModeLobby()
     {
-        string name = GillaPlaces.CurrentName ?? "";
+        string name = DreafulPlaces.CurrentName ?? "";
         NetworkBootstrap.Lobby kind = NetworkBootstrap.Instance != null ? NetworkBootstrap.Instance.Kind : NetworkBootstrap.Lobby.Regular;
         bool monster;
         if (name.StartsWith("BE THE MONSTER"))
@@ -187,13 +187,13 @@ public partial class KillCam : MonoBehaviour
             notSplash = name.Length != 0 || kind != NetworkBootstrap.Lobby.Splash;
         if (monster)
         {
-            if (GillaMapVote.Instance != null && GillaMapVote.Instance.lobby != null)
-                return GillaMapVote.Instance.lobby;
+            if (DreafulMapVote.Instance != null && DreafulMapVote.Instance.lobby != null)
+                return DreafulMapVote.Instance.lobby;
         }
         if (notSplash) return null;
-        if (GillaSplashLobby.Current == null) return null;
-        if (GillaSplashLobby.Current.lobby == null) return null;
-        return GillaSplashLobby.Current.lobby;
+        if (DreafulSplashLobby.Current == null) return null;
+        if (DreafulSplashLobby.Current.lobby == null) return null;
+        return DreafulSplashLobby.Current.lobby;
     }
 
     private void Home(Transform back)
@@ -213,8 +213,8 @@ public partial class KillCam : MonoBehaviour
         Player player = Player.Instance;
         if (player == null) return;
         if (player.headCollider == null) return;
-        GillaPlaces.Prepare(pos);
-        GillaBackroomsSwitch.Prepare(pos);
+        DreafulPlaces.Prepare(pos);
+        DreafulBackroomsSwitch.Prepare(pos);
         Transform rig = player.transform;
         Transform headT = player.headCollider.transform;
         RaycastHit hit;

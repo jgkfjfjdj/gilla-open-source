@@ -124,7 +124,7 @@ public partial class ModMenu : MonoBehaviour
             Setting(p, "FLY SPEED", BuildPages_b__147_67, BuildPages_b__147_68);
             Action(p, "TURN EVERYTHING OFF", BuildPages_b__147_69, null);
 
-            AdminPages();   // Redux: players, ban, grant and debug pages (ModMenu.Admin.cs)
+            AdminPages();   // DreafulApes: players, ban, grant and debug pages (ModMenu.Admin.cs)
 
             List<Page> split = new List<Page>();
             foreach (Page src in pages)

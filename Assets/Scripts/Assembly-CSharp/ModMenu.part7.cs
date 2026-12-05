@@ -111,8 +111,8 @@ public partial class ModMenu : MonoBehaviour
         {
             Coins.Add(coins);
             Coins.AddBoltsHere(bolts);
-            GillaLevel.Add(xp);
-            GillaCloud.OwnerGave(coins, bolts, xp);
+            DreafulLevel.Add(xp);
+            DreafulCloud.OwnerGave(coins, bolts, xp);
             if (coins >= 1)
             {
                 msg = "+" + coins.ToString("N0") + " COINS";
@@ -208,7 +208,7 @@ public partial class ModMenu : MonoBehaviour
     private void OpenAllDoors()
     {
         int opened = 0;
-        foreach (GillaDoor door in new List<GillaDoor>(Object.FindObjectsByType<GillaDoor>(FindObjectsSortMode.None)) /* ? */)
+        foreach (DreafulDoor door in new List<DreafulDoor>(Object.FindObjectsByType<DreafulDoor>(FindObjectsSortMode.None)) /* ? */)
         {
             if (door != null && !door.IsOpen && !door.Busy)
             {
@@ -241,10 +241,10 @@ public partial class ModMenu : MonoBehaviour
             savedFog = RenderSettings.fog;
             savedSun = RenderSettings.sun;
             stilled.Clear();
-            GillaAtmosphere[] atmospheres = Object.FindObjectsByType<GillaAtmosphere>(FindObjectsSortMode.None);
+            DreafulAtmosphere[] atmospheres = Object.FindObjectsByType<DreafulAtmosphere>(FindObjectsSortMode.None);
             for (int i = 0; i < atmospheres.Length; i++)
             {
-                GillaAtmosphere a = atmospheres[i];
+                DreafulAtmosphere a = atmospheres[i];
                 if (a.enabled)
                 {
                     a.enabled = false;
@@ -276,7 +276,7 @@ public partial class ModMenu : MonoBehaviour
                 Object.Destroy(lamp.gameObject);
             }
             lamp = null;
-            foreach (GillaAtmosphere a in stilled)
+            foreach (DreafulAtmosphere a in stilled)
             {
                 if (a != null)
                 {

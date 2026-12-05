@@ -293,7 +293,7 @@ public partial class MonsterPlayer : MonoBehaviour
             }
             if (entry.grabs)
             {
-                GillaRip.MakeOneMore();
+                DreafulRip.MakeOneMore();
             }
             Hands(dt);
             return;
@@ -307,7 +307,7 @@ public partial class MonsterPlayer : MonoBehaviour
         {
             if (!(MenuPunches && notHere))
             {
-                ApeBodies();   // Redux: an ape can hold bodies and torn-off parts (MonsterPlayer.ApeBodies.cs)
+                ApeBodies();   // DreafulApes: an ape can hold bodies and torn-off parts (MonsterPlayer.ApeBodies.cs)
                 return;
             }
             ApeLetGo();
@@ -373,7 +373,7 @@ public partial class MonsterPlayer : MonoBehaviour
                     {
                         if (heldDummy == null && !HasSecond)
                         {
-                            return !GillaMapVote.HuntingApes;
+                            return !DreafulMapVote.HuntingApes;
                         }
                     }
                 }
@@ -475,12 +475,12 @@ public partial class MonsterPlayer : MonoBehaviour
     {
         gripL = TestGrips < 0 ? Grip(XRNode.LeftHand) : (TestGrips & 1) != 0;
         gripR = TestGrips < 0 ? Grip(XRNode.RightHand) : ((TestGrips >> 1) & 1) != 0;
-        if (GillaHands.Holding(0) != null || (gripL && !wasGripL && GillaHands.Reaches(0)))
+        if (DreafulHands.Holding(0) != null || (gripL && !wasGripL && DreafulHands.Reaches(0)))
         {
             gripL = false;
             armLostAt[0] = Time.time;
         }
-        if (GillaHands.Holding(1) != null || (gripR && !wasGripR && GillaHands.Reaches(1)))
+        if (DreafulHands.Holding(1) != null || (gripR && !wasGripR && DreafulHands.Reaches(1)))
         {
             gripR = false;
             armLostAt[1] = Time.time;
@@ -551,7 +551,7 @@ public partial class MonsterPlayer : MonoBehaviour
             gripR = false;
         }
         FollowHands(dt);
-        GillaRip.MakeOneMore();
+        DreafulRip.MakeOneMore();
         Grabbing(grabRadius * Mathf.Max(transform.localScale.x, 0.4f));
         ShowPull();
         AwaitTorn();
@@ -601,11 +601,11 @@ public partial class MonsterPlayer : MonoBehaviour
                 return true;
             }
         }
-        if (GillaHands.Holding(i) != null)
+        if (DreafulHands.Holding(i) != null)
         {
             return true;
         }
-        return GillaToys.HeldIn(i);
+        return DreafulToys.HeldIn(i);
     }
 
     private void ApeLetGo()

@@ -28,17 +28,17 @@ public partial class MonsterPlayer : MonoBehaviour
     public float squashReach = 0.25f;
     [Tooltip("The fastest you can throw a door (m/s).")]
     public float maxDoorThrow = 8f;
-    private GillaDoor slabDoor;
+    private DreafulDoor slabDoor;
     private bool slabRight;
     private Matrix4x4 slabWas;
     private bool slabWasSet;
-    private GillaDoor slabThrown;
+    private DreafulDoor slabThrown;
     private float slabThrownTill;
     private readonly Dictionary<int, float> squashed = new Dictionary<int, float>();
     public static bool OwnerPunches;
     public static bool MenuPunches;
     public const float MenuShoveEvery = 2;
-    [Header("The rig (set by GillaSetup / Gilla > Monsters > Add Map Monsters To Open Scene)")]
+    [Header("The rig (set by DreafulSetup / Dreaful > Monsters > Add Map Monsters To Open Scene)")]
     public Player locomotion;
     public Rigidbody body;
     public Transform head;
@@ -55,7 +55,7 @@ public partial class MonsterPlayer : MonoBehaviour
     public float apeReach = 0.6f;
     [Tooltip("How close a hand must be to a player's head to pick them up, or to a part to grab it (m, at Skull3's size).")]
     public float grabRadius = 0.45f;
-    [Tooltip("How close the hand you see must be to the skin you see of someone, to pick them up (m, at your size): on them (GillaSkin). A new name: grabTouch, 0.12 m off the body's shapes (GillaWounds' capsules), tested with a point a hand's length out from the palm, went 2026-11-09.")]
+    [Tooltip("How close the hand you see must be to the skin you see of someone, to pick them up (m, at your size): on them (DreafulSkin). A new name: grabTouch, 0.12 m off the body's shapes (DreafulWounds' capsules), tested with a point a hand's length out from the palm, went 2026-11-09.")]
     public float skinTouch = 0.07f;
     [Tooltip("A grip that's just closed still takes hold of whoever the hand comes onto, this long after (s): it needn't close the very frame it gets there.")]
     public float graspFor = 0.25f;
@@ -149,11 +149,11 @@ public partial class MonsterPlayer : MonoBehaviour
     private readonly int[] deadBody = new[] { -1, -1 };
     private readonly float[] deadSince = new float[2];
     private NetworkApe held;
-    private GillaDummy heldDummy;
+    private DreafulDummy heldDummy;
     private bool heldRight;
     private float heldSince;
     private NetworkApe second;
-    private GillaDummy secondDummy;
+    private DreafulDummy secondDummy;
     private bool secondRight;
     private float secondSince;
     private ApePart ripPart;
@@ -227,9 +227,9 @@ public partial class MonsterPlayer : MonoBehaviour
         if (m != null) m.Invoke(d, args);
     }
 
-    private static GillaDoor[] AllDoors() /* ? */
+    private static DreafulDoor[] AllDoors() /* ? */
     {
-        return UnityEngine.Object.FindObjectsByType<GillaDoor>(FindObjectsSortMode.None);
+        return UnityEngine.Object.FindObjectsByType<DreafulDoor>(FindObjectsSortMode.None);
     }
 
     private void DropBoth_b__0(Vector3 velocity)
@@ -260,7 +260,7 @@ public partial class MonsterPlayer : MonoBehaviour
             if (Local != null && Walled(Local.head.position, point))
                 return;
             float away;
-            GillaDummy d = GillaDummy.Nearest(point, reach, out away);
+            DreafulDummy d = DreafulDummy.Nearest(point, reach, out away);
             if (d == null) return;
             Vector3 hand = Holding(right).position;
             if (!OnBody(d.tearing, null, null, touching, skinTouch * Mathf.Max(transform.localScale.x, 0.4f)))
@@ -304,7 +304,7 @@ public partial class MonsterPlayer : MonoBehaviour
     {
         if (!IsMonster) return false;
         float reach = punchReach * size;
-        foreach (GillaDoor d in AllDoors()) /* ? */
+        foreach (DreafulDoor d in AllDoors()) /* ? */
         {
             if (d == null) continue;
             if (!d.modeMap || d.Blown) continue;
@@ -338,10 +338,10 @@ public partial class MonsterPlayer : MonoBehaviour
             if (wasGrip || !grip) continue;
             if (bodyOf[i] >= 0) continue;
             Transform follower = right ? rightFollower : leftFollower;
-            GillaCorpse corpse;
+            DreafulCorpse corpse;
             int part;
-            if (GillaCorpse.Nearest(follower.position, reach, out corpse, out part)) continue;
-            GillaDoor door = NearestLoose(follower.position, reach);
+            if (DreafulCorpse.Nearest(follower.position, reach, out corpse, out part)) continue;
+            DreafulDoor door = NearestLoose(follower.position, reach);
             if (door == null) continue;
             Transform loose = door.Loose;
             Quaternion inv = Quaternion.Inverse(follower.rotation);
@@ -366,10 +366,10 @@ public partial class MonsterPlayer : MonoBehaviour
         }
     }
 
-    private static GillaDoor NearestLoose(Vector3 at, float reach)
+    private static DreafulDoor NearestLoose(Vector3 at, float reach)
     {
-        GillaDoor best = null;
-        foreach (GillaDoor d in AllDoors()) /* ? */
+        DreafulDoor best = null;
+        foreach (DreafulDoor d in AllDoors()) /* ? */
         {
             if (d == null) continue;
             if (!d.modeMap || d.HeldNow) continue;
@@ -411,7 +411,7 @@ public partial class MonsterPlayer : MonoBehaviour
 
     private void LetGoSlab(Vector3 velocity)
     {
-        GillaDoor d = slabDoor;
+        DreafulDoor d = slabDoor;
         slabDoor = null;
         if (d == null) return;
         if (d.Loose == null) return;
@@ -430,7 +430,7 @@ public partial class MonsterPlayer : MonoBehaviour
         slabThrownTill = Time.time + 3f;
     }
 
-    private void Squashing(GillaDoor d, bool inHand)
+    private void Squashing(DreafulDoor d, bool inHand)
     {
         SquashingScope s = new SquashingScope();
         s.inHand = inHand;
@@ -472,10 +472,10 @@ public partial class MonsterPlayer : MonoBehaviour
             Buzz(XRNode.LeftHand, 1f, 0.3f);
             Buzz(XRNode.RightHand, 1f, 0.3f);
         }
-        GillaDummy[] dummies = GillaDummy.All.ToArray();
+        DreafulDummy[] dummies = DreafulDummy.All.ToArray();
         for (int i = 0; i < dummies.Length; i++)
         {
-            GillaDummy dm = dummies[i];
+            DreafulDummy dm = dummies[i];
             if (dm == null) continue;
             if (!dm.Alive || !dm.Mine) continue;
             if (dm.head == null || dm.tearing == null) continue;
@@ -484,7 +484,7 @@ public partial class MonsterPlayer : MonoBehaviour
                 if (!Squashing_Meets(dm.Middle, out way, ref s)) continue;
             }
             NetworkApe.Crushed(dm.head.position, way);
-            GillaBlast.CrushDummy(dm, dm.head.position + Vector3.up * 0.3f, way * 2.5f + Vector3.up);
+            DreafulBlast.CrushDummy(dm, dm.head.position + Vector3.up * 0.3f, way * 2.5f + Vector3.up);
             Buzz(XRNode.LeftHand, 1f, 0.3f);
             Buzz(XRNode.RightHand, 1f, 0.3f);
         }
@@ -517,7 +517,7 @@ public partial class MonsterPlayer : MonoBehaviour
 
     private void TellSlabsAtRest(NetworkApe you)
     {
-        foreach (GillaDoor d in AllDoors()) /* ? */
+        foreach (DreafulDoor d in AllDoors()) /* ? */
         {
             if (d != null && d.modeMap)
             {
@@ -614,7 +614,7 @@ public partial class MonsterPlayer : MonoBehaviour
         {
             Dismemberment b = copies[i];
             if (b != null && b.spawnPieces)
-                GillaRip.Prepare(b);
+                DreafulRip.Prepare(b);
         }
     }
 

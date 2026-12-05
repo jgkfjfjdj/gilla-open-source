@@ -153,7 +153,7 @@ public partial class TornArm : MonoBehaviour
         arm.hingeOnFore = hinge.axis;
 
         CharacterJoint j = arm.links[2].gameObject.AddComponent<CharacterJoint>();
-        typeof(GillaCorpse).GetMethod("Swing", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)
+        typeof(DreafulCorpse).GetMethod("Swing", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)
             .Invoke(null, new object[] { j, arm.bodies[1], 50f, 65f, 30f }); /* ? */
         arm.Skin(from, bones, hand, materials, size, (sizeHand * 0.1f + size * length + sizeFore * length2) / size);
         return arm;
@@ -174,7 +174,7 @@ public partial class TornArm : MonoBehaviour
         t.localScale = Vector3.one * size;
         links[i] = t;
         middles[i] = size * length * 0.5f;
-        shapes[i] = (CapsuleCollider)typeof(GillaCorpse).GetMethod("Capsule", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)
+        shapes[i] = (CapsuleCollider)typeof(DreafulCorpse).GetMethod("Capsule", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)
             .Invoke(null, new object[] { t, length, radius }); /* ? */
         Rigidbody body = t.gameObject.AddComponent<Rigidbody>();
         body.mass = mass;
@@ -237,7 +237,7 @@ public partial class TornArm : MonoBehaviour
         skin.rootBone = links[0];
         skin.localBounds = new Bounds(Vector3.zero, Vector3.one * reach + Vector3.one * reach);
         skin.shadowCastingMode = from.shadowCastingMode;
-        GillaSplatter.CarryOver(from, skin);
+        DreafulSplatter.CarryOver(from, skin);
     }
 
     private Transform CopyUnderHand(Transform bone)
@@ -290,8 +290,8 @@ public partial class TornArm : MonoBehaviour
         {
             gore.SetParent(links[0], true);
         }
-        GillaWoundBend bend;
-        if (!gore.TryGetComponent<GillaWoundBend>(out bend))
+        DreafulWoundBend bend;
+        if (!gore.TryGetComponent<DreafulWoundBend>(out bend))
         {
             return;
         }
@@ -381,7 +381,7 @@ public partial class TornArm : MonoBehaviour
     public void OutOfDoors()
     {
         Vector3 before = links[0].position;
-        if (!GillaDoor.OutOfSlabs(links[0], WorldBox, bodies[0]))
+        if (!DreafulDoor.OutOfSlabs(links[0], WorldBox, bodies[0]))
         {
             return;
         }
@@ -409,7 +409,7 @@ public partial class TornArm : MonoBehaviour
         heldTurned = rot;
         heldRoll = 0f;
         bodies[link].isKinematic = true;
-        Transform hand = (Transform)typeof(GillaCorpse).GetMethod("Hand", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)
+        Transform hand = (Transform)typeof(DreafulCorpse).GetMethod("Hand", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)
             .Invoke(null, new object[] { by, right }); /* ? */
         if (hand != null)
         {

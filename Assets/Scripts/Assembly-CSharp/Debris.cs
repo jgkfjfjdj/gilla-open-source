@@ -92,7 +92,7 @@ public class Debris : MonoBehaviour
         }
         if (material == null)
         {
-            material = Resources.Load<Material>("Gilla_Debris");
+            material = Resources.Load<Material>("Dreaful_Debris");
         }
         if (material == null)
         {

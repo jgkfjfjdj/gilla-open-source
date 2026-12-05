@@ -46,7 +46,7 @@ public class Dismemberment : MonoBehaviour
     [Tooltip("Droplets in the first gush.")]
     public int gushDroplets = 110;
     private readonly List<GameObject> pieces = new List<GameObject>();
-    private static readonly ProfilerMarker TearMark = new ProfilerMarker("Gilla.Tear");
+    private static readonly ProfilerMarker TearMark = new ProfilerMarker("Dreaful.Tear");
     private List<SkinnedMeshRenderer> capped;
     private Material capFlesh;
     private static Material anyFlesh;
@@ -140,7 +140,7 @@ public class Dismemberment : MonoBehaviour
         if (p != null && !p.torn)
         {
             p.torn = true;
-            bool tearing = GillaPull.Tearing(this, id);
+            bool tearing = DreafulPull.Tearing(this, id);
             GameObject piece;
             if (p.renderer != null)
             {
@@ -161,13 +161,13 @@ public class Dismemberment : MonoBehaviour
             {
                 Sfx.Play(tearSounds, p.joint.position, tearVolume, 0.9f, 1.08f);
                 if (tearing)
-                    GillaPull.WetSnap(p.joint.position);
+                    DreafulPull.WetSnap(p.joint.position);
                 if (bloodMaterial != null)
                 {
                     Blood.Burst(p.joint.position, SprayDir(p), bloodMaterial, p.id != ApePart.Head ? 0.6f : 1f);
                     Blood.Spray(p.joint, SprayDir(p), bloodMaterial, bleedSeconds, gushDroplets, bleedPulses, 1f);
                 }
-                GillaSplatter.Around(p.joint.position, p.id == ApePart.Head ? 1.2f : 0.9f, this);
+                DreafulSplatter.Around(p.joint.position, p.id == ApePart.Head ? 1.2f : 0.9f, this);
                 if (piece != null)
                 {
                     Vector3 scale = transform.lossyScale;
@@ -177,7 +177,7 @@ public class Dismemberment : MonoBehaviour
                     else
                         outWay = Vector3.zero /* ? */;
                     bool head = p.id == ApePart.Head;
-                    GillaStrands.Between(p.joint, piece.transform, p.joint.position, outWay, Vector3.zero, 0f /* ? */,
+                    DreafulStrands.Between(p.joint, piece.transform, p.joint.position, outWay, Vector3.zero, 0f /* ? */,
                         scale.y * (head ? 0.065f : 0.05f), head ? 18 : 15, 0f);
                 }
             }
@@ -366,7 +366,7 @@ public class Dismemberment : MonoBehaviour
         if (arm != null)
             arm.OutOfDoors();
         else
-            GillaDoor.OutOfSlabs(go.transform, mr.bounds, rb);
+            DreafulDoor.OutOfSlabs(go.transform, mr.bounds, rb);
 
         pieces.Add(go);
         return go;

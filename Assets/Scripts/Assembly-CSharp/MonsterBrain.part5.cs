@@ -12,7 +12,7 @@ public partial class MonsterBrain
         {
             KillCam.Local.Bite();
         }
-        GillaDummy.BittenBy(this, false);
+        DreafulDummy.BittenBy(this, false);
     }
 
     public void OnTear()
@@ -21,7 +21,7 @@ public partial class MonsterBrain
         {
             KillCam.Local.TearArm((ApePart)2);
         }
-        GillaDummy.BittenBy(this, true);
+        DreafulDummy.BittenBy(this, true);
     }
 
     private void Look(Vector3 at, float weight)
@@ -394,10 +394,10 @@ public partial class MonsterBrain
         }
     }
 
-    private GillaDoor DoorInWay(Vector3 goal, float ahead)
+    private DreafulDoor DoorInWay(Vector3 goal, float ahead)
     {
-        GillaDoor[] doors = UnityEngine.Object.FindObjectsByType<GillaDoor>(FindObjectsSortMode.None); /* ? */
-        if (((IReadOnlyCollection<GillaDoor>)doors).Count == 0)
+        DreafulDoor[] doors = UnityEngine.Object.FindObjectsByType<DreafulDoor>(FindObjectsSortMode.None); /* ? */
+        if (((IReadOnlyCollection<DreafulDoor>)doors).Count == 0)
         {
             return null;
         }
@@ -438,7 +438,7 @@ public partial class MonsterBrain
                     to = corners[i];
                 }
                 float leg = Mathf.Sqrt((to.z - from.z) * (to.z - from.z) + (to.x - from.x) * (to.x - from.x));
-                foreach (GillaDoor door in (IEnumerable<GillaDoor>)doors)
+                foreach (DreafulDoor door in (IEnumerable<DreafulDoor>)doors)
                 {
                     if (door == null || door.keycardOnly || door.modeMap || need <= door.Gap)
                     {
@@ -465,10 +465,10 @@ public partial class MonsterBrain
         {
             return false;
         }
-        GillaDoor[] doors = UnityEngine.Object.FindObjectsByType<GillaDoor>(FindObjectsSortMode.None); /* ? */
+        DreafulDoor[] doors = UnityEngine.Object.FindObjectsByType<DreafulDoor>(FindObjectsSortMode.None); /* ? */
         for (int i = 1; i < corners.Length; i++)
         {
-            foreach (GillaDoor door in (IEnumerable<GillaDoor>)doors)
+            foreach (DreafulDoor door in (IEnumerable<DreafulDoor>)doors)
             {
                 if (door != null && door.Gap < need)
                 {
@@ -483,7 +483,7 @@ public partial class MonsterBrain
         return false;
     }
 
-    private static bool Crosses(GillaDoor d, Vector3 a, Vector3 b, out float t)
+    private static bool Crosses(DreafulDoor d, Vector3 a, Vector3 b, out float t)
     {
         t = 0f;
         Vector3 foot = d.Foot;
@@ -505,7 +505,7 @@ public partial class MonsterBrain
         return false;
     }
 
-    private void BeginPry(GillaDoor door)
+    private void BeginPry(DreafulDoor door)
     {
         State from = state;
         state = State.Pry;
@@ -521,7 +521,7 @@ public partial class MonsterBrain
 
     private Vector3 PryStep(float dt, ref float want)
     {
-        GillaDoor door = PryDoor;
+        DreafulDoor door = PryDoor;
         if (door == null)
         {
             EndPry();
@@ -646,7 +646,7 @@ public partial class MonsterBrain
         }
     }
 
-    private void BeginBreak(GillaDoor door)
+    private void BeginBreak(DreafulDoor door)
     {
         State from = state;
         state = State.Break;
@@ -660,7 +660,7 @@ public partial class MonsterBrain
 
     private Vector3 BreakStep(float dt, ref float want)
     {
-        GillaDoor door = PryDoor;
+        DreafulDoor door = PryDoor;
         if (door == null)
         {
             EndPry();

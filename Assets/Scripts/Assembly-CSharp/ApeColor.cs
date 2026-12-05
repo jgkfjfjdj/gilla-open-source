@@ -80,7 +80,7 @@ public class ApeColor : MonoBehaviour
         if (tex == null)
         {
             tex = new Texture2D(tintTexture.width, tintTexture.height, TextureFormat.RGBA32, true, false);
-            tex.name = "Gilla_Fur_" + name;
+            tex.name = "Dreaful_Fur_" + name;
             tex.filterMode = tintTexture.filterMode;
             tex.wrapMode = tintTexture.wrapMode;
         }

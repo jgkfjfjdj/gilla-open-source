@@ -58,7 +58,7 @@ public partial class CosmeticWearer : MonoBehaviour
 
     private static bool WearSuit_b__64_0(SkinnedMeshRenderer p)
     {
-        return p.name == "Gilla_Torso";
+        return p.name == "Dreaful_Torso";
     }
 
     private static bool WearSuit_b__1(CosmeticSkin info, int i, SkinnedMeshRenderer p)
@@ -186,7 +186,7 @@ public partial class CosmeticWearer : MonoBehaviour
             NetworkBootstrap nb = NetworkBootstrap.Instance;
             if (nb != null)
             {
-                toyState = GillaToys.NetState;
+                toyState = DreafulToys.NetState;
                 toyLeft = nb.leftHand;
                 toyRight = nb.rightHand;
             }

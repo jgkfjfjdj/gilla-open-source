@@ -10,8 +10,8 @@ public static class ModMenuAccess
     public const string PunchItem = "PunchMenu";
     public static readonly string[] OwnerNames = new string[] { "Diggleburb" };
     private static string hand;
-    private const string OwnerEquipKey = "Gilla.ModMenu.OwnerEquipped.";
-    private const string EquipKey = "Gilla.ModMenu.Equipped.";
+    private const string OwnerEquipKey = "Dreaful.ModMenu.OwnerEquipped.";
+    private const string EquipKey = "Dreaful.ModMenu.Equipped.";
 
     public static string MetaUserName { get; set; }
     public static bool Granted { get; private set; }
@@ -56,9 +56,9 @@ public static class ModMenuAccess
 
     public static string ItemOf(string sku)
     {
-        if (sku == "gilla_size_menu") return "SizeMenu";
-        if (sku == "gilla_op_menu") return "OPMenu";
-        if (sku == "gilla_punch_menu") return "PunchMenu";
+        if (sku == "dreaful_size_menu") return "SizeMenu";
+        if (sku == "dreaful_op_menu") return "OPMenu";
+        if (sku == "dreaful_punch_menu") return "PunchMenu";
         return null;
     }
 

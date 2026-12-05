@@ -56,9 +56,9 @@ public partial class NetworkApe : NetworkBehaviour
         }
     }
 
-    public GillaHeldApe Drawn { get { return drawn; } }
+    public DreafulHeldApe Drawn { get { return drawn; } }
 
-    public GillaLimp Limp { get { return limp; } }
+    public DreafulLimp Limp { get { return limp; } }
 
     public bool DownSaid
     {
@@ -302,10 +302,10 @@ public partial class NetworkApe : NetworkBehaviour
         }
         if (Object == null || !Object.IsValid /* ? */ || !Object.HasStateAuthority /* ? */)
         {
-            GillaRip.Prepare(tearing);
+            DreafulRip.Prepare(tearing);
             face.playerId = owner + 100;
-            drawn = gameObject.AddComponent<GillaHeldApe>();
-            limp = gameObject.AddComponent<GillaLimp>();
+            drawn = gameObject.AddComponent<DreafulHeldApe>();
+            limp = gameObject.AddComponent<DreafulLimp>();
             RemoteHandHits hits = gameObject.AddComponent<RemoteHandHits>();
             hits.left = leftHand /* ? */;
             hits.right = rightHand /* ? */;
@@ -321,7 +321,7 @@ public partial class NetworkApe : NetworkBehaviour
         }
         Local = this;
         ape.SetActive(false);
-        GillaDoor.NewRoom();
+        DreafulDoor.NewRoom();
         CopyLocalRig();
     }
 
@@ -353,7 +353,7 @@ public partial class NetworkApe : NetworkBehaviour
         if (holderApe == null) return;
         if (KillCam.Local == null) return;
         if (MonsterPlayer.IsMonster) return;
-        if (GillaMapVote.OutOfHunt) return;
+        if (DreafulMapVote.OutOfHunt) return;
         Vector3 eyes = Vector3.ClampMagnitude(eyesFromHand, 2.5f) /* ? */;
         KillCam cam = KillCam.Local;
         Transform hand = holderApe.HandOf(rightHand);
@@ -383,7 +383,7 @@ public partial class NetworkApe : NetworkBehaviour
     {
         if (Object == null || !Object.IsValid /* ? */ || !Object.HasStateAuthority /* ? */)
         {
-            GillaWounds.ThenAll(() => RPC_Tear_b__272_0(part));
+            DreafulWounds.ThenAll(() => RPC_Tear_b__272_0(part));
             return;
         }
         NetworkBootstrap rig = NetworkBootstrap.Instance;
@@ -397,7 +397,7 @@ public partial class NetworkApe : NetworkBehaviour
         }
         if (!(rig != null)) return;
         if (!(rig.tearing != null)) return;
-        GillaWounds.ThenAll(() => RPC_Tear_b__272_1(part, rig));
+        DreafulWounds.ThenAll(() => RPC_Tear_b__272_1(part, rig));
     }
 
     private void TearHere(ApePart part)
