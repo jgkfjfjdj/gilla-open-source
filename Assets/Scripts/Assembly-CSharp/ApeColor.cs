@@ -100,7 +100,40 @@ public class ApeColor : MonoBehaviour
         }
         tex.SetPixels32(pixels);
         tex.Apply(true);
+        ApplyTexture();
+    }
+
+    // URP's fur shader reads _BaseMap; set it (and _MainTex, for any fallback shader) by name
+    // rather than trusting mainTexture to find the right slot.
+    private void ApplyTexture()
+    {
+        if (mat == null || tex == null) return;
         mat.mainTexture = tex;
+        if (mat.HasProperty("_BaseMap")) mat.SetTexture("_BaseMap", tex);
+        if (mat.HasProperty("_MainTex")) mat.SetTexture("_MainTex", tex);
+    }
+
+    // From the community fixes (ApeColorEmergency): every half second, if our fur material was
+    // destroyed or lost its shader, or the texture slot was cleared, put it back. A material that is
+    // fine but simply different (a skin the wearer put on) is left alone.
+    private float nextCheck;
+
+    private void LateUpdate()
+    {
+        if (Time.unscaledTime < nextCheck || tex == null || body == null) return;
+        nextCheck = Time.unscaledTime + 0.5f;
+        if (Broken(mat))
+        {
+            mat = null;
+            SetColor(furColor);
+            return;
+        }
+        if (mat.HasProperty("_BaseMap") && mat.GetTexture("_BaseMap") == null) ApplyTexture();
+    }
+
+    private static bool Broken(Material m)
+    {
+        return m == null || m.shader == null || m.shader.name == "Hidden/InternalErrorShader";
     }
 
     private void OnDestroy()

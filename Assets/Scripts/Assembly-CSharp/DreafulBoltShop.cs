@@ -306,8 +306,8 @@ public class DreafulBoltShop : MonoBehaviour
         else rot = Quaternion.identity;
 
         NetworkBootstrap boot = NetworkBootstrap.Instance;
-        NetworkRunner runner = null;
-        if (boot != null) runner = boot.GetComponent<NetworkRunner>() /* ? */;
+        // The runner lives on its own child object, not on the bootstrap, so read the public property.
+        NetworkRunner runner = boot != null ? boot.Runner : null;
         if (runner != null && runner.IsRunning)
         {
             if (boot.Joining)
@@ -316,15 +316,20 @@ public class DreafulBoltShop : MonoBehaviour
                 return false;
             }
             NetworkObject netObj;
-            if (prefab.TryGetComponent<NetworkObject>(out netObj))
+            if (!prefab.TryGetComponent<NetworkObject>(out netObj))
             {
-                NetworkObject spawned = runner.Spawn(netObj, pos, rot, null, null, (NetworkSpawnFlags)4);
-                if (spawned != null) return true;
+                Debug.LogWarning("[DreafulBoltShop] prefab '" + prefab.name + "' has no NetworkObject, can't spawn it on the network");
                 why = "THAT DIDN'T WORK";
                 return false;
             }
-            why = "THAT DIDN'T WORK";
-            return false;
+            NetworkObject spawned = runner.Spawn(netObj, pos, rot, null, null, (NetworkSpawnFlags)4);
+            if (spawned == null)
+            {
+                Debug.LogWarning("[DreafulBoltShop] runner.Spawn returned null for '" + prefab.name + "'");
+                why = "THAT DIDN'T WORK";
+                return false;
+            }
+            return true;
         }
         GameObject go = UnityEngine.Object.Instantiate<GameObject>(prefab, pos, rot);
         go.name = prefab.name;
