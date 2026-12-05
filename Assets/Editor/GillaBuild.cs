@@ -24,7 +24,7 @@ public static class GillaBuild
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.gillaredux.stripes");
-        PlayerSettings.productName = "Gilla Redux";
+        PlayerSettings.productName = "DreafulApes";
         EditorUserBuildSettings.buildAppBundle = false;
         GillaXRSetup.Android();
         GillaLightmapSetup.Apply();

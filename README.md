@@ -8,8 +8,13 @@
   <img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/views.svg" alt="Views" height="68">
 </p>
 
+# DreafulApes
+
+DreafulApes is a VR monster-horror ape game for Quest and PC, built on the Gilla open-source project and rebranded with its own player character.
+
 ## $\color{#FF6A1C}{\textsf{Project Summary}}$
 
+- $\color{#FF6A1C}{\textsf{The DreafulApe}}$, a violet ape with curled bone horns and a spiked back ridge
 - $\color{#FF6A1C}{\textsf{Monsters}}$ that hunt, grab and tear players apart, and you can play as one
 - $\color{#FF6A1C}{\textsf{Game modes}}$, including Be The Monster and Don't Splash
 - $\color{#FF6A1C}{\textsf{Gold{,} bolts and torn-off body parts}}$ you can grab and throw
@@ -23,6 +28,22 @@
 1. Install Unity **6000.3.27f1**, with Android Build Support if you want to build for Quest.
 2. Clone this repo and add the folder in Unity Hub. The first import takes a while.
 3. Open `Assets/Scenes/Loading.unity` and press Play.
+
+## $\color{#FF6A1C}{\textsf{Controls}}$
+
+**VR (Quest / PC VR):** move by pushing off the ground and walls with your hands (arm-swing locomotion). The right stick turns (snap or smooth; change it on the computer's SETTINGS page). Grips grab.
+
+**Desktop (no headset, for testing):**
+
+| Key | Action |
+|-----|--------|
+| W A S D, Up / Down arrows | Move |
+| Left Shift | Run |
+| Space | Jump |
+| Right mouse (hold) or Left / Right arrows | Look / turn |
+| Left Ctrl | Toggle mouse lock |
+| Left mouse, Z, C | Grip (both, left, right) |
+| Q / E | Reach the left / right hand forward |
 
 ## $\color{#FF6A1C}{\textsf{Online setup}}$
 

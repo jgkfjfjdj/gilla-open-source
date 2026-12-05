@@ -142,6 +142,11 @@ public partial class CosmeticWearer : MonoBehaviour
                 }
             }
         }
+        // DreafulApes: every ape this dresses is a DreafulApe (horns and a spiked back ridge).
+        if (!skinOnly && GetComponent<DreafulApeLook>() == null)
+        {
+            gameObject.AddComponent<DreafulApeLook>();
+        }
         Face = GetComponentInChildren<ApeFace>(true);
         if (Face == null)
         {

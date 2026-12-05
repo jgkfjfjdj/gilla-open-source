@@ -8,7 +8,7 @@ public class ApeColor : MonoBehaviour
     public Renderer[] parts;
     public int materialIndex;
     public Texture2D tintTexture;
-    public Color furColor = new Color(0.298f, 0.585f, 0.155f, 1f);
+    public Color furColor = new Color(2f / 9f, 1f / 9f, 3f / 9f, 1f);   // DreafulApeLook.DefaultFur (COLOR 2 1 3)
     private static Color32[] source;
     private static Texture2D sourceTex;
     private Texture2D tex;

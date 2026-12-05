@@ -176,7 +176,7 @@ public partial class CosmeticWearer : MonoBehaviour
         }
         else
         {
-            fur = new Color(0.3f, 0.585f, 0.155f, 1f);
+            fur = DreafulApeLook.DefaultFur;
         }
         if (fur == shownFur)
         {

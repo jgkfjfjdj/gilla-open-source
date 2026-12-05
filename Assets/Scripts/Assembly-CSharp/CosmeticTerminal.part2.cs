@@ -637,7 +637,7 @@ public partial class CosmeticTerminal : MonoBehaviour
                 style.scale = 3;
                 style.slant = 0f;
                 style.colours = new Color32[] { Dark, Dark };
-                title.DrawCentred(px, W, H, 256, 116, "GILLA-LAB", style);
+                title.DrawCentred(px, W, H, 256, 116, "DREAFUL-LAB", style);
             }
             if (0f < awake)
             {

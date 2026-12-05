@@ -77,7 +77,7 @@ public partial class CosmeticTerminal : MonoBehaviour
     {
         bool ready = false;
         GillaBoardLook.Frame(px, 512, 256, 3);
-        Text(title, 10, 6, "GILLA-LAB", Plain, 2, false);
+        Text(title, 10, 6, "DREAFUL-LAB", Plain, 2, false);
         Text(text, ShowRect.x + 6, ShowRect.y + 5, "CHANGER", DimText, 1, false);
         Clipped(new RectInt(10, 30, 116, 190), DrawUi_b__148_0);
 

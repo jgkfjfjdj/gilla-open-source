@@ -312,7 +312,7 @@ public class GillaMusicPanel : MonoBehaviour
         Key close = MakeKey(panel, "", new Vector2(W * 0.5f - 44f, y), new Vector2(34f, 34f), 20, Accent, AccentHot, pill, Toggle);
         Text x = Txt(close.rt, "×", new Vector2(0f, 1f), new Vector2(34f, 34f), 30, new Color(0.1f, 0.12f, 0.15f, 1f), TextAnchor.MiddleCenter, readFont);
         x.fontStyle = FontStyle.Bold;
-        Txt(t, "GILLA RADIO", new Vector2(-W * 0.5f + 222f, y), new Vector2(380f, 48f), 32, Color.white, TextAnchor.MiddleLeft, titleFont);
+        Txt(t, "DREAFULAPES RADIO", new Vector2(-W * 0.5f + 222f, y), new Vector2(380f, 48f), 32, Color.white, TextAnchor.MiddleLeft, titleFont);
         Img(t, null, Faint, new Vector2(0, y - 34f), new Vector2(W - 40f, 2f));
 
         // search bar

@@ -277,8 +277,10 @@ public class NetworkBootstrap : MonoBehaviour
                             CosmeticWearer wearer = copy.gameObject.AddComponent<CosmeticWearer>();
                             Dismemberment.Part[] parts = copy.parts;
                             bool noHead = !Array.Exists(parts, p => p.id == 0 && p.renderer != null); /* ? */
-                            // wearer.isLocal = true; /* ? */ CosmeticWearer has no 'isLocal' member
-                            // wearer.noHead = noHead; /* ? */ CosmeticWearer has no 'noHead' member
+                            // your own bodies wear what you're wearing; the one with no head is your
+                            // first-person body, which wears only the skin (nothing in front of your eyes)
+                            wearer.local = true;
+                            wearer.skinOnly = noHead;
                         }
                     }
                 }

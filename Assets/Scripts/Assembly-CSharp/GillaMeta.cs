@@ -18,7 +18,7 @@ public class GillaMeta : MonoBehaviour
             return;
         if (string.IsNullOrEmpty(AppId))
         {
-            Debug.Log("[GillaMeta] no App ID yet: names are GILLA and four digits");
+            Debug.Log("[GillaMeta] no App ID yet: names are DREAFUL and four digits");
             return;
         }
         if (UnityEngine.Object.FindAnyObjectByType<GillaMeta>() != null)

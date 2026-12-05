@@ -2078,7 +2078,7 @@ MonoBehaviour:
   - {fileID: 137167524263268962}
   materialIndex: 0
   tintTexture: {fileID: 2800000, guid: 46fd0c0f0ed1a854c9f2ae407e04330c, type: 3}
-  furColor: {r: 0.298, g: 0.585, b: 0.155, a: 1}
+  furColor: {r: 0.22222222, g: 0.11111111, b: 0.33333334, a: 1}
 --- !u!114 &114477046003934300
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -93,7 +93,7 @@ public partial class GillaRecycler : MonoBehaviour
         }
         else
         {
-            Text(title, 256, 116, "GILLA-RECYCLE", new Color32[] { Dark, Dark }, 3, true);
+            Text(title, 256, 116, "DREAFUL-RECYCLE", new Color32[] { Dark, Dark }, 3, true);
             if (0f < awake)
             {
                 int lines = Mathf.RoundToInt(Mathf.SmoothStep(0f, 1f, awake) * 256f);
@@ -127,7 +127,7 @@ public partial class GillaRecycler : MonoBehaviour
         {
             FillRect(new RectInt(300 + l, 2, 7, 2), Green);
         }
-        Text(title, 10, 6, "GILLA-RECYCLE", GreenText, 2, false);
+        Text(title, 10, 6, "DREAFUL-RECYCLE", GreenText, 2, false);
         Outline(PriceRect, Green);
         Outline(new RectInt(PriceRect.xMin + 3, PriceRect.yMin + 3, PriceRect.width, PriceRect.height), Dark);
         Text(text, PriceRect.xMin + 6, PriceRect.yMin + 5, "PAYS IN BOLTS", GreenText, 1, false);

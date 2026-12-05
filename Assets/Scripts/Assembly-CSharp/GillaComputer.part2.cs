@@ -8,7 +8,7 @@ public partial class GillaComputer : MonoBehaviour
     {
         PageNames = new string[] { "CODE", "COLOR", "SETTINGS", "MUSIC" };
         BaseMap = Shader.PropertyToID("_BaseMap");
-        rgb = new int[3] /* ? initial values from static data */;
+        rgb = new int[3] { DreafulApeLook.DefaultCode / 100, DreafulApeLook.DefaultCode / 10 % 10, DreafulApeLook.DefaultCode % 10 };   // DreafulApes: the violet default
         typed = "";
         Silver = new Color32[]
         {

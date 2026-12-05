@@ -48,7 +48,7 @@ public static class GillaName
 				}
 				code = (int)(hash % 10000);
 			}
-			return "GILLA" + code.ToString("0000");
+			return "DREAFUL" + code.ToString("0000");
 		}
 	}
 

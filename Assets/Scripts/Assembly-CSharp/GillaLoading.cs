@@ -395,11 +395,11 @@ public class GillaLoading : MonoBehaviour
             ts.colours = Red;
             ts.shadow = new Color32(70, 0, 0, 255);
         }
-        if (title != null && title.Measure("GILLA REDUX", ts.scale) > W - 8)
+        if (title != null && title.Measure("DREAFULAPES", ts.scale) > W - 8)
         {
             ts.scale = 2;   // Redux: the longer name has to fit the screen
         }
-        Line(title, 128, 2, "GILLA REDUX", ts);
+        Line(title, 128, 2, "DREAFULAPES", ts);
 
         string ver = "editor";
         if (w.build > 0)
@@ -409,7 +409,7 @@ public class GillaLoading : MonoBehaviour
 
         if (w.verdict == GillaIntegrity.Verdict.Tampered)
         {
-            Line(text, 128, 32, "THIS COPY OF GILLA WAS CHANGED", new ScreenFont.Style { scale = 1, slant = 0f, bold = true, colours = Red });
+            Line(text, 128, 32, "THIS DREAFULAPES COPY WAS CHANGED", new ScreenFont.Style { scale = 1, slant = 0f, bold = true, colours = Red });
             Line(text, 128, 44, "Reinstall the game to play.", new ScreenFont.Style { scale = 1, slant = 0f, colours = Milk });
             Line(text, 128, 54, "code " + w.codes, new ScreenFont.Style { scale = 1, slant = 0f, colours = Grey });
         }
