@@ -14,7 +14,7 @@ public partial class MonsterPlayer : MonoBehaviour
         {
             return float.PositiveInfinity;
         }
-        return GillaSkin.Nearest(body, touching);
+        return DreafulSkin.Nearest(body, touching);
     }
 
     private bool WouldTakeHold(Dismemberment body, Transform left, Transform right, bool rightHand)
@@ -44,12 +44,12 @@ public partial class MonsterPlayer : MonoBehaviour
         {
             return false;
         }
-        float d = GillaSkin.Nearest(body, points);
+        float d = DreafulSkin.Nearest(body, points);
         if (d != float.PositiveInfinity)
         {
             return d < near;
         }
-        GillaWounds wounds = GillaWounds.On(body);
+        DreafulWounds wounds = DreafulWounds.On(body);
         if (wounds == null)
         {
             return false;
@@ -307,7 +307,7 @@ public partial class MonsterPlayer : MonoBehaviour
 
     private static Vector2 Stick(XRNode node)
     {
-        return GillaSticks.Read(node, 0.15f);
+        return DreafulSticks.Read(node, 0.15f);
     }
 
     private static void Buzz(XRNode node, float amp, float seconds)

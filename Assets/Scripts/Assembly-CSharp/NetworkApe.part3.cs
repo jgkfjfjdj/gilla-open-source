@@ -54,7 +54,7 @@ public partial class NetworkApe : NetworkBehaviour
         }
     }
 
-    private static GillaGoreAssets Gore
+    private static DreafulGoreAssets Gore
     {
         get
         {
@@ -62,7 +62,7 @@ public partial class NetworkApe : NetworkBehaviour
             {
                 return gore;
             }
-            gore = Resources.Load<GillaGoreAssets>("GillaGore");
+            gore = Resources.Load<DreafulGoreAssets>("DreafulGore");
             return gore;
         }
     }
@@ -74,9 +74,9 @@ public partial class NetworkApe : NetworkBehaviour
         {
             if (tearing != null)
             {
-                GillaWounds wounds = GillaWounds.On(tearing);
+                DreafulWounds wounds = DreafulWounds.On(tearing);
                 wounds.Add((GoreSection)section, point, -1f);
-                typeof(GillaWounds).GetMethod("Burst", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(wounds, new object[] { (GoreSection)section, point }); /* ? */
+                typeof(DreafulWounds).GetMethod("Burst", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(wounds, new object[] { (GoreSection)section, point }); /* ? */
                 if (!IsMonster && KillCam.Local != null)
                 {
                     if (KillCam.Local.punchesToKill <= punches)
@@ -85,7 +85,7 @@ public partial class NetworkApe : NetworkBehaviour
                         {
                             return;
                         }
-                        GillaCorpse corpse = GillaCorpse.Find(owner);
+                        DreafulCorpse corpse = DreafulCorpse.Find(owner);
                         if (corpse != null)
                         {
                             if (corpse.Has(0) && Time.time - corpse.MadeAt < 2f)
@@ -111,11 +111,11 @@ public partial class NetworkApe : NetworkBehaviour
                 {
                     for (int i = 0; i < copies.Length; i++)
                     {
-                        GillaWounds wounds = GillaWounds.On(copies[i]);
+                        DreafulWounds wounds = DreafulWounds.On(copies[i]);
                         if (!(wounds == null))
                         {
                             wounds.Add((GoreSection)section, point, -1f);
-                            typeof(GillaWounds).GetMethod("Burst", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(wounds, new object[] { (GoreSection)section, point }); /* ? */
+                            typeof(DreafulWounds).GetMethod("Burst", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(wounds, new object[] { (GoreSection)section, point }); /* ? */
                         }
                     }
                 }
@@ -140,7 +140,7 @@ public partial class NetworkApe : NetworkBehaviour
         {
             if (tearing != null)
             {
-                GillaWounds wounds = GillaWounds.On(tearing);
+                DreafulWounds wounds = DreafulWounds.On(tearing);
                 wounds.Add((GoreSection)section, point, radius);
                 if (!IsMonster && KillCam.Local != null)
                 {
@@ -169,7 +169,7 @@ public partial class NetworkApe : NetworkBehaviour
                 {
                     for (int i = 0; i < copies.Length; i++)
                     {
-                        GillaWounds wounds = GillaWounds.On(copies[i]);
+                        DreafulWounds wounds = DreafulWounds.On(copies[i]);
                         if (wounds != null)
                         {
                             wounds.Add((GoreSection)section, point, radius);
@@ -201,7 +201,7 @@ public partial class NetworkApe : NetworkBehaviour
         }
         if (!(tearing == null))
         {
-            GillaWounds.On(tearing).AddSoon((GoreSection)section, point, true);
+            DreafulWounds.On(tearing).AddSoon((GoreSection)section, point, true);
         }
     }
 
@@ -217,7 +217,7 @@ public partial class NetworkApe : NetworkBehaviour
                 {
                     for (int i = 0; i < copies.Length; i++)
                     {
-                        GillaWounds wounds = GillaWounds.On(copies[i]);
+                        DreafulWounds wounds = DreafulWounds.On(copies[i]);
                         if (!(wounds == null))
                         {
                             wounds.AddSoon((GoreSection)s, point, true);
@@ -257,7 +257,7 @@ public partial class NetworkApe : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_DoorPunch(byte door, byte hit, Vector3 at, Vector3 way)
     {
-        GillaDoor d = GillaDoor.ModeDoor(door);
+        DreafulDoor d = DreafulDoor.ModeDoor(door);
         if (d != null)
         {
             d.Punched(hit, at, way);
@@ -267,7 +267,7 @@ public partial class NetworkApe : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_HoldDoor(byte door, NetworkBool right, Vector3 pos, Quaternion rot)
     {
-        GillaDoor d = GillaDoor.ModeDoor(door);
+        DreafulDoor d = DreafulDoor.ModeDoor(door);
         if (d != null)
         {
             d.Hold(owner, right, pos, rot);
@@ -277,7 +277,7 @@ public partial class NetworkApe : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_LetGoDoor(byte door, Vector3 at, Quaternion rot, Vector3 velocity, Vector3 spin)
     {
-        GillaDoor d = GillaDoor.ModeDoor(door);
+        DreafulDoor d = DreafulDoor.ModeDoor(door);
         if (d != null)
         {
             d.LetGo(at, rot, velocity, spin);
@@ -287,7 +287,7 @@ public partial class NetworkApe : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_PlaceDoor(byte door, Vector3 at, Quaternion rot)
     {
-        GillaDoor d = GillaDoor.ModeDoor(door);
+        DreafulDoor d = DreafulDoor.ModeDoor(door);
         if (d != null)
         {
             d.Rest(at, rot);
@@ -308,7 +308,7 @@ public partial class NetworkApe : NetworkBehaviour
                     Crushed(cam.head.position, way);
                     Vector3 from = cam.head.position + UnityEngine.Random.insideUnitSphere * 0.3f;
                     Vector3 dir = way * 2.5f + UnityEngine.Random.insideUnitSphere * 0.3f;
-                    GillaBlast.CrushYou(from, dir);
+                    DreafulBlast.CrushYou(from, dir);
                 }
             }
         }
@@ -340,7 +340,7 @@ public partial class NetworkApe : NetworkBehaviour
         Sfx.Play(body.tearSounds, at, 1f, 0.6f, 0.8f);
         Sfx.Play(body.tearSounds, at, 1f, 0.75f, 0.95f);
         Blood.Burst(at, way + Vector3.up * 0.35f, body.bloodMaterial, 1.4f);
-        MethodInfo later = typeof(GillaWounds).GetMethod("Later", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic); /* ? */
+        MethodInfo later = typeof(DreafulWounds).GetMethod("Later", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic); /* ? */
         later?.Invoke(null, new object[] { (Action)(() => CrushGore_b__293_0(at, way, body)) }); /* ? */
         later?.Invoke(null, new object[] { (Action)(() => CrushGoreLater1(at, way, body)) }); /* ? */
     }

@@ -7,7 +7,7 @@ public static partial class Blood
 {
     static Blood()
     {
-        BloodMark = new ProfilerMarker("Gilla.Blood");
+        BloodMark = new ProfilerMarker("Dreaful.Blood");
         Dark = new Color(0.306f, 0.02f, 0.027f, 1f);
         Bright = new Color(0.612f, 0.094f, 0.075f, 1f);
     }

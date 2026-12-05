@@ -160,9 +160,9 @@ MonoBehaviour:
   - {fileID: 4300000, guid: e7c9e8369b409484097a84339945fb8b, type: 2}
   - {fileID: 4300000, guid: 67504becef7464c4bb083b871a060135, type: 2}
   suitPieces:
-  - Gilla_Torso
-  - Gilla_ArmL
-  - Gilla_ArmR
+  - Dreaful_Torso
+  - Dreaful_ArmL
+  - Dreaful_ArmR
   suitMaterial: {fileID: 2100000, guid: 4aa12e944baaede47ad920a1ff8f1c87, type: 2}
   suitTrim: {fileID: 4300000, guid: a44b72695efbcf445a2657032edddad4, type: 2}
   suitCloth: {fileID: 2100000, guid: 7fb9971673a8882488b078e0b7e61188, type: 2}

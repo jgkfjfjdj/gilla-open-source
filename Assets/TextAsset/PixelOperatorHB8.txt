@@ -1,4 +1,4 @@
-# Pixel Operator HB 8 by Jayvee Enaguas, CC0 1.0 (public domain), baked from PixelOperatorHB8.ttf at 8 px by Tools/gilla_fonts.py
+# Pixel Operator HB 8 by Jayvee Enaguas, CC0 1.0 (public domain), baked from PixelOperatorHB8.ttf at 8 px by Tools/dreaful_fonts.py
 size 8 ascent 7 descent 1 cap 7
 32 4 0 0 0 0
 33 6 2 0 2 7 3 3 3 3 3 0 3

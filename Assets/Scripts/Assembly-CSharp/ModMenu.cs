@@ -220,7 +220,7 @@ public partial class ModMenu : MonoBehaviour
     private float outM;
     private float turnDeg;
     private float flySpeed;
-    private const string Prefs = "Gilla.ModMenu.";
+    private const string Prefs = "Dreaful.ModMenu.";
     private const float FitM = 0.26f;
     private const float OpFit = 1.15f;
     public static readonly float[] SoldSizes;
@@ -274,7 +274,7 @@ public partial class ModMenu : MonoBehaviour
     private bool savedFog;
     private Light savedSun;
     private Light lamp;
-    private readonly List<GillaAtmosphere> stilled = new List<GillaAtmosphere>();
+    private readonly List<DreafulAtmosphere> stilled = new List<DreafulAtmosphere>();
     private bool monsterEsp;
     private bool playerEsp;
     private bool tracers;
@@ -434,23 +434,23 @@ public partial class ModMenu : MonoBehaviour
 
     private void LoadPlacement()
     {
-        int hold = PlayerPrefs.GetInt("Gilla.ModMenu.Hold", 0);
+        int hold = PlayerPrefs.GetInt("Dreaful.ModMenu.Hold", 0);
         place = (Place)(hold < 0 ? 0 : Mathf.Min(hold, PlaceNames.Length - 1));
-        sizeM = PlayerPrefs.GetFloat("Gilla.ModMenu.Fit", 0.26f);
-        upM = PlayerPrefs.GetFloat("Gilla.ModMenu.Up", 0.03f);
-        outM = PlayerPrefs.GetFloat("Gilla.ModMenu.Out", 0.05f);
-        turnDeg = PlayerPrefs.GetFloat("Gilla.ModMenu.Turn", 0f);
-        flySpeed = PlayerPrefs.GetFloat("Gilla.ModMenu.FlySpeed", 9f);
+        sizeM = PlayerPrefs.GetFloat("Dreaful.ModMenu.Fit", 0.26f);
+        upM = PlayerPrefs.GetFloat("Dreaful.ModMenu.Up", 0.03f);
+        outM = PlayerPrefs.GetFloat("Dreaful.ModMenu.Out", 0.05f);
+        turnDeg = PlayerPrefs.GetFloat("Dreaful.ModMenu.Turn", 0f);
+        flySpeed = PlayerPrefs.GetFloat("Dreaful.ModMenu.FlySpeed", 9f);
     }
 
     private void SavePlacement()
     {
-        PlayerPrefs.SetInt("Gilla.ModMenu.Hold", (int)place);
-        PlayerPrefs.SetFloat("Gilla.ModMenu.Fit", sizeM);
-        PlayerPrefs.SetFloat("Gilla.ModMenu.Up", upM);
-        PlayerPrefs.SetFloat("Gilla.ModMenu.Out", outM);
-        PlayerPrefs.SetFloat("Gilla.ModMenu.Turn", turnDeg);
-        PlayerPrefs.SetFloat("Gilla.ModMenu.FlySpeed", flySpeed);
+        PlayerPrefs.SetInt("Dreaful.ModMenu.Hold", (int)place);
+        PlayerPrefs.SetFloat("Dreaful.ModMenu.Fit", sizeM);
+        PlayerPrefs.SetFloat("Dreaful.ModMenu.Up", upM);
+        PlayerPrefs.SetFloat("Dreaful.ModMenu.Out", outM);
+        PlayerPrefs.SetFloat("Dreaful.ModMenu.Turn", turnDeg);
+        PlayerPrefs.SetFloat("Dreaful.ModMenu.FlySpeed", flySpeed);
         PlayerPrefs.Save();
     }
 
@@ -485,7 +485,7 @@ public partial class ModMenu : MonoBehaviour
 
     private void SetLook()
     {
-        float f = GillaBoardLook.Solid.r / 255f;
+        float f = DreafulBoardLook.Solid.r / 255f;
         AccentHot = new Color(1f, 1f, 1f, 1f);
         Accent = new Color(f, f, f, 1f);
     }
@@ -515,8 +515,8 @@ public partial class ModMenu : MonoBehaviour
         MonsterPlayer.RigChanging += RigChanging;
         MonsterPlayer.RigChanged += RigChanged;
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        Font title = Resources.Load<Font>("Fonts/Gilla_PixelOperator8Bold");
-        Font bodyF = Resources.Load<Font>("Fonts/Gilla_PixelOperatorBold");
+        Font title = Resources.Load<Font>("Fonts/Dreaful_PixelOperator8Bold");
+        Font bodyF = Resources.Load<Font>("Fonts/Dreaful_PixelOperatorBold");
         if (!(title != null))
         {
             title = font;
@@ -528,7 +528,7 @@ public partial class ModMenu : MonoBehaviour
             bodyF = font;
         }
         bodyFont = bodyF;
-        showSize = PlayerPrefs.GetInt("Gilla.ModMenu.ShowSize", 0) == 1;
+        showSize = PlayerPrefs.GetInt("Dreaful.ModMenu.ShowSize", 0) == 1;
         Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
         if (shader != null)
         {
@@ -562,7 +562,7 @@ public partial class ModMenu : MonoBehaviour
 
     private static AudioClip BorrowClick()
     {
-        GillaModeButton mode = Object.FindAnyObjectByType<GillaModeButton>((FindObjectsInactive)1);
+        DreafulModeButton mode = Object.FindAnyObjectByType<DreafulModeButton>((FindObjectsInactive)1);
         if (mode != null)
         {
             AudioSource[] srcs = mode.GetComponentsInChildren<AudioSource>(true) /* ? */;
@@ -574,7 +574,7 @@ public partial class ModMenu : MonoBehaviour
                 }
             }
         }
-        GillaDoorButton door = Object.FindAnyObjectByType<GillaDoorButton>((FindObjectsInactive)1);
+        DreafulDoorButton door = Object.FindAnyObjectByType<DreafulDoorButton>((FindObjectsInactive)1);
         if (door != null)
         {
             AudioSource[] srcs = door.GetComponentsInChildren<AudioSource>(true) /* ? */;
@@ -770,9 +770,9 @@ public partial class ModMenu : MonoBehaviour
 
     private static string BuildPages_b__147_39()
     {
-        if (GillaDummy.All.Count > 0)
+        if (DreafulDummy.All.Count > 0)
         {
-            return GillaDummy.All.Count.ToString();
+            return DreafulDummy.All.Count.ToString();
         }
         return "";
     }
@@ -781,8 +781,8 @@ public partial class ModMenu : MonoBehaviour
     private static string BuildPages_b__147_43() { return Coins.Text; }
     private static string BuildPages_b__147_45() { return Coins.BoltsText; }
     private static string BuildPages_b__147_47() { return Coins.BoltsText; }
-    private static string BuildPages_b__147_49() { return "LEVEL " + GillaLevel.Level.ToString(); }
-    private static string BuildPages_b__147_51() { return "LEVEL " + GillaLevel.Level.ToString(); }
+    private static string BuildPages_b__147_49() { return "LEVEL " + DreafulLevel.Level.ToString(); }
+    private static string BuildPages_b__147_51() { return "LEVEL " + DreafulLevel.Level.ToString(); }
 
     private static string BuildPages_b__147_53()
     {

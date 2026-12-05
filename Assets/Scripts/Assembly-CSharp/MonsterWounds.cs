@@ -81,7 +81,7 @@ public partial class MonsterWounds : MonoBehaviour
     private SkinnedMeshRenderer skin;
     private SkinnedMeshRenderer poser;
     private MonsterGore gore;
-    private GillaWounds wounds;
+    private DreafulWounds wounds;
     private ResourceRequest loading;
     private bool ready;
     private bool started;
@@ -129,17 +129,17 @@ public partial class MonsterWounds : MonoBehaviour
     public float Wreck { get; private set; }
     public float Side { get; private set; }
     public bool Ready { get { return ready; } }
-    public GillaWounds Wounds { get { return wounds; } }
+    public DreafulWounds Wounds { get { return wounds; } }
     public MonsterGore Gore { get { return gore; } }
 
-    // GillaWounds members below are non-public in the reconstructed GillaWounds; reach them by reflection.
+    // DreafulWounds members below are non-public in the reconstructed DreafulWounds; reach them by reflection.
     private static object CallWounds(object target, string name, Type[] types, object[] args) /* ? */
     {
-        MethodInfo m = typeof(GillaWounds).GetMethod(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static, null, types, null);
+        MethodInfo m = typeof(DreafulWounds).GetMethod(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static, null, types, null);
         return m.Invoke(target, args);
     }
 
-    private static Vector3 WoundsWorld(GillaWounds w, string bone, Vector3 local) /* ? */
+    private static Vector3 WoundsWorld(DreafulWounds w, string bone, Vector3 local) /* ? */
     {
         return (Vector3)CallWounds(w, "World", new Type[] { typeof(string), typeof(Vector3) }, new object[] { bone, local });
     }
@@ -167,7 +167,7 @@ public partial class MonsterWounds : MonoBehaviour
 
     private void Start()
     {
-        if (GetComponent<GillaSplashMonster>() != null)
+        if (GetComponent<DreafulSplashMonster>() != null)
         {
             enabled = false;
             return;
@@ -300,7 +300,7 @@ public partial class MonsterWounds : MonoBehaviour
             yield break;
         }
         Mesh imported = skin.sharedMesh;
-        if (!GillaWounds.Knows(imported))
+        if (!DreafulWounds.Knows(imported))
         {
             Vector3[] at;
             float units;
@@ -375,11 +375,11 @@ public partial class MonsterWounds : MonoBehaviour
                 yield break;
             }
             Bounds bounds = m.bounds;
-            GillaWounds.Know(imported, m, at, faces, weights, points, tris, new Bounds(bounds.center * units, bounds.size * units));
-            GillaGoreAssets.Piece[] pieces = gore.pieces;
+            DreafulWounds.Know(imported, m, at, faces, weights, points, tris, new Bounds(bounds.center * units, bounds.size * units));
+            DreafulGoreAssets.Piece[] pieces = gore.pieces;
             for (int s = 0; s < pieces.Length; s++)
             {
-                GillaGoreAssets.Piece piece = pieces[s];
+                DreafulGoreAssets.Piece piece = pieces[s];
                 if (piece.mesh != null)
                 {
                     Vector3[] pa;
@@ -395,13 +395,13 @@ public partial class MonsterWounds : MonoBehaviour
                     if (will)
                     {
                         Mesh mesh = piece.mesh;
-                        Task.Run<GillaWounds.BoneShape>(() => (GillaWounds.BoneShape)CallWounds(null, "Shaped", new Type[] { typeof(Mesh), typeof(Vector3[]), typeof(Vector3[]), typeof(int[]), typeof(Bounds) }, new object[] { mesh, pa, pf, pc, pb })); /* ? */
+                        Task.Run<DreafulWounds.BoneShape>(() => (DreafulWounds.BoneShape)CallWounds(null, "Shaped", new Type[] { typeof(Mesh), typeof(Vector3[]), typeof(Vector3[]), typeof(int[]), typeof(Bounds) }, new object[] { mesh, pa, pf, pc, pb })); /* ? */
                     }
                 }
                 yield return null;
             }
         }
-        wounds = GillaWounds.On(gameObject, gore, skin, imported);
+        wounds = DreafulWounds.On(gameObject, gore, skin, imported);
         if (gore.limbs.Length != 0)
         {
             Vector3 a = WoundsWorld(wounds, gore.limbs[0].bone, Vector3.right); /* ? */

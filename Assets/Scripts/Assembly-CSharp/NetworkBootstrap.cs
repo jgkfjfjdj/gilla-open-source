@@ -22,13 +22,13 @@ public class NetworkBootstrap : MonoBehaviour
 
     public NetworkObject apePrefab;
     [Tooltip("What every room's name starts with: this, the version, the kind of lobby and the code.")]
-    public string roomName = "Gilla";
+    public string roomName = "Dreaful";
     public const int NetVersion = 39;
     public const int PublicCodeLength = 5;
     public const string CodeChars = "BCDFGHJKLMNPQRSTVWXZ23456789";
     public static int TestRoomSize;
     public static int FullRoomsMet;
-    public const string PlayTestRooms = "Library/GillaPlayTestRooms.txt";
+    public const string PlayTestRooms = "Library/DreafulPlayTestRooms.txt";
     [Header("Local rig (what the others see you do)")]
     public Transform head;
     [Tooltip("The collision-corrected hand followers, so your hands stop on walls for the others too.")]
@@ -48,7 +48,7 @@ public class NetworkBootstrap : MonoBehaviour
     private const string KindProperty = "kind";
     public const float SettleSeconds = 5;
     private float joinedAt;
-    private const string PlayerIdKey = "GillaPlayerId";
+    private const string PlayerIdKey = "DreafulPlayerId";
     private static string playerId;
     private NetworkRunner runner;
     private string joining;
@@ -61,7 +61,7 @@ public class NetworkBootstrap : MonoBehaviour
     private static readonly System.Random pick = new System.Random();
     private bool micAllowed;
 
-    // Anti-cheat removed for the Redux test build: no auth server, so never needed.
+    // Anti-cheat removed for the DreafulApes test build: no auth server, so never needed.
     public static bool ShiftAuthNeeded
     {
         get { return false; }
@@ -225,9 +225,9 @@ public class NetworkBootstrap : MonoBehaviour
 
         Instance = this;
         ShiftAuth.OnSessionLost += OnAuthLost;
-        if (GetComponent<GillaOnline>() == null)
+        if (GetComponent<DreafulOnline>() == null)
         {
-            gameObject.AddComponent<GillaOnline>();
+            gameObject.AddComponent<DreafulOnline>();
         }
     }
 
@@ -277,8 +277,10 @@ public class NetworkBootstrap : MonoBehaviour
                             CosmeticWearer wearer = copy.gameObject.AddComponent<CosmeticWearer>();
                             Dismemberment.Part[] parts = copy.parts;
                             bool noHead = !Array.Exists(parts, p => p.id == 0 && p.renderer != null); /* ? */
-                            // wearer.isLocal = true; /* ? */ CosmeticWearer has no 'isLocal' member
-                            // wearer.noHead = noHead; /* ? */ CosmeticWearer has no 'noHead' member
+                            // your own bodies wear what you're wearing; the one with no head is your
+                            // first-person body, which wears only the skin (nothing in front of your eyes)
+                            wearer.local = true;
+                            wearer.skinOnly = noHead;
                         }
                     }
                 }
@@ -288,7 +290,7 @@ public class NetworkBootstrap : MonoBehaviour
         {
             ShiftAuth.Begin(null);
         }
-        if (GillaIntegrity.Cleared)
+        if (DreafulIntegrity.Cleared)
         {
             WaitingCode = null;
             JoinLobby(Going, "");
@@ -299,8 +301,8 @@ public class NetworkBootstrap : MonoBehaviour
 
     private IEnumerator JoinOnceCleared()
     {
-        yield return GillaIntegrity.WaitForVerdict();
-        if (GillaIntegrity.Cleared)
+        yield return DreafulIntegrity.WaitForVerdict();
+        if (DreafulIntegrity.Cleared)
         {
             WaitingCode = null;
             JoinLobby(Going, "");
@@ -327,7 +329,7 @@ public class NetworkBootstrap : MonoBehaviour
         Fusion.Photon.Realtime.AuthenticationValues auth = new Fusion.Photon.Realtime.AuthenticationValues();
         auth.AuthType = Fusion.Photon.Realtime.CustomAuthenticationType.Custom;
         auth.AddAuthParameter("token", ticket ?? "");
-        auth.AddAuthParameter("appId", "gilla");
+        auth.AddAuthParameter("appId", "dreaful");
         auth.AddAuthParameter("sessionId", ShiftAuth.SessionId ?? "");
         return auth;
     }
@@ -405,14 +407,14 @@ public class NetworkBootstrap : MonoBehaviour
     {
         string prefix = null;
         if (code == null) code = "";
-        if (GillaCloud.Banned)
+        if (DreafulCloud.Banned)
         {
             Debug.LogWarning("[Network] not joining: this account is banned");
             return;
         }
-        if (!GillaIntegrity.Cleared)
+        if (!DreafulIntegrity.Cleared)
         {
-            Debug.LogWarning(string.Format("[Network] not joining: the start-up checks haven't cleared this build ({0} {1})", GillaIntegrity.Result, GillaIntegrity.Codes));
+            Debug.LogWarning(string.Format("[Network] not joining: the start-up checks haven't cleared this build ({0} {1})", DreafulIntegrity.Result, DreafulIntegrity.Codes));
             return;
         }
         if (ShiftAuthNeeded && !ShiftAuth.IsLoggedIn)

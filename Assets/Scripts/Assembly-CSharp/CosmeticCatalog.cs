@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Gilla/Cosmetic Catalog")]
+[CreateAssetMenu(menuName = "Dreaful/Cosmetic Catalog")]
 public class CosmeticCatalog : ScriptableObject
 {
     [Serializable]
@@ -27,7 +27,7 @@ public class CosmeticCatalog : ScriptableObject
         public Material eyeMaterial;
         [Tooltip("Owned by whoever owns this other cosmetic (by name) too. The VIP's eyes, split off its suit on 2026-11-07, come with the suit, so whoever had VIP has them.")]
         public string comesWith;
-        [Tooltip("Worn with this skin (by name) and never on its own: not in the shop, the GILLA-LAB or its bundle's list (the VIP's tie, part of the suit since 2026-11-07).")]
+        [Tooltip("Worn with this skin (by name) and never on its own: not in the shop, the DREAFUL-LAB or its bundle's list (the VIP's tie, part of the suit since 2026-11-07).")]
         public string wornWith;
         [Tooltip("Not for sale: any more (its bundle was scrapped), or ever (it's given: the Discord's samurai hat). It keeps its number, and whoever has it keeps it.")]
         public bool retired;
@@ -55,7 +55,7 @@ public class CosmeticCatalog : ScriptableObject
         public string usd;
         [Tooltip("A name tag that comes with it: NameTitles' item for it (VIP's).")]
         public string tag;
-        [Tooltip("For good, once its add-on's yours: every XP half as much again, halves rounded up (VIP's: the user, 2026-11-06, \"1.5x permanent xp boost\"). The server goes by the add-on's SKU in your account: GillaLevel.ForYou shows the same.")]
+        [Tooltip("For good, once its add-on's yours: every XP half as much again, halves rounded up (VIP's: the user, 2026-11-06, \"1.5x permanent xp boost\"). The server goes by the add-on's SKU in your account: DreafulLevel.ForYou shows the same.")]
         public bool xpBoost;
         [Tooltip("For good, once its add-on's yours: this many daily coins in place of the usual 100 (VIP's 150). 0: the usual.")]
         public int dailyCoins;

@@ -816,7 +816,7 @@ MonoBehaviour:
     price: 0
     coins: 2500
     realMoney: 1
-    sku: gilla_bundle_og
+    sku: dreaful_bundle_og
     usd: $4.99
     tag:
     xpBoost: 0
@@ -830,7 +830,7 @@ MonoBehaviour:
     price: 0
     coins: 5000
     realMoney: 1
-    sku: gilla_bundle_vip
+    sku: dreaful_bundle_vip
     usd: $8.99
     tag: VipTag
     xpBoost: 1

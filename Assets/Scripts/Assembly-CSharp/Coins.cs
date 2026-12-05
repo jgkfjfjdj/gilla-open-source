@@ -5,9 +5,9 @@ using UnityEngine;
 
 public static class Coins
 {
-    private const string BalanceKey = "Gilla.Coins";
-    private const string OwnedKey = "Gilla.Owned";
-    private const string BoltsKey = "Gilla.Bolts";
+    private const string BalanceKey = "Dreaful.Coins";
+    private const string OwnedKey = "Dreaful.Owned";
+    private const string BoltsKey = "Dreaful.Bolts";
     public const int Starting = 500;
     public static bool Infinite = true;
     private static bool loaded;
@@ -63,7 +63,7 @@ public static class Coins
         Save();
         if (0 < amount)
         {
-            GillaCloud.Earned(amount);
+            DreafulCloud.Earned(amount);
         }
     }
 
@@ -79,7 +79,7 @@ public static class Coins
         Load();
         bolts = Mathf.Max(bolts - amount, 0);
         Save();
-        GillaCloud.SpentBolts(item);
+        DreafulCloud.SpentBolts(item);
     }
 
     public static bool Owns(byte id)
@@ -208,7 +208,7 @@ public static class Coins
                 owned.Add(entry.name);
             }
             Save();
-            GillaCloud.BoughtBundle(b.name);
+            DreafulCloud.BoughtBundle(b.name);
         }
         return true;
     }
@@ -290,7 +290,7 @@ public static class Coins
             }
             Save();
             List<string> names = list.ConvertAll(x => x.name);
-            GillaCloud.Bought(names);
+            DreafulCloud.Bought(names);
         }
         return true;
     }

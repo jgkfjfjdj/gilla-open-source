@@ -71,11 +71,11 @@ public static class Surfaces
 
     public static bool Play(AudioSource src, Collider surface, float loud, float pitchMin = 0.92f, float pitchMax = 1.08f)
     {
-        GillaSounds sounds = GillaSounds.Get();
+        DreafulSounds sounds = DreafulSounds.Get();
         if (sounds != null)
         {
             SurfaceKind kind = KindOf(surface);
-            GillaSounds.SurfaceSet set = sounds.For(kind);
+            DreafulSounds.SurfaceSet set = sounds.For(kind);
             if (set == null)
             {
                 return false;
@@ -97,7 +97,7 @@ public static class Surfaces
 
     private static SurfaceKind Find(Collider c)
     {
-        GillaSurface tag = c.GetComponentInParent<GillaSurface>();
+        DreafulSurface tag = c.GetComponentInParent<DreafulSurface>();
         if (tag != null)
         {
             return tag.kind /* ? */;

@@ -21,7 +21,7 @@ public partial class NetworkApe : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.Proxies)]
     public void RPC_BreakGlass(int pane, Vector3 at, Vector3 push)
     {
-        GillaGlass.BrokenByOther(pane, at, push);
+        DreafulGlass.BrokenByOther(pane, at, push);
     }
 
     private void Start()
@@ -46,8 +46,8 @@ public partial class NetworkApe : NetworkBehaviour
         }
 
         PollProof();
-        GillaDoor.Offer(Doors, DoorsVersion, DoorsBy);
-        GillaDoor.OfferMode(ModeShut, ModeBroken, ModeDoorsVersion, ModeDoorsBy);
+        DreafulDoor.Offer(Doors, DoorsVersion, DoorsBy);
+        DreafulDoor.OfferMode(ModeShut, ModeBroken, ModeDoorsVersion, ModeDoorsBy);
 
         NetworkString<_32> id = CloudId;
         if (!id.Equals(knownId))
@@ -56,7 +56,7 @@ public partial class NetworkApe : NetworkBehaviour
             accountId = id.Value;
         }
 
-        mutedHere = GillaMutes.IsMuted(accountId);
+        mutedHere = DreafulMutes.IsMuted(accountId);
         AudioSource vo = VoiceOut;
         if (vo != null)
         {
@@ -92,12 +92,12 @@ public partial class NetworkApe : NetworkBehaviour
                  | ((long)CosHands << 32) | ((long)CosBack << 40) | ((long)CosSkin << 48) | ((long)CosToy << 56);
         bool trusted = IdentityProven;
 
-        if (key != weighedCos || GillaOwned.Version != weighedOwned || weighedTrusted != trusted
+        if (key != weighedCos || DreafulOwned.Version != weighedOwned || weighedTrusted != trusted
             || (someHidden && recheckAt <= Time.unscaledTime))
         {
             weighedCos = key;
             weighedTrusted = trusted;
-            weighedOwned = GillaOwned.Version;
+            weighedOwned = DreafulOwned.Version;
             recheckAt = Time.unscaledTime + 2f;
             said[0] = CosHead;
             said[1] = CosFace;
@@ -107,7 +107,7 @@ public partial class NetworkApe : NetworkBehaviour
             said[5] = CosBack;
             said[6] = CosSkin;
             said[7] = CosToy;
-            int hidden = GillaOwned.Filter(said, AccountId, trusted, cos);
+            int hidden = DreafulOwned.Filter(said, AccountId, trusted, cos);
             someHidden = hidden > 0;
             long packed = 0;
             for (int i = 0; i < cos.Length; i++)
@@ -154,7 +154,7 @@ public partial class NetworkApe : NetworkBehaviour
 
         if (Monster != 0)
         {
-            GillaRip.MakeOneMore();
+            DreafulRip.MakeOneMore();
         }
 
         if (hiddenTill > 0f && hiddenTill < Time.time)
@@ -171,10 +171,10 @@ public partial class NetworkApe : NetworkBehaviour
             if (Hits == 0)
             {
                 punches = 0;
-                GillaWounds.FinishAll();
+                DreafulWounds.FinishAll();
                 if (tearing != null)
                 {
-                    GillaWounds.On(tearing).Clear();
+                    DreafulWounds.On(tearing).Clear();
                 }
             }
             seenHits = Hits;
@@ -383,9 +383,9 @@ public partial class NetworkApe : NetworkBehaviour
             }
         }
 
-        if (sentName != GillaName.Current)
+        if (sentName != DreafulName.Current)
         {
-            sentName = GillaName.Current;
+            sentName = DreafulName.Current;
             Nick = sentName;
         }
         if (sentId != NetworkBootstrap.PlayerId)
@@ -401,20 +401,20 @@ public partial class NetworkApe : NetworkBehaviour
             AuthSig = sentAuthSig ?? "";
         }
 
-        int level = GillaLevel.Level;
+        int level = DreafulLevel.Level;
         if (level > 65534)
         {
             level = 65535;
         }
         LevelNow = (ushort)Mathf.Max(level, 0);
 
-        Doors = GillaDoor.Mask;
-        DoorsVersion = GillaDoor.Version;
-        DoorsBy = GillaDoor.By;
-        ModeShut = GillaDoor.ModeShut;
-        ModeBroken = GillaDoor.ModeBroken;
-        ModeDoorsVersion = GillaDoor.ModeVersion;
-        ModeDoorsBy = GillaDoor.ModeBy;
+        Doors = DreafulDoor.Mask;
+        DoorsVersion = DreafulDoor.Version;
+        DoorsBy = DreafulDoor.By;
+        ModeShut = DreafulDoor.ModeShut;
+        ModeBroken = DreafulDoor.ModeBroken;
+        ModeDoorsVersion = DreafulDoor.ModeVersion;
+        ModeDoorsBy = DreafulDoor.ModeBy;
         Monster = (byte)MonsterPlayer.Current;
         Size = MonsterPlayer.ApeSize;
         Title = (byte)NameTitles.Shown;
@@ -446,8 +446,8 @@ public partial class NetworkApe : NetworkBehaviour
         CosBack = Cosmetics.In(CosmeticSlot.Back);
         CosSkin = Cosmetics.In(CosmeticSlot.Skin);
         CosToy = Cosmetics.In(CosmeticSlot.Toy);
-        ToyHeld = GillaToys.NetState;
-        NoPunches = !GillaPlayerPunching.On;
+        ToyHeld = DreafulToys.NetState;
+        NoPunches = !DreafulPlayerPunching.On;
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]

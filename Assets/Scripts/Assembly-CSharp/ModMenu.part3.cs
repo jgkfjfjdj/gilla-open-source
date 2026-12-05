@@ -203,10 +203,10 @@ public partial class ModMenu : MonoBehaviour
         tex.wrapMode = TextureWrapMode.Clamp;
         tex.name = "ModMenu Board";
         Color32[] px = new Color32[h * w];
-        GillaBoardLook.Clear(px, w, h);
+        DreafulBoardLook.Clear(px, w, h);
         if (dots)
         {
-            GillaBoardLook.Frame(px, w, h, 3);
+            DreafulBoardLook.Frame(px, w, h, 3);
         }
         tex.SetPixels32(px);
         tex.Apply(false, false);
@@ -220,7 +220,7 @@ public partial class ModMenu : MonoBehaviour
         tex.wrapMode = TextureWrapMode.Clamp;
         tex.name = "ModMenu Frame Dots";
         Color32[] px = new Color32[h * w];
-        GillaBoardLook.Frame(px, w, h, 3);
+        DreafulBoardLook.Frame(px, w, h, 3);
         for (int i = 0; i < px.Length; i++)
         {
             if (px[i].a != 0)
@@ -308,7 +308,7 @@ public partial class ModMenu : MonoBehaviour
             return;
         }
         showSize = !showSize;
-        PlayerPrefs.SetInt("Gilla.ModMenu.ShowSize", showSize ? 1 : 0);
+        PlayerPrefs.SetInt("Dreaful.ModMenu.ShowSize", showSize ? 1 : 0);
         Rebuild();
         toast = showSize ? "SIZE MENU" : "OP MENU";
         toastUntil = Time.unscaledTime + 2.2f;

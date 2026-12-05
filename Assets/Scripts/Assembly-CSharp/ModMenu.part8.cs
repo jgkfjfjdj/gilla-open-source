@@ -14,10 +14,10 @@ public partial class ModMenu : MonoBehaviour
         OpGlow = new Color(0.86f, 0.06f, 0.13f, 1f);
         OpGlow2 = new Color(0.95f, 0.32f, 0.62f, 1f);
         SimpleOff = new Color(0.078431375f, 0.078431375f, 0.078431375f, 1f);
-        float on = GillaBoardLook.PickedBand.r / 255f;
+        float on = DreafulBoardLook.PickedBand.r / 255f;
         SimpleOn = new Color(on, on, on, 1f);
         SimpleBox = new Color(0.47058824f, 0.47058824f, 0.47058824f, 1f);
-        float boxOn = GillaBoardLook.Solid.r / 255f;
+        float boxOn = DreafulBoardLook.Solid.r / 255f;
         SimpleBoxOn = new Color(boxOn, boxOn, boxOn, 1f);
         SimpleWhere = new Color(0.74509805f, 0.74509805f, 0.74509805f, 1f);
         KnobOff = new Color(0.43137255f, 0.43137255f, 0.43137255f, 1f);
@@ -73,7 +73,7 @@ public partial class ModMenu : MonoBehaviour
         offColliders = new List<Collider>();
         dropped = new List<GameObject>();
         frozenAnims = new Dictionary<Animator, float>();
-        stilled = new List<GillaAtmosphere>();
+        stilled = new List<DreafulAtmosphere>();
         markers = new Dictionary<UnityEngine.Object, Marker>();
         lines = new Dictionary<UnityEngine.Object, LineRenderer>();
         gone = new List<UnityEngine.Object>();
@@ -258,25 +258,25 @@ public partial class ModMenu : MonoBehaviour
 
     private void BuildPages_b__147_22()
     {
-        GillaSpawnables s = GillaSpawnables.Get();
+        DreafulSpawnables s = DreafulSpawnables.Get();
         SpawnItem(s != null ? s.dynamite : null, "DYNAMITE - TOP BUTTON LIGHTS IT");
     }
 
     private void BuildPages_b__147_23()
     {
-        GillaSpawnables s = GillaSpawnables.Get();
+        DreafulSpawnables s = DreafulSpawnables.Get();
         SpawnItem(s != null ? s.egg : null, "EGG - THROW IT");
     }
 
     private void BuildPages_b__147_24()
     {
-        GillaSpawnables s = GillaSpawnables.Get();
+        DreafulSpawnables s = DreafulSpawnables.Get();
         SpawnItem(s != null ? s.bearTrap : null, "BEAR TRAP - SETS WHEN IT LIES FLAT");
     }
 
     private void BuildPages_b__147_25()
     {
-        GillaSpawnables s = GillaSpawnables.Get();
+        DreafulSpawnables s = DreafulSpawnables.Get();
         SpawnItem(s != null ? s.pickaxe : null, "PICKAXE");
     }
 
@@ -346,8 +346,8 @@ public partial class ModMenu : MonoBehaviour
         {
             Coins.Add(coins);
             Coins.AddBoltsHere(bolts);
-            GillaLevel.Add(xp);
-            GillaCloud.OwnerGave(coins, bolts, xp);
+            DreafulLevel.Add(xp);
+            DreafulCloud.OwnerGave(coins, bolts, xp);
             msg = "+" + shown.ToString("N0") + unit;
         }
         toast = msg;

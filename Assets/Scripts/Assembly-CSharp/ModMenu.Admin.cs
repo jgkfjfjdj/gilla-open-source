@@ -1,4 +1,4 @@
-// Redux addition (not in the original game): the owner menu's admin pages.
+// DreafulApes addition (not in the original game): the owner menu's admin pages.
 // Pick a player in the room, then ban, grant or inspect them. Every action is carried out by
 // the server (CloudScript "Admin"), which first checks that the caller's account is an owner;
 // the menu only asks and shows the answer.
@@ -10,7 +10,7 @@ public partial class ModMenu
 {
     private int adminPick;
     private string adminInfoFor;
-    private GillaCloud.Reply adminInfo;
+    private DreafulCloud.Reply adminInfo;
 
     private NetworkApe AdminTarget()
     {
@@ -35,7 +35,7 @@ public partial class ModMenu
         return a == NetworkApe.Local ? name + " (YOU)" : name;
     }
 
-    private GillaCloud.Reply AdminKnown()
+    private DreafulCloud.Reply AdminKnown()
     {
         NetworkApe a = AdminTarget();
         if (a == null || adminInfo == null || adminInfoFor != a.AccountId) return null;
@@ -44,13 +44,13 @@ public partial class ModMenu
 
     private bool AdminHas(string marker)
     {
-        GillaCloud.Reply r = AdminKnown();
+        DreafulCloud.Reply r = AdminKnown();
         return r != null && r.owned != null && Array.IndexOf(r.owned, marker) >= 0;
     }
 
-    private string AdminNumber(Func<GillaCloud.Reply, int> pick)
+    private string AdminNumber(Func<DreafulCloud.Reply, int> pick)
     {
-        GillaCloud.Reply r = AdminKnown();
+        DreafulCloud.Reply r = AdminKnown();
         return r == null ? "?" : pick(r).ToString("N0");
     }
 
@@ -68,7 +68,7 @@ public partial class ModMenu
             Toast("THAT PLAYER HAS NO ACCOUNT YET");
             return;
         }
-        GillaCloud.Admin(action, id, args,
+        DreafulCloud.Admin(action, id, args,
             reply =>
             {
                 if (!string.IsNullOrEmpty(reply.refused))
@@ -116,7 +116,7 @@ public partial class ModMenu
         Setting(p, "COINS", () => AdminNumber(r => r.coins), () => AdminDo("info", null));
         Setting(p, "BOLTS", () => AdminNumber(r => r.bolts), () => AdminDo("info", null));
         Setting(p, "XP", () => AdminNumber(r => r.xp), () => AdminDo("info", null));
-        Setting(p, "BANNED", () => { GillaCloud.Reply r = AdminKnown(); return r == null ? "?" : (r.banned ? "YES" : "NO"); }, () => AdminDo("info", null));
+        Setting(p, "BANNED", () => { DreafulCloud.Reply r = AdminKnown(); return r == null ? "?" : (r.banned ? "YES" : "NO"); }, () => AdminDo("info", null));
 
         p = AddPage("BAN");
         Setting(p, "PLAYER", AdminName, () => { adminPick++; AdminDo("info", null); });
@@ -149,9 +149,9 @@ public partial class ModMenu
             NetworkBootstrap b = NetworkBootstrap.Instance;
             return b != null && b.Runner != null && b.Runner.IsRunning ? (b.Runner.IsSharedModeMasterClient ? "YOU" : "SOMEONE ELSE") : "NO ROOM";
         }, () => { });
-        Setting(p, "ACCOUNT", () => GillaCloud.SignedIn ? "SIGNED IN" : (string.IsNullOrEmpty(GillaCloud.Problem) ? "SIGNING IN" : "NOT SIGNED IN"), () => { });
+        Setting(p, "ACCOUNT", () => DreafulCloud.SignedIn ? "SIGNED IN" : (string.IsNullOrEmpty(DreafulCloud.Problem) ? "SIGNING IN" : "NOT SIGNED IN"), () => { });
         Setting(p, "YOUR ID", () => string.IsNullOrEmpty(NetworkBootstrap.PlayerId) ? "NONE" : NetworkBootstrap.PlayerId, () => { });
         Setting(p, "BUILD", () => Application.version + " / " + Application.unityVersion, () => { });
-        Action(p, "REFRESH MY ACCOUNT", () => { GillaCloud.SyncNow(); Toast("ASKED THE SERVER"); }, null);
+        Action(p, "REFRESH MY ACCOUNT", () => { DreafulCloud.SyncNow(); Toast("ASKED THE SERVER"); }, null);
     }
 }

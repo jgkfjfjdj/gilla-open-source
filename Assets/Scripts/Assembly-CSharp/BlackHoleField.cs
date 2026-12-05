@@ -106,7 +106,7 @@ public class BlackHoleField : MonoBehaviour
         {
             if (mine)
             {
-                GillaToys.Back();
+                DreafulToys.Back();
             }
             Destroy(gameObject);
         }
@@ -120,7 +120,7 @@ public class BlackHoleField : MonoBehaviour
         }
         Vector3 center = transform.position;
         caught.Clear();
-        foreach (GillaItem item in GillaItem.All)
+        foreach (DreafulItem item in DreafulItem.All)
         {
             if (item == null) continue;
             if (item.Mine && item.isActiveAndEnabled /* ? */)
@@ -143,7 +143,7 @@ public class BlackHoleField : MonoBehaviour
             if (rb == null) continue;
             if ((rb.position - center).sqrMagnitude < Radius * Radius)
             {
-                if (rb.isKinematic && piece.TryGetComponent<GillaCorpse>(out GillaCorpse corpse))
+                if (rb.isKinematic && piece.TryGetComponent<DreafulCorpse>(out DreafulCorpse corpse))
                 {
                     corpse.SendMessage("Loosen", SendMessageOptions.DontRequireReceiver) /* ? */;
                 }

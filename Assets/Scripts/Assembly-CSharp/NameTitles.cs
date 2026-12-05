@@ -23,9 +23,9 @@ public static class NameTitles
         ("DEV", new Color32(0x6e, 0xc3, 0xff, 0xff)),
     };
     public static readonly string[] Creators = new string[0];
-    private const string Key = "Gilla.Title";
+    private const string Key = "Dreaful.Title";
     private static int worn = -1;
-    public const string VipKey = "Gilla.TitleVipGiven";
+    public const string VipKey = "Dreaful.TitleVipGiven";
 
     public static void Adopt(string[] owned)
     {

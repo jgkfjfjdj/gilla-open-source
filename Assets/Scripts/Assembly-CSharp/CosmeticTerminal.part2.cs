@@ -106,7 +106,7 @@ public partial class CosmeticTerminal : MonoBehaviour
                 }
             }
             int total = CartTotal();
-            int hand = GillaToast.NearerHand(transform.position);
+            int hand = DreafulToast.NearerHand(transform.position);
             string label;
             bool ok;
             if (bundle == null)
@@ -129,11 +129,11 @@ public partial class CosmeticTerminal : MonoBehaviour
             if (!ok)
             {
                 Banner("NOT ENOUGH COINS", true);
-                GillaToast.NotEnough(hand, total);
+                DreafulToast.NotEnough(hand, total);
                 Play(errorSound, 0.7f);
                 return;
             }
-            GillaToast.Bought(hand, label, total);
+            DreafulToast.Bought(hand, label, total);
             if (bundle != null)
             {
                 ids = CosmeticCatalog.IdsOf(bundle);
@@ -624,7 +624,7 @@ public partial class CosmeticTerminal : MonoBehaviour
     private void Draw()
     {
         dirty = false;
-        GillaBoardLook.Clear(px, W, H);
+        DreafulBoardLook.Clear(px, W, H);
         if (1f <= awake)
         {
             DrawUi();
@@ -637,7 +637,7 @@ public partial class CosmeticTerminal : MonoBehaviour
                 style.scale = 3;
                 style.slant = 0f;
                 style.colours = new Color32[] { Dark, Dark };
-                title.DrawCentred(px, W, H, 256, 116, "GILLA-LAB", style);
+                title.DrawCentred(px, W, H, 256, 116, "DREAFUL-LAB", style);
             }
             if (0f < awake)
             {

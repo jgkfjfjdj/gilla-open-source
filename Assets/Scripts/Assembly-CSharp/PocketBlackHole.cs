@@ -176,7 +176,7 @@ public class PocketBlackHole : MonoBehaviour, IToyMove
         {
             if (by == null || by == NetworkApe.Local)
             {
-                object you = GetMember(typeof(GillaToys), null, "you") /* ? */;
+                object you = GetMember(typeof(DreafulToys), null, "you") /* ? */;
                 if (you != null)
                 {
                     Component toy = Get(you, "toy") as Component /* ? */;

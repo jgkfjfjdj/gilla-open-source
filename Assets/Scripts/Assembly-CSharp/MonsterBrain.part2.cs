@@ -31,7 +31,7 @@ public partial class MonsterBrain : MonoBehaviour
             return;
         }
 
-        if (GillaPitKill.Fallen(transform.position))
+        if (DreafulPitKill.Fallen(transform.position))
         {
             cc.enabled = false;
             transform.position = home;
@@ -754,7 +754,7 @@ public partial class MonsterBrain : MonoBehaviour
                 {
                     reach = breaksDoors ? 2.5f : 1.6f;
                 }
-                GillaDoor door = DoorInWay(goal, reach);
+                DreafulDoor door = DoorInWay(goal, reach);
                 if (door != null)
                 {
                     if (pries)
@@ -829,7 +829,7 @@ public partial class MonsterBrain : MonoBehaviour
         {
             stop = true;
         }
-        else if (speed > 0f && GillaPitKill.InRoom(ahead) && !GillaPitKill.InRoom(transform.position))
+        else if (speed > 0f && DreafulPitKill.InRoom(ahead) && !DreafulPitKill.InRoom(transform.position))
         {
             stop = true;
         }

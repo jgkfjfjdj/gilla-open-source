@@ -40,8 +40,8 @@ public class MonsterGore : ScriptableObject
     public byte[] sectionOf = new byte[0];
     public Limb[] limbs = new Limb[0];
     public Arm[] arms = new Arm[0];
-    public GillaGoreAssets.Piece[] pieces = new GillaGoreAssets.Piece[0];
-    [Tooltip("Gilla/MonsterWounded, with its flesh and noise photos: a wounded monster's skin is a copy of this.")]
+    public DreafulGoreAssets.Piece[] pieces = new DreafulGoreAssets.Piece[0];
+    [Tooltip("Dreaful/MonsterWounded, with its flesh and noise photos: a wounded monster's skin is a copy of this.")]
     public Material wound;
     public Material flesh;
     [Tooltip("It has legs (or it's on its arms, and has none).")]

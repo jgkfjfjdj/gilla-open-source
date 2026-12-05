@@ -8,8 +8,8 @@ using UnityEngine.Rendering;
 public static partial class Blood
 {
     private static Mesh s_drop;
-    private static GillaGoreAssets s_gore;
-    private static readonly ProfilerMarker BloodMark = new ProfilerMarker("Gilla.Blood");
+    private static DreafulGoreAssets s_gore;
+    private static readonly ProfilerMarker BloodMark = new ProfilerMarker("Dreaful.Blood");
     private static readonly Color Dark = new Color(0.306f, 0.02f, 0.027f, 1f);
     private static readonly Color Bright = new Color(0.612f, 0.094f, 0.075f, 1f);
     private const int IgnoreLayers = 1796;
@@ -20,7 +20,7 @@ public static partial class Blood
     private static float let;
     private static float letAt;
 
-    private static GillaGoreAssets Gore
+    private static DreafulGoreAssets Gore
     {
         get
         {
@@ -28,7 +28,7 @@ public static partial class Blood
             {
                 return s_gore;
             }
-            s_gore = Resources.Load<GillaGoreAssets>("GillaGore");
+            s_gore = Resources.Load<DreafulGoreAssets>("DreafulGore");
             return s_gore;
         }
     }
@@ -74,7 +74,7 @@ public static partial class Blood
     {
         if (s_chunks == null)
         {
-            s_chunks = typeof(GillaWounds).GetMethod("Chunks", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic, null,
+            s_chunks = typeof(DreafulWounds).GetMethod("Chunks", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic, null,
                 new Type[] { typeof(Vector3), typeof(Vector3), typeof(Mesh), typeof(Material), typeof(int), typeof(float), typeof(float), typeof(float), typeof(float) }, null);
         }
         if (s_chunks != null)
