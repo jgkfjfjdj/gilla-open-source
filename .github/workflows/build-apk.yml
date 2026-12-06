@@ -4,6 +4,7 @@
 #   UNITY_LICENSE   the full contents of your Unity license file (.ulf)
 #   UNITY_EMAIL     your Unity account's email
 #   UNITY_PASSWORD  your Unity account's password
+#   UNITY_SERIAL    only with a paid (Plus/Pro) license: its serial number, instead of UNITY_LICENSE
 # How to get the license file: https://game.ci/docs/github/activation
 #
 # Runs on every push to main, and by hand from the Actions tab ("Build APK" > Run workflow).
@@ -24,6 +25,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
+      # say plainly what's missing instead of failing deep inside the Unity step
+      - name: Check the Unity login secrets
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$UNITY_EMAIL" ] && missing="$missing UNITY_EMAIL"
+          [ -z "$UNITY_PASSWORD" ] && missing="$missing UNITY_PASSWORD"
+          [ -z "$UNITY_LICENSE" ] && [ -z "$UNITY_SERIAL" ] && missing="$missing UNITY_LICENSE(or UNITY_SERIAL)"
+          if [ -n "$missing" ]; then
+            echo "::error title=Unity license secrets missing::Add these repository secrets (Settings > Secrets and variables > Actions):$missing. See the top of .github/workflows/build-apk.yml."
+            exit 1
+          fi
+          echo "Unity login secrets are set."
+
       # the Unity image, the project and its Library don't fit on a stock runner's free disk
       - name: Free disk space
         uses: jlumbroso/free-disk-space@v1.3.1
@@ -55,6 +74,7 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           targetPlatform: Android
           unityVersion: auto
