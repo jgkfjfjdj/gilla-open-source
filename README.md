@@ -54,14 +54,14 @@ A last-ape-standing gun mode, on the game's existing Fusion networking (its own 
   - **Build:** toggle with **Y** (VR) or **Tab**. VR: **A** place, **B** next piece, **X** remove, flick the right stick to turn. Desktop: click to place, **1-9** pick, **X** remove, **R** turn. Pieces: block, wall, floor, roof, glass, pillar, ramp, a whole **house**, and a **car**. Everyone in the room sees what's built, including people who join later.
   - **Cars:** **A** (VR) or **V** to get in or out; drive with the left stick or WASD.
   - **Mining:** punch the glowing ore in the quarry (or click it) for bolts.
-  - **APE CASINO:** slots, coin flip and a prize wheel, all for bolts (never real money), plus 50 free bolts every 10 minutes.
+  - **APE CASINO:** slots, coin flip and a prize wheel, all for bolts (never real money), plus 50 free bolts every 10 minutes. The PlayFab server rolls every game, takes the bet and pays out (see *Bolts on the server* below). Big wins are announced to the whole room over Fusion.
   - **Rocket:** fly to **the Moon** (very low gravity, black sky) or **Mars** (red, dusty, a third of the gravity). Both have more valuable ore.
 - **Jetpack** (in the sandbox and in space): hold the left trigger or **G**.
 - **Flips** (anywhere): click the right stick or **B** for a backflip, the left stick or **N** for a front flip.
 - **Gore:** APE ROYALE hits spray blood and leave splats, and a knockout bursts the ape apart.
 - **Loading screen:** apes charge across a battlefield behind the loading panel and get blown up by explosions.
 
-Code: `DreafulSandbox.cs`, `DreafulCasino.cs`, `DreafulSpace.cs`, `DreafulMoves.cs`, `DreafulGoreFx.cs`, `DreafulLoadingShow.cs`, `DreafulKit.cs` and `NetworkApe.Sandbox.cs`. Everything is built in code at runtime, so no scene changes are needed.
+Code: `DreafulSandbox.cs`, `DreafulCasino.cs`, `DreafulSpace.cs`, `DreafulMoves.cs`, `DreafulGoreFx.cs`, `DreafulLoadingShow.cs`, `DreafulKit.cs` and `NetworkApe.Sandbox.cs`. Everything is built in code at runtime. The Main scene also has real **APE ROYALE** and **SANDBOX** buttons next to SPLASH, plus a **DreafulApes Features** object. Select it in the Hierarchy to switch features on or off and tune them in the Inspector (`DreafulFeatures.cs`).
 
 ## $\color{#FF6A1C}{\textsf{Online setup}}$
 
@@ -72,6 +72,18 @@ The private keys and backend aren't included. To play online, add your own free 
 | Photon Fusion app ID | `Assets/Resources/PhotonAppSettings.asset` (`AppIdFusion`) |
 | Photon Voice app ID | `Assets/Resources/PhotonAppSettings.asset` (`AppIdVoice`) |
 | PlayFab title ID | `Assets/Resources/PlayFabSharedSettings.asset` (`TitleId`) |
+
+### Bolts on the server
+
+Bolts are kept on PlayFab, not on the player's device. Upload `CloudScript/dreaful-cloudscript.js` in PlayFab Game Manager: **Automation → Cloud Script (Legacy) → Upload new revision → Save and Deploy**. Without it, the game can't save anything to the server.
+
+- **Casino:** the server rolls the slots, coin flip and wheel. It checks your balance, takes the bet, pays any win and sends back the new balance. Free bolts and their 10-minute timer are also tracked on the server.
+- **Mining:** the server pays for each rock by its tier (30 rocks a minute at most).
+- **Bolt shop:** the server checks the price before taking bolts.
+- **Other earnings:** capped at 1,500 an hour.
+- **Changing the odds or amounts:** edit the numbers at the top of the script's `BANK` section.
+- **If your title already has a script:** copy the `BANK` section into it.
+- **No title ID:** the casino plays locally with local bolts, for testing.
 
 ## $\color{#FF6A1C}{\textsf{Notes}}$
 

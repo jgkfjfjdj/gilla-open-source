@@ -27,6 +27,12 @@ public partial class DreafulCloud : MonoBehaviour
         public string[] owned;
         public int[] claimed;
         public bool banned;   // DreafulApes: only set in answers to admin look-ups
+        // DreafulApes: the casino's and the quarry's answers (the server rolls, never the game)
+        public int[] reels;   // slots: the three symbols
+        public int win;       // bolts paid out
+        public int slot;      // wheel: the segment it stopped on
+        public int side;      // coin flip: 0 BANANA, 1 BOLT
+        public int wait;      // free bolts: seconds until the next lot
     }
 
     // DreafulApes: the title comes from Assets/Resources/PlayFabSharedSettings.asset, not the
@@ -153,9 +159,10 @@ public partial class DreafulCloud : MonoBehaviour
         Enqueue(string.Concat(new string[] { "G:", coins.ToString(), ":", bolts.ToString(), ":", xp.ToString() }));
     }
 
-    public static void BoughtBundle(string name)
+    public static void BoughtBundle(string name, List<string> names = null)
     {
-        Enqueue("U:" + name);
+        // the item names go too, so a server without the catalog can still record them
+        Enqueue("U:" + name + (names != null && names.Count > 0 ? ":" + string.Join(",", names) : ""));
     }
 
     public static void Bought(List<string> names)
@@ -461,6 +468,7 @@ public partial class DreafulCloud : MonoBehaviour
         {
             function = "BuyBundle";
             args["bundle"] = parts[1];
+            if (parts.Length > 2 && parts[2].Length > 0) args["names"] = parts[2].Split(',');
         }
         else if (op[0] == 'G')
         {
@@ -481,6 +489,18 @@ public partial class DreafulCloud : MonoBehaviour
             {
                 args["skus"] = new string[] { parts[1] };
             }
+        }
+        else if (op[0] == 'M')
+        {
+            function = "Mine";
+            List<int> tiers = new List<int>();
+            tiers.Add(int.Parse(parts[1]));
+            while (count < queue.Count && queue[count][0] == 'M' && tiers.Count < 30)
+            {
+                tiers.Add(int.Parse(queue[count].Substring(2)));
+                count++;
+            }
+            args["tiers"] = tiers.ToArray();
         }
         else
         {
@@ -516,7 +536,7 @@ public partial class DreafulCloud : MonoBehaviour
         {
             ModMenuAccess.Adopt(reply.owned);
             NameTitles.Adopt(reply.owned);
-            if (queue.Count < 1 && sendingCount < 1)
+            if (queue.Count < 1 && sendingCount < 1 && !BankHolding)
             {
                 Coins.Adopt(reply.coins, reply.owned, reply.bolts);
                 if (reply.dailyGiven > 0)

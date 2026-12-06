@@ -50,4 +50,12 @@ public partial class NetworkApe
     {
         DreafulSandbox.OreHere(index);
     }
+
+    // A big APE CASINO win (game 0 slots, 1 coin flip, 2 wheel), told to the whole room. The bolts
+    // themselves were already paid by the server; this is only the show.
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_SbJackpot(byte game, int amount)
+    {
+        DreafulCasino.JackpotHere(this, game, amount);
+    }
 }

@@ -25,7 +25,7 @@ public class NetworkBootstrap : MonoBehaviour
     public NetworkObject apePrefab;
     [Tooltip("What every room's name starts with: this, the version, the kind of lobby and the code.")]
     public string roomName = "Dreaful";
-    public const int NetVersion = 41;
+    public const int NetVersion = 42;
     public const int PublicCodeLength = 5;
     public const string CodeChars = "BCDFGHJKLMNPQRSTVWXZ23456789";
     public static int TestRoomSize;

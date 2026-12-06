@@ -74,6 +74,23 @@ public static class Coins
         Save();
     }
 
+    // DreafulApes: the balance as the server has just said it is (the casino's answers)
+    public static void SetBolts(int amount)
+    {
+        Load();
+        bolts = Mathf.Max(amount, 0);
+        Save();
+    }
+
+    // DreafulApes: a rock mined out; the server pays for it by its tier (shown here at once)
+    public static void Mined(int tier, int pay)
+    {
+        Load();
+        bolts = Mathf.Max(bolts + pay, 0);
+        Save();
+        DreafulCloud.Mined(tier);
+    }
+
     public static void SpendBolts(int amount, string item)
     {
         Load();
@@ -208,7 +225,7 @@ public static class Coins
                 owned.Add(entry.name);
             }
             Save();
-            DreafulCloud.BoughtBundle(b.name);
+            DreafulCloud.BoughtBundle(b.name, list.ConvertAll(x => x.name));
         }
         return true;
     }

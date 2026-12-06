@@ -4,7 +4,12 @@
 //              pair gives your bet back. (Returns about 90% over time.)
 //   COIN FLIP  call BANANA or BOLT for 25: right doubles it, wrong loses it.
 //   WHEEL      20 a spin, eight slots: 0, 0, 0, 0, 10, 20, 40, 80 (about 94% back).
-//   FREE BOLTS 50 bolts every ten minutes, so you can always play (DreafulFeatures sets both).
+//   FREE BOLTS 50 bolts every ten minutes, so you can always play.
+// The bank decides: with a PlayFab title set, every bet goes to the server's script
+// (CloudScript/dreaful-cloudscript.js, "Casino"), which takes the bet, rolls, pays and answers with
+// your new balance; the numbers above are the script's, so change them there. Only a test build with
+// no PlayFab title plays here, with local bolts (DreafulFeatures' free-bolts settings are for that).
+// Big wins are told to everyone in the room over Fusion (NetworkApe.RPC_SbJackpot).
 using System.Collections;
 using UnityEngine;
 
@@ -113,51 +118,95 @@ public static class DreafulCasino
         }
     }
 
-    private static bool Pay(int amount, string what)
+    // What a game came out as: from the server (the bank) or, with no PlayFab title, rolled here.
+    private class Result
     {
-        if (Coins.Bolts < amount)
+        public bool done;
+        public string why = "";
+        public int[] reels;
+        public int win;
+        public int slot = -1;
+        public int side = -1;
+        public int wait;
+    }
+
+    // Can a bet of this size go in right now? Says why not on the HUD.
+    private static bool Ready(int bet)
+    {
+        if (DreafulCloud.HasBank && !DreafulCloud.BankReady)
+        {
+            DreafulSandbox.Say(DreafulCloud.BankWait);
+            return false;
+        }
+        if (Coins.Bolts < bet)
         {
             DreafulSandbox.Say("NOT ENOUGH BOLTS - MINE SOME IN THE QUARRY");
             return false;
         }
-        Coins.SpendBolts(amount, what);
         return true;
     }
 
-    private static void Win(int amount, Vector3 at)
+    // Plays a game. With the bank, the server takes the bet, rolls and pays, and sets the balance;
+    // the answer arrives a moment later (the result's 'done'). Without one it's settled here at once.
+    private static Result Ask(string game, int bet, int pick)
     {
-        if (amount <= 0) return;
-        Coins.AddBolts(amount);
-        DreafulKit.Play(DreafulKit.Ding, at, 0.8f);
-        DreafulGoreFx.Burst(at, new Color(1f, 0.85f, 0.25f), Mathf.Clamp(amount / 5, 4, 30), 4f, 1.5f, 0.06f, true);
-    }
-
-    private static void Slots(int bet)
-    {
-        if (slotBusy || !Pay(bet, "casino_slots")) return;
-        runner.StartCoroutine(SlotSpin(bet));
-    }
-
-    private static IEnumerator SlotSpin(int bet)
-    {
-        slotBusy = true;
-        int[] reel = new int[3];
-        for (int i = 0; i < 3; i++) reel[i] = Roll();
-        float end = Time.time + 1.4f;
-        while (Time.time < end)
+        Result r = new Result();
+        if (DreafulCloud.HasBank)
         {
-            slotText.text = Symbols[Random.Range(0, 5)] + "  " + Symbols[Random.Range(0, 5)] + "  " + Symbols[Random.Range(0, 5)];
-            DreafulKit.Play(DreafulKit.Click, slotText.transform.position, 0.2f);
-            yield return new WaitForSeconds(0.08f);
+            DreafulCloud.Casino(game, bet, pick,
+                reply =>
+                {
+                    r.why = reply.refused ?? "";
+                    r.reels = reply.reels;
+                    r.win = reply.win;
+                    r.slot = reply.slot;
+                    r.side = reply.side;
+                    r.wait = reply.wait;
+                    if (game == "free" && reply.wait > 0) RememberFree(reply.wait);
+                    r.done = true;
+                },
+                why =>
+                {
+                    r.why = string.IsNullOrEmpty(why) ? "the bank didn't answer" : why;
+                    r.done = true;
+                });
+            return r;
         }
-        slotText.text = Symbols[reel[0]] + "  " + Symbols[reel[1]] + "  " + Symbols[reel[2]];
-        int pay = 0;
-        if (reel[0] == reel[1] && reel[1] == reel[2]) pay = bet * (reel[0] == 0 ? 40 : 8);
-        else if (reel[0] == reel[1] || reel[1] == reel[2] || reel[0] == reel[2]) pay = bet;
-        slotText.color = pay > bet ? new Color(1f, 0.85f, 0.3f) : Color.white;
-        Win(pay, slotText.transform.position);
-        DreafulSandbox.Say(pay > bet ? "JACKPOT! +" + pay + " BOLTS" : pay > 0 ? "A PAIR: YOUR " + pay + " BACK" : "NO LUCK");
-        slotBusy = false;
+        LocalRoll(game, bet, pick, r);
+        r.done = true;
+        return r;
+    }
+
+    // the same odds as the server's script, for test builds with no PlayFab title
+    private static void LocalRoll(string game, int bet, int pick, Result r)
+    {
+        if (game == "free")
+        {
+            int wait = FreeWait();
+            if (wait > 0) { r.why = "wait"; r.wait = wait; return; }
+            RememberFree(FreeEverySeconds);
+            r.win = FreeBolts;
+            Coins.AddBoltsHere(r.win);
+            return;
+        }
+        Coins.AddBoltsHere(-bet);
+        if (game == "slots")
+        {
+            r.reels = new int[] { Roll(), Roll(), Roll() };
+            if (r.reels[0] == r.reels[1] && r.reels[1] == r.reels[2]) r.win = bet * (r.reels[0] == 0 ? 40 : 8);
+            else if (r.reels[0] == r.reels[1] || r.reels[1] == r.reels[2] || r.reels[0] == r.reels[2]) r.win = bet;
+        }
+        else if (game == "flip")
+        {
+            r.side = Random.Range(0, 2);
+            if (r.side == pick) r.win = 50;
+        }
+        else
+        {
+            r.slot = Random.Range(0, WheelPays.Length);
+            r.win = WheelPays[r.slot];
+        }
+        Coins.AddBoltsHere(r.win);
     }
 
     // 7 is rarer than the rest
@@ -167,52 +216,155 @@ public static class DreafulCasino
         return r < 12 ? 0 : 1 + (r - 12) * 4 / 88;
     }
 
+    // waits for the bank's answer while the animation runs (at most 15 seconds)
+    private static bool Waiting(Result r, float started)
+    {
+        return !r.done && Time.time < started + 15f;
+    }
+
+    private static bool Failed(Result r, TextMesh shown)
+    {
+        if (r.done && string.IsNullOrEmpty(r.why)) return false;
+        string why = r.done ? r.why : "the bank didn't answer";
+        shown.text = "TRY AGAIN";
+        shown.color = Color.white;
+        DreafulSandbox.Say("NO BET: " + why.ToUpperInvariant());
+        Debug.LogWarning("[DreafulCasino] no bet: " + why);
+        return true;
+    }
+
+    private static void Won(int amount, int bet, Vector3 at, byte game)
+    {
+        if (amount <= 0) return;
+        DreafulKit.Play(DreafulKit.Ding, at, 0.8f);
+        DreafulGoreFx.Burst(at, new Color(1f, 0.85f, 0.25f), Mathf.Clamp(amount / 5, 4, 30), 4f, 1.5f, 0.06f, true);
+        // a big win is told to everyone in the room, over Fusion
+        if (amount >= bet * 8 && amount >= 200)
+        {
+            NetworkApe me = NetworkApe.Local;
+            if (me != null && me.RoyReady) me.RPC_SbJackpot(game, amount);
+        }
+    }
+
+    // someone in the room (maybe you) won big
+    public static void JackpotHere(NetworkApe who, byte game, int amount)
+    {
+        string name = who != null && !string.IsNullOrEmpty(who.PlayerName) ? who.PlayerName.ToUpperInvariant() : "SOMEONE";
+        string where = game == 0 ? "THE SLOTS" : game == 1 ? "THE COIN FLIP" : "THE WHEEL";
+        DreafulSandbox.Say(name + " WON " + amount.ToString("N0") + " BOLTS ON " + where + "!", 4f);
+        Vector3 sign = DreafulSandbox.Origin + Spot + new Vector3(0f, 6.2f, -6.4f);
+        DreafulGoreFx.Burst(sign, new Color(1f, 0.85f, 0.25f), 30, 6f, 2f, 0.08f, true);
+        DreafulKit.Play(DreafulKit.Ding, sign, 1f);
+    }
+
+    private static void Slots(int bet)
+    {
+        if (slotBusy || !Ready(bet)) return;
+        runner.StartCoroutine(SlotSpin(bet));
+    }
+
+    private static IEnumerator SlotSpin(int bet)
+    {
+        slotBusy = true;
+        float started = Time.time;
+        Result r = Ask("slots", bet, 0);
+        slotText.color = Color.white;
+        while (Time.time < started + 1.4f || Waiting(r, started))
+        {
+            slotText.text = Symbols[Random.Range(0, 5)] + "  " + Symbols[Random.Range(0, 5)] + "  " + Symbols[Random.Range(0, 5)];
+            DreafulKit.Play(DreafulKit.Click, slotText.transform.position, 0.2f);
+            yield return new WaitForSeconds(0.08f);
+        }
+        if (Failed(r, slotText) || r.reels == null || r.reels.Length < 3)
+        {
+            slotBusy = false;
+            yield break;
+        }
+        int[] reel = r.reels;
+        slotText.text = Sym(reel[0]) + "  " + Sym(reel[1]) + "  " + Sym(reel[2]);
+        int pay = r.win;
+        slotText.color = pay > bet ? new Color(1f, 0.85f, 0.3f) : Color.white;
+        Won(pay, bet, slotText.transform.position, 0);
+        DreafulSandbox.Say(pay > bet ? "JACKPOT! +" + pay + " BOLTS" : pay > 0 ? "A PAIR: YOUR " + pay + " BACK" : "NO LUCK");
+        slotBusy = false;
+    }
+
+    private static string Sym(int i)
+    {
+        return Symbols[Mathf.Clamp(i, 0, Symbols.Length - 1)];
+    }
+
     private static void Flip(int call)
     {
-        if (flipBusy || !Pay(25, "casino_flip")) return;
+        if (flipBusy || !Ready(25)) return;
         runner.StartCoroutine(FlipSpin(call));
     }
 
     private static IEnumerator FlipSpin(int call)
     {
         flipBusy = true;
-        int side = Random.Range(0, 2);
-        for (int i = 0; i < 10; i++)
+        float started = Time.time;
+        Result r = Ask("flip", 25, call);
+        int i = 0;
+        while (i < 10 || Waiting(r, started))
         {
             flipText.text = i % 2 == 0 ? "BANANA" : "BOLT";
+            i++;
             yield return new WaitForSeconds(0.09f);
         }
-        flipText.text = side == 0 ? "BANANA" : "BOLT";
-        bool won = side == call;
-        if (won) Win(50, flipText.transform.position);
-        DreafulSandbox.Say(won ? "YOU CALLED IT! +50" : "WRONG CALL");
+        if (Failed(r, flipText) || r.side < 0)
+        {
+            flipBusy = false;
+            yield break;
+        }
+        flipText.text = r.side == 0 ? "BANANA" : "BOLT";
+        bool won = r.win > 0;
+        Won(r.win, 25, flipText.transform.position, 1);
+        DreafulSandbox.Say(won ? "YOU CALLED IT! +" + r.win : "WRONG CALL");
         flipBusy = false;
     }
 
     private static void Wheel()
     {
-        if (wheelBusy || !Pay(20, "casino_wheel")) return;
+        if (wheelBusy || !Ready(20)) return;
         runner.StartCoroutine(WheelSpin());
     }
 
     private static IEnumerator WheelSpin()
     {
         wheelBusy = true;
-        int slot = Random.Range(0, 8);
-        float from = wheel.localEulerAngles.z;
-        // the segment under the pointer (at the top) is the one at -slot*45 degrees
-        float to = 360f * 4f + (-slot * 45f) - (from % 360f) + from;
+        float started = Time.time;
+        Result r = Ask("wheel", 20, 0);
+        wheelText.text = "";
+        // spin freely until the answer is in
+        float angle = wheel.localEulerAngles.z;
+        while (Time.time < started + 0.6f || Waiting(r, started))
+        {
+            angle -= 540f * Time.deltaTime;
+            wheel.localRotation = Quaternion.Euler(0f, 0f, angle);
+            yield return null;
+        }
+        if (Failed(r, wheelText) || r.slot < 0)
+        {
+            wheelBusy = false;
+            yield break;
+        }
+        // then slow down onto the segment it landed on: the one at -slot*45 degrees sits under
+        // the pointer at the top. At least one more full turn, always going the same way.
+        float target = -r.slot * 45f;
+        float to = angle - 360f - Mathf.Repeat(angle - target, 360f);
+        float from = angle;
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime / 3f;
+            t += Time.deltaTime / 2.4f;
             float e = 1f - Mathf.Pow(1f - Mathf.Clamp01(t), 3f);
             wheel.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(from, to, e));
             yield return null;
         }
-        int pay = WheelPays[slot];
+        int pay = r.win;
         wheelText.text = pay > 0 ? "WON " + pay + "!" : "NOTHING";
-        Win(pay, wheel.position);
+        Won(pay, 20, wheel.position, 2);
         wheelBusy = false;
     }
 
@@ -224,18 +376,47 @@ public static class DreafulCasino
         return (int)Mathf.Max(0, at - now);
     }
 
+    // when free bolts come round again (the server's word, with a bank; shown on the board)
+    private static void RememberFree(int seconds)
+    {
+        PlayerPrefs.SetString(FreeKey, (System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() + seconds).ToString());
+        PlayerPrefs.Save();
+    }
+
+    private static bool freeBusy;
+
     private static void Free()
     {
+        if (freeBusy) return;
         int wait = FreeWait();
         if (wait > 0)
         {
             DreafulSandbox.Say(string.Format("FREE BOLTS AGAIN IN {0}:{1:00}", wait / 60, wait % 60));
             return;
         }
-        PlayerPrefs.SetString(FreeKey, (System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() + FreeEverySeconds).ToString());
-        PlayerPrefs.Save();
-        Win(FreeBolts, freeText.transform.position);
-        DreafulSandbox.Say("+" + FreeBolts + " FREE BOLTS");
+        if (!Ready(0)) return;
+        runner.StartCoroutine(FreeAsk());
+    }
+
+    private static IEnumerator FreeAsk()
+    {
+        freeBusy = true;
+        float started = Time.time;
+        Result r = Ask("free", 0, 0);
+        while (Waiting(r, started)) yield return null;
+        freeBusy = false;
+        if (r.done && r.wait > 0 && r.win <= 0)
+        {
+            DreafulSandbox.Say(string.Format("FREE BOLTS AGAIN IN {0}:{1:00}", r.wait / 60, r.wait % 60));
+            yield break;
+        }
+        if (!r.done || !string.IsNullOrEmpty(r.why))
+        {
+            DreafulSandbox.Say("NO FREE BOLTS: " + (r.done ? r.why : "the bank didn't answer").ToUpperInvariant());
+            yield break;
+        }
+        Won(r.win, r.win, freeText.transform.position, 3);
+        DreafulSandbox.Say("+" + r.win + " FREE BOLTS");
     }
 }
 

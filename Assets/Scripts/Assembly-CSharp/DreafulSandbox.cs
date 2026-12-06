@@ -842,7 +842,9 @@ public class DreafulSandbox : MonoBehaviour
         if (ore.hp > 0) return;
         Break(ore);
         int pay = OrePay[ore.tier];
-        Coins.AddBolts(pay);
+        // the server pays for the rock by its tier (CloudScript "Mine"); it shows here at once
+        if (DreafulCloud.HasBank) Coins.Mined(ore.tier, pay);
+        else Coins.AddBoltsHere(pay);
         Say("+" + pay + " BOLTS (" + OreName[ore.tier] + ")    YOU HAVE " + Coins.BoltsText);
         DreafulKit.Play(DreafulKit.Ding, ore.pos, 0.6f);
         NetworkApe me = NetworkApe.Local;
