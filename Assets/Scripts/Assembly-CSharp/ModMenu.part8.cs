@@ -366,6 +366,7 @@ public partial class ModMenu : MonoBehaviour
     private void BuildPages_b__147_55() { Join(NetworkBootstrap.Lobby.Monster, ""); }
     private void BuildPages_b__147_56() { Join(NetworkBootstrap.Lobby.Splash, ""); }
     private void JoinRoyale() { Join(NetworkBootstrap.Lobby.Royale, ""); }
+    private void JoinSandbox() { Join(NetworkBootstrap.Lobby.Sandbox, ""); }
 
     private string BuildPages_b__147_57() { return PlaceNames[(int)place]; }
 

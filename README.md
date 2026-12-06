@@ -48,6 +48,21 @@ A last-ape-standing gun mode, on the game's existing Fusion networking (its own 
 - **Shoot:** VR, right trigger. Desktop, left mouse or **F** (aims at the middle of the screen).
 - Code: `DreafulRoyale.cs` (arena, match, guns, HUD) and `NetworkApe.Royale.cs` (what's synced). The arena is built in code at runtime, so no scene changes are needed.
 
+## $\color{#FF6A1C}{\textsf{SANDBOX, space and more}}$
+
+- **SANDBOX lobby** (green button by the mode buttons, the mod menu, or **F8**): a big island to mess around on.
+  - **Build:** toggle with **Y** (VR) or **Tab**. VR: **A** place, **B** next piece, **X** remove, flick the right stick to turn. Desktop: click to place, **1-9** pick, **X** remove, **R** turn. Pieces: block, wall, floor, roof, glass, pillar, ramp, a whole **house**, and a **car**. Everyone in the room sees what's built, including people who join later.
+  - **Cars:** **A** (VR) or **V** to get in or out; drive with the left stick or WASD.
+  - **Mining:** punch the glowing ore in the quarry (or click it) for bolts.
+  - **APE CASINO:** slots, coin flip and a prize wheel, all for bolts (never real money), plus 50 free bolts every 10 minutes.
+  - **Rocket:** fly to **the Moon** (very low gravity, black sky) or **Mars** (red, dusty, a third of the gravity). Both have more valuable ore.
+- **Jetpack** (in the sandbox and in space): hold the left trigger or **G**.
+- **Flips** (anywhere): click the right stick or **B** for a backflip, the left stick or **N** for a front flip.
+- **Gore:** APE ROYALE hits spray blood and leave splats, and a knockout bursts the ape apart.
+- **Loading screen:** apes charge across a battlefield behind the loading panel and get blown up by explosions.
+
+Code: `DreafulSandbox.cs`, `DreafulCasino.cs`, `DreafulSpace.cs`, `DreafulMoves.cs`, `DreafulGoreFx.cs`, `DreafulLoadingShow.cs`, `DreafulKit.cs` and `NetworkApe.Sandbox.cs`. Everything is built in code at runtime, so no scene changes are needed.
+
 ## $\color{#FF6A1C}{\textsf{Online setup}}$
 
 The private keys and backend aren't included. To play online, add your own free IDs:

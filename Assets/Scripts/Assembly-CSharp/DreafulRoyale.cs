@@ -183,7 +183,8 @@ public class DreafulRoyale : MonoBehaviour
                 me.RoyaleGun = 0;
                 me.RoyaleDirector = false;
             }
-            if (nearArena && haveHome && (KillCam.Local == null || !KillCam.Local.Busy))
+            bool elsewhere = boot != null && boot.Going == NetworkBootstrap.Lobby.Sandbox;
+            if (nearArena && haveHome && !elsewhere && (KillCam.Local == null || !KillCam.Local.Busy))
             {
                 DreafulTeleport.To(homeFeet, Vector3.forward);
             }
@@ -461,6 +462,11 @@ public class DreafulRoyale : MonoBehaviour
         if (Instance == null || ape == null) return;
         NetworkApe by = killer != default(PlayerRef) && killer != ape.Owner ? NetworkApe.Find(killer) : null;
         string victim = NameOf(ape);
+        // a knockout is messy: the ape bursts (the real body comes back at the deck)
+        if (ape.head != null && ape != NetworkApe.Local)
+        {
+            DreafulGoreFx.Gib(ape.head.position, ape.color != null ? ape.color.furColor : new Color(0.4f, 0.2f, 0.5f));
+        }
         Instance.Say(by != null ? NameOf(by) + " KNOCKED OUT " + victim : victim + " WAS TAKEN BY THE STORM");
         NetworkApe me = NetworkApe.Local;
         if (by != null && by == me && me.RoyReady && me.RoyaleIn == match && match != 0)
@@ -469,11 +475,12 @@ public class DreafulRoyale : MonoBehaviour
         }
     }
 
-    public static void ShotHere(Vector3 from, Vector3 to, byte gun)
+    public static void ShotHere(Vector3 from, Vector3 to, byte gun, bool blood)
     {
         if (Instance == null) return;
         Instance.Tracer(from, to, Guns[Mathf.Clamp(gun, 1, Guns.Length - 1)].colour);
         Instance.Bang(from, gun);
+        if (blood) DreafulGoreFx.Blood(to, to - from, 8);
     }
 
     private static string NameOf(NetworkApe ape)
@@ -579,7 +586,8 @@ public class DreafulRoyale : MonoBehaviour
             }
             Vector3 end = muzzle + dir * best;
             Tracer(drawFrom, end, g.colour);
-            me.RPC_RoyShot(drawFrom, end, gunKind);
+            if (target != null) DreafulGoreFx.Blood(end, dir, head ? 14 : 8);
+            me.RPC_RoyShot(drawFrom, end, gunKind, target != null);
         }
         Bang(drawFrom, gunKind);
         Buzz(0.3f, 0.04f);

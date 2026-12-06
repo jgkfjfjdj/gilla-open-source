@@ -68,9 +68,9 @@ public partial class NetworkApe
 
     // This ape fired: everyone else draws the shot.
     [Rpc(RpcSources.StateAuthority, RpcTargets.Proxies)]
-    public void RPC_RoyShot(Vector3 from, Vector3 to, byte gun)
+    public void RPC_RoyShot(Vector3 from, Vector3 to, byte gun, NetworkBool blood)
     {
-        DreafulRoyale.ShotHere(from, to, gun);
+        DreafulRoyale.ShotHere(from, to, gun, blood);
     }
 
     // Asked of the director: may this player have crate i?
