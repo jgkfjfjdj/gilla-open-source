@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 public class DreafulFurMap : MonoBehaviour
 {
     private static readonly Dictionary<Mesh, Mesh> done = new Dictionary<Mesh, Mesh>();
-    private static readonly HashSet<int> seen = new HashSet<int>();
+    private static readonly HashSet<Object> seen = new HashSet<Object>();   // by reference (GetInstanceID is obsolete in Unity 6.3)
     private static Shader fur;
     private float next;
 
@@ -35,13 +35,13 @@ public class DreafulFurMap : MonoBehaviour
         if (fur == null) return;
         foreach (SkinnedMeshRenderer r in FindObjectsByType<SkinnedMeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (!seen.Add(r.GetInstanceID()) || !UsesFur(r)) continue;
+            if (!seen.Add(r) || !UsesFur(r)) continue;
             Mesh m = Baked(r.sharedMesh);
             if (m != null) r.sharedMesh = m;
         }
         foreach (MeshFilter f in FindObjectsByType<MeshFilter>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (!seen.Add(f.GetInstanceID())) continue;
+            if (!seen.Add(f)) continue;
             Renderer r = f.GetComponent<Renderer>();
             if (r == null || !UsesFur(r)) continue;
             Mesh m = Baked(f.sharedMesh);

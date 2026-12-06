@@ -184,7 +184,7 @@ public class DreafulMoves : MonoBehaviour
             Vector3 back = Flat(ape.head.forward);
             f.transform.position = ape.head.position - back * 0.28f - Vector3.up * 0.55f;
             f.transform.rotation = Quaternion.LookRotation(back, Vector3.up);
-            float flicker = 0.75f + 0.5f * Mathf.PerlinNoise(Time.time * 18f, ape.GetInstanceID());
+            float flicker = 0.75f + 0.5f * Mathf.PerlinNoise(Time.time * 18f, (ape.GetHashCode() & 1023) * 0.37f);
             for (int i = 0; i < f.transform.childCount; i++)
             {
                 Transform c = f.transform.GetChild(i);
