@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 public class DreafulFurMap : MonoBehaviour
 {
     private static readonly Dictionary<Mesh, Mesh> done = new Dictionary<Mesh, Mesh>();
-    private static readonly HashSet<Object> seen = new HashSet<Object>();   // by reference (GetInstanceID is obsolete in Unity 6.3)
+    private static readonly HashSet<UnityEngine.Object> seen = new HashSet<UnityEngine.Object>();   // by reference (GetInstanceID is obsolete in Unity 6.3)
     private static Shader fur;
     private float next;
 
