@@ -31,6 +31,7 @@ public class DreafulRoyale : MonoBehaviour
     public const byte Fight = 3;
     public const byte Over = 4;
 
+    public static bool Enabled = true;
     public static int LeastPlayers = 2;
     public static float CountdownSeconds = 10f;
     public static float FightSeconds = 210f;
@@ -143,7 +144,7 @@ public class DreafulRoyale : MonoBehaviour
         GorillaLocomotion.Player player = GorillaLocomotion.Player.Instance;
         if (player == null || player.headCollider == null) return;
         if (arena == null) Build(player);
-        if (Time.unscaledTime >= nextButtonLook)
+        if (Enabled && Time.unscaledTime >= nextButtonLook)
         {
             nextButtonLook = Time.unscaledTime + 2f;
             MakeButton();
@@ -157,7 +158,7 @@ public class DreafulRoyale : MonoBehaviour
             haveHome = true;
         }
 
-        if (!XRSettings.isDeviceActive && Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame)
+        if (Enabled && !XRSettings.isDeviceActive && Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame)
         {
             JoinLobby();
         }

@@ -25,6 +25,7 @@ public class DreafulSandbox : MonoBehaviour
 {
     public static readonly Vector3 Origin = new Vector3(-1600f, 12f, 0f);
     public const float Half = 90f;
+    public static bool Enabled = true;
     public static int MostPiecesEach = 250;
 
     public const byte KindBox = 0;
@@ -173,7 +174,7 @@ public class DreafulSandbox : MonoBehaviour
         GorillaLocomotion.Player player = GorillaLocomotion.Player.Instance;
         if (player == null || player.headCollider == null) return;
         if (world == null) Build();
-        if (Time.unscaledTime >= nextButtonLook)
+        if (Enabled && Time.unscaledTime >= nextButtonLook)
         {
             nextButtonLook = Time.unscaledTime + 2f;
             DreafulKit.CloneModeButton("SANDBOX", "SANDBOX", new Color(0.35f, 1f, 0.45f), arrive, 2);
@@ -187,7 +188,7 @@ public class DreafulSandbox : MonoBehaviour
             haveHome = true;
         }
 
-        if (DreafulKit.KeyDown(Key.F8)) DreafulKit.JoinLobby(NetworkBootstrap.Lobby.Sandbox);
+        if (Enabled && DreafulKit.KeyDown(Key.F8)) DreafulKit.JoinLobby(NetworkBootstrap.Lobby.Sandbox);
 
         NetworkBootstrap boot = NetworkBootstrap.Instance;
         NetworkRunner runner = boot != null ? boot.Runner : null;

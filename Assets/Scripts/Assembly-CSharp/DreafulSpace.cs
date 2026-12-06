@@ -18,6 +18,8 @@ public static class DreafulSpace
     public const float WorldHalf = 100f;
 
     public static bool Flying { get; private set; }
+    public static float MoonGravity = 1.62f;
+    public static float MarsGravity = 3.71f;
 
     private enum Place { Earth, Moon, Mars }
 
@@ -438,13 +440,13 @@ public static class DreafulSpace
         switch (p)
         {
             case Place.Moon:
-                Physics.gravity = new Vector3(0f, -1.62f, 0f);
+                Physics.gravity = new Vector3(0f, -MoonGravity, 0f);
                 RenderSettings.fog = false;
                 RenderSettings.ambientLight = new Color(0.35f, 0.35f, 0.4f);
                 if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black; }
                 break;
             case Place.Mars:
-                Physics.gravity = new Vector3(0f, -3.71f, 0f);
+                Physics.gravity = new Vector3(0f, -MarsGravity, 0f);
                 RenderSettings.fog = true;
                 RenderSettings.fogMode = FogMode.Exponential;
                 RenderSettings.fogColor = new Color(0.78f, 0.5f, 0.32f);

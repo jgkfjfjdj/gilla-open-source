@@ -4,7 +4,7 @@
 //              pair gives your bet back. (Returns about 90% over time.)
 //   COIN FLIP  call BANANA or BOLT for 25: right doubles it, wrong loses it.
 //   WHEEL      20 a spin, eight slots: 0, 0, 0, 0, 10, 20, 40, 80 (about 94% back).
-//   FREE BOLTS 50 bolts every ten minutes, so you can always play.
+//   FREE BOLTS 50 bolts every ten minutes, so you can always play (DreafulFeatures sets both).
 using System.Collections;
 using UnityEngine;
 
@@ -21,6 +21,8 @@ public static class DreafulCasino
     };
     private static readonly int[] WheelPays = { 0, 10, 0, 20, 0, 40, 0, 80 };
     private const string FreeKey = "Dreaful.Casino.FreeAt";
+    public static int FreeBolts = 50;
+    public static int FreeEverySeconds = 600;
 
     private static CasinoRunner runner;
     private static TextMesh balance, slotText, flipText, wheelText, freeText;
@@ -98,7 +100,7 @@ public static class DreafulCasino
         // FREE BOLTS, by the door
         Vector3 f = o + new Vector3(-6.5f, 0f, -5.4f);
         freeText = DreafulKit.Text(root, f + new Vector3(0f, 2.1f, -0.2f), Vector3.back, "", 0.22f, Color.white);
-        KitButton.Make(root, f + new Vector3(0f, 1.4f, -0.3f), Vector3.back, new Vector3(1.4f, 0.4f, 0.15f), "FREE 50 BOLTS", new Color(0.4f, 1f, 0.5f), Free);
+        KitButton.Make(root, f + new Vector3(0f, 1.4f, -0.3f), Vector3.back, new Vector3(1.4f, 0.4f, 0.15f), "FREE " + FreeBolts + " BOLTS", new Color(0.4f, 1f, 0.5f), Free);
     }
 
     public static void Tick()
@@ -230,10 +232,10 @@ public static class DreafulCasino
             DreafulSandbox.Say(string.Format("FREE BOLTS AGAIN IN {0}:{1:00}", wait / 60, wait % 60));
             return;
         }
-        PlayerPrefs.SetString(FreeKey, (System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 600).ToString());
+        PlayerPrefs.SetString(FreeKey, (System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() + FreeEverySeconds).ToString());
         PlayerPrefs.Save();
-        Win(50, freeText.transform.position);
-        DreafulSandbox.Say("+50 FREE BOLTS");
+        Win(FreeBolts, freeText.transform.position);
+        DreafulSandbox.Say("+" + FreeBolts + " FREE BOLTS");
     }
 }
 

@@ -46,6 +46,7 @@ public class DreafulLoadingShow : MonoBehaviour
 
     private static void Try()
     {
+        if (PlayerPrefs.GetInt(DreafulFeatures.LoadingShowKey, 1) == 0) return;
         DreafulLoading loading = FindAnyObjectByType<DreafulLoading>();
         if (loading == null || FindAnyObjectByType<DreafulLoadingShow>() != null) return;
         GameObject go = new GameObject("DreafulLoadingShow");

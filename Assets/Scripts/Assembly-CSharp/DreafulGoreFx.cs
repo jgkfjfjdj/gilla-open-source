@@ -6,6 +6,7 @@ using UnityEngine;
 
 public static class DreafulGoreFx
 {
+    public static bool Gore = true;
     public static int MostBits = 260;
     public static int MostSplats = 70;
     private const int IgnoreRaycast = 2;
@@ -38,6 +39,7 @@ public static class DreafulGoreFx
     // Blood: a red spray along 'way', drops, and splats where it lands.
     public static void Blood(Vector3 at, Vector3 way, int amount)
     {
+        if (!Gore) { Burst(at, new Color(1f, 0.85f, 0.4f), Mathf.Max(2, amount / 3), 3f, 0.5f, 0.04f, true); return; }
         Burst(at, BloodRed, amount, 3.5f, 1.6f, 0.05f);
         Vector3 dir = way.sqrMagnitude > 1e-4f ? way.normalized : Vector3.up;
         for (int i = 0; i < amount / 2; i++)
@@ -60,6 +62,7 @@ public static class DreafulGoreFx
     // A flat stain on whatever is under 'above'.
     public static void Splat(Vector3 above, float size)
     {
+        if (!Gore) return;
         RaycastHit hit;
         if (!Physics.Raycast(above + Vector3.up * 0.5f, Vector3.down, out hit, 4f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return;
         GameObject s = DreafulKit.Shape(null, DreafulKit.Cylinder, hit.point + hit.normal * 0.012f,
@@ -74,6 +77,7 @@ public static class DreafulGoreFx
     // An ape bursting: chunks of fur, a skull-coloured head chunk, and a lot of blood.
     public static void Gib(Vector3 head, Color fur)
     {
+        if (!Gore) { Burst(head, new Color(1f, 0.85f, 0.4f), 12, 4f, 0.8f, 0.05f, true); return; }
         Vector3 chest = head - Vector3.up * 0.5f;
         Burst(chest, fur, 22, 5.5f, 3.5f, 0.13f);
         Burst(head, new Color(0.92f, 0.88f, 0.8f), 4, 4f, 3f, 0.08f);

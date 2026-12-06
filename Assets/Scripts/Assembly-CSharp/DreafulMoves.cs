@@ -15,6 +15,8 @@ public class DreafulMoves : MonoBehaviour
 {
     public static DreafulMoves Instance { get; private set; }
 
+    public static bool FlipsOn = true;
+    public static bool JetpackOn = true;
     public static float FlipSeconds = 0.62f;
     public static float FlipUp = 5.4f;
     public static float FuelSeconds = 3.5f;
@@ -60,7 +62,7 @@ public class DreafulMoves : MonoBehaviour
         get
         {
             NetworkBootstrap boot = NetworkBootstrap.Instance;
-            return boot != null && boot.Going == NetworkBootstrap.Lobby.Sandbox;
+            return JetpackOn && boot != null && boot.Going == NetworkBootstrap.Lobby.Sandbox;
         }
     }
 
@@ -69,7 +71,7 @@ public class DreafulMoves : MonoBehaviour
         GorillaLocomotion.Player player = GorillaLocomotion.Player.Instance;
         if (player == null || player.headCollider == null) return;
 
-        if (!flipping && !Stuck)
+        if (FlipsOn && !flipping && !Stuck)
         {
             bool back = DreafulKit.XRDown(XRNode.RightHand, UnityEngine.XR.CommonUsages.primary2DAxisClick) || DreafulKit.KeyDown(Key.B);
             bool front = DreafulKit.XRDown(XRNode.LeftHand, UnityEngine.XR.CommonUsages.primary2DAxisClick) || DreafulKit.KeyDown(Key.N);
