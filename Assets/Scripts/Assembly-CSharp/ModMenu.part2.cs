@@ -114,6 +114,7 @@ public partial class ModMenu : MonoBehaviour
             Action(p, "REGULAR LOBBY", BuildPages_b__147_54, null);
             Action(p, "MONSTER LOBBY", BuildPages_b__147_55, null);
             Action(p, "SPLASH LOBBY", BuildPages_b__147_56, null);
+            Action(p, "ROYALE LOBBY", JoinRoyale, null);
 
             p = AddPage("MENU");
             Setting(p, "SITS", BuildPages_b__147_57, BuildPages_b__147_58);

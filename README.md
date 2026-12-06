@@ -39,6 +39,15 @@ DreafulApes is a VR monster-horror ape game for Quest and PC.
 | Left mouse, Z, C | Grip (both, left, right) |
 | Q / E | Reach the left / right hand forward |
 
+## $\color{#FF6A1C}{\textsf{APE ROYALE (gun battle royale)}}$
+
+A last-ape-standing gun mode, on the game's existing Fusion networking (its own lobby, `ROYALE`).
+
+- **Get in:** press the purple **APE ROYALE** button next to the DON'T SPLASH button, pick **ROYALE LOBBY** in the mod menu, or press **F7** on desktop. You wait on the sky deck above the arena.
+- **The match:** at 2+ apes a 10 s countdown starts, then everyone drops in round the edge with a **BLASTER**. Glowing crates give a better gun (SCATTER, LONGSHOT or BUZZER) and +25 HP. A pink storm ring closes in; outside it you lose health. Get knocked out and you go back up to the deck to watch. Last ape standing wins.
+- **Shoot:** VR, right trigger. Desktop, left mouse or **F** (aims at the middle of the screen).
+- Code: `DreafulRoyale.cs` (arena, match, guns, HUD) and `NetworkApe.Royale.cs` (what's synced). The arena is built in code at runtime, so no scene changes are needed.
+
 ## $\color{#FF6A1C}{\textsf{Online setup}}$
 
 The private keys and backend aren't included. To play online, add your own free IDs:
