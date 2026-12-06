@@ -36,6 +36,18 @@ if [ -n "${UNITY_SERIAL:-}" ]; then
     -returnlicense -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" || true
 fi
 
+# show the important lines on the run's summary page too
+note() {
+  f="$1"; [ -f "$f" ] || return 0
+  grep -iE "licens|entitle|serial|sign.?in|login|token|error CS|BuildFailed|Exception|\[DreafulBuild\]|abort|fatal" "$f" \
+    | grep -viE "password" | grep -v "^\s*$" | tail -9 | while IFS= read -r line; do
+      line="${line//%/%25}"; line="${line//$'\r'/}"
+      echo "::warning title=$(basename "$f")::${line:0:400}"
+    done
+}
+note logs/activate.log
+note logs/build.log
+
 if [ ! -f build/Android/DreafulApes.apk ]; then
   echo "::error title=No APK::the Unity build didn't make an APK (exit code $code); see the unity-logs artifact"
   exit 1
