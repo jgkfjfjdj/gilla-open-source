@@ -1,0 +1,71 @@
+# Builds the Android (Quest) APK with GameCI and uploads it as a downloadable artifact.
+#
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   UNITY_LICENSE   the full contents of your Unity license file (.ulf)
+#   UNITY_EMAIL     your Unity account's email
+#   UNITY_PASSWORD  your Unity account's password
+# How to get the license file: https://game.ci/docs/github/activation
+#
+# Runs on every push to main, and by hand from the Actions tab ("Build APK" > Run workflow).
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      # the Unity image, the project and its Library don't fit on a stock runner's free disk
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          unityVersion: auto
+          buildName: DreafulApes
+          androidExportType: androidPackage
+          versioning: None
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DreafulApes-apk
+          path: build/Android/*.apk
+          if-no-files-found: error
+          retention-days: 14
