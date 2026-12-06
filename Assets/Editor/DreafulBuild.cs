@@ -9,7 +9,17 @@ using UnityEngine;
 
 public static class DreafulBuild
 {
-    public const string Output = "D:/DreafulUnity/Build/DreafulApes.apk";
+    public const string DefaultOutput = "D:/DreafulUnity/Build/DreafulApes.apk";
+
+    // the build server (GitHub Actions) sets DREAFUL_APK_OUT to put the APK somewhere else
+    public static string Output
+    {
+        get
+        {
+            string env = System.Environment.GetEnvironmentVariable("DREAFUL_APK_OUT");
+            return string.IsNullOrEmpty(env) ? DefaultOutput : env;
+        }
+    }
 
     [MenuItem("Dreaful/Build Quest APK")]
     public static void Apk()
@@ -48,8 +58,9 @@ public static class DreafulBuild
                 foreach (var m in step.messages)
                     if (m.type == LogType.Error || m.type == LogType.Exception)
                         Debug.LogError("[DreafulBuild] " + step.name + ": " + m.content);
+            if (Application.isBatchMode) EditorApplication.Exit(1);
         }
-        else
+        else if (!Application.isBatchMode)
         {
             EditorUtility.RevealInFinder(Output);
         }

@@ -1,11 +1,13 @@
-# Builds the Android (Quest) APK with GameCI and uploads it as a downloadable artifact.
+# Builds the Android (Quest) APK in Unity's official Linux editor image and uploads it as a
+# downloadable artifact. Sideload it with SideQuest or adb (it's signed with the debug key).
 #
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
-#   UNITY_LICENSE   the full contents of your Unity license file (.ulf)
 #   UNITY_EMAIL     your Unity account's email
 #   UNITY_PASSWORD  your Unity account's password
-#   UNITY_SERIAL    only with a paid (Plus/Pro) license: its serial number, instead of UNITY_LICENSE
-# How to get the license file: https://game.ci/docs/github/activation
+#   UNITY_SERIAL    optional: a paid (Plus/Pro) license's serial
+#   UNITY_LICENSE   optional: the contents of a Unity_lic.ulf file from a computer
+# With only the email and password, the editor signs in with your account and asks Unity for its
+# free Personal license. The account must not have two-step sign-in turned on.
 #
 # Runs on every push to main, and by hand from the Actions tab ("Build APK" > Run workflow).
 name: Build APK
@@ -19,41 +21,39 @@ concurrency:
   group: build-apk-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.3.27f1-android-3
+
 jobs:
   android:
     name: Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
-      # say plainly what's missing instead of failing deep inside the Unity step
       - name: Check the Unity login secrets
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
           missing=""
           [ -z "$UNITY_EMAIL" ] && missing="$missing UNITY_EMAIL"
           [ -z "$UNITY_PASSWORD" ] && missing="$missing UNITY_PASSWORD"
-          [ -z "$UNITY_LICENSE" ] && [ -z "$UNITY_SERIAL" ] && missing="$missing UNITY_LICENSE(or UNITY_SERIAL)"
           if [ -n "$missing" ]; then
-            echo "::error title=Unity license secrets missing::Add these repository secrets (Settings > Secrets and variables > Actions):$missing. See the top of .github/workflows/build-apk.yml."
+            echo "::error title=Unity secrets missing::Add these repository secrets (Settings > Secrets and variables > Actions):$missing"
             exit 1
           fi
-          echo "Unity login secrets are set."
 
       # the Unity image, the project and its Library don't fit on a stock runner's free disk
       - name: Free disk space
         uses: jlumbroso/free-disk-space@v1.3.1
         with:
-          tool-cache: false
+          tool-cache: true
           android: true
           dotnet: true
           haskell: true
           large-packages: true
           docker-images: true
-          swap-storage: true
+          swap-storage: false
 
       - name: Check out
         uses: actions/checkout@v4
@@ -64,23 +64,42 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: Library-Android-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}
+          key: Library-Android-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
           restore-keys: |
+            Library-Android-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}-
             Library-Android-
 
-      - name: Build
-        uses: game-ci/unity-builder@v4
+      - name: Pull the Unity editor image
+        run: |
+          docker pull "$UNITY_IMAGE" || { UNITY_IMAGE="${UNITY_IMAGE%-3}-4"; echo "UNITY_IMAGE=$UNITY_IMAGE" >> "$GITHUB_ENV"; docker pull "$UNITY_IMAGE"; }
+          df -h /
+
+      - name: Sign in to Unity and build
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          mkdir -p build/Android logs
+          docker run --rm \
+            -e UNITY_EMAIL -e UNITY_PASSWORD -e UNITY_SERIAL -e UNITY_LICENSE \
+            -e DREAFUL_APK_OUT=/project/build/Android/DreafulApes.apk \
+            -v "$GITHUB_WORKSPACE":/project -w /project \
+            "$UNITY_IMAGE" bash .github/unity-build.sh
+
+      - name: Make the files ours again
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE" || true
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          targetPlatform: Android
-          unityVersion: auto
-          buildName: DreafulApes
-          androidExportType: androidPackage
-          versioning: None
+          name: unity-logs
+          path: logs/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
