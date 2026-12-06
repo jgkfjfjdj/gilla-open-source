@@ -1,5 +1,6 @@
 // ShiftAuth, from the community fixes repo (ShiftAuthentication.cs), renamed for DreafulApes.
 // Inert while NetworkBootstrap.ShiftAuthNeeded is false and there is no dev key: nothing calls it.
+// It talks to no server unless ServerUrl is set, and it never closes the game.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -261,8 +262,6 @@ public static class ShiftAuth
 
 	private const int LockoutSeconds = 120;
 
-	private const string LockKey = "sa_lock_until";
-
 	public static bool IsLoggedIn;
 
 	public static bool IsOffline;
@@ -289,19 +288,11 @@ public static class ShiftAuth
 
 	public static event Action OnSessionLost;
 
-	private static readonly byte[] cipherKey = Encoding.UTF8.GetBytes("sw_ext_k3y_2026_shift");
-
-	private static readonly byte[] hostCipher = new byte[26]
-	{
-		0x1B, 0x03, 0x2B, 0x15, 0x0B, 0x4E, 0x70, 0x44, 0x52, 0x09, 0x36, 0x1C, 0x43, 0x5A, 0x5F, 0x39,
-		0x07, 0x1B, 0x01, 0x07, 0x17, 0x18, 0x59, 0x31, 0x00, 0x0C
-	};
-
-	private static readonly byte[] hostFingerprint = new byte[8] { 0x3D, 0x9B, 0x34, 0x84, 0x45, 0x83, 0xCB, 0x6C };
+	// Your own auth server, e.g. "https://auth.example.com". Empty: no server, nothing is sent anywhere.
+	// (The original file hid the old game's server here, XOR-scrambled; that has been taken out.)
+	public static string ServerUrl = "";
 
 	private static string baseUrl;
-
-	private static bool hostBad;
 
 	private static bool started;
 
@@ -349,10 +340,6 @@ public static class ShiftAuth
 			{
 				return false;
 			}
-			if (hostBad)
-			{
-				return false;
-			}
 			if (trustState < 0)
 			{
 				trustState = (!Tampered()) ? 1 : 0;
@@ -384,18 +371,6 @@ public static class ShiftAuth
 
 	private static bool Boot(Action<Outcome> done)
 	{
-		if (IsLockedOut(out var remaining))
-		{
-			Debug.LogWarning("[shiftauth] locked out for " + remaining + "s after a security violation.");
-			done?.Invoke(new Outcome
-			{
-				Success = false,
-				Error = "locked_out",
-				Kind = FailKind.SecurityViolation
-			});
-			CloseGame(2f);
-			return false;
-		}
 		if (started)
 		{
 			done?.Invoke(new Outcome
@@ -420,51 +395,11 @@ public static class ShiftAuth
 		}
 	}
 
-	private static bool IsLockedOut(out int remaining)
+	// A security violation just signs you out (no lock-out, and the game is never closed).
+	private static void SignOutAfterViolation()
 	{
-		remaining = 0;
-		long until = 0L;
-		try
-		{
-			long.TryParse(PlayerPrefs.GetString("sa_lock_until", "0"), out until);
-		}
-		catch
-		{
-		}
-		long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-		if (until > now)
-		{
-			remaining = (int)(until - now);
-		}
-		return until > now;
-	}
-
-	private static void LockAndClose()
-	{
-		long until = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 120;
-		try
-		{
-			PlayerPrefs.SetString("sa_lock_until", until.ToString());
-			PlayerPrefs.Save();
-		}
-		catch
-		{
-		}
 		IsLoggedIn = false;
 		IsOffline = true;
-		CloseGame(2f);
-	}
-
-	private static void CloseGame(float grace)
-	{
-		EnsureDriver();
-		driver.StartCoroutine(CloseRoutine(grace));
-	}
-
-	private static IEnumerator CloseRoutine(float grace)
-	{
-		yield return new WaitForSecondsRealtime(grace);
-		UnityEngine.Application.Quit();
 	}
 
 	private static IEnumerator Startup(Action<Outcome> done)
@@ -624,27 +559,9 @@ public static class ShiftAuth
 
 	private static string Server()
 	{
-		if (baseUrl != null)
+		if (baseUrl == null && !string.IsNullOrEmpty(ServerUrl))
 		{
-			return baseUrl;
-		}
-		char[] chars = new char[hostCipher.Length];
-		for (int i = 0; i < hostCipher.Length; i++)
-		{
-			chars[i] = (char)(hostCipher[i] ^ cipherKey[i % cipherKey.Length]);
-		}
-		baseUrl = new string(chars);
-		using (SHA256 sha = SHA256.Create())
-		{
-			byte[] digest = sha.ComputeHash(Encoding.UTF8.GetBytes(baseUrl));
-			for (int j = 0; j < hostFingerprint.Length; j++)
-			{
-				if (digest[j] != hostFingerprint[j])
-				{
-					hostBad = true;
-					break;
-				}
-			}
+			baseUrl = ServerUrl.TrimEnd('/');
 		}
 		return baseUrl;
 	}
@@ -733,6 +650,11 @@ public static class ShiftAuth
 
 	private static IEnumerator PlainPost(string path, string body, Action<bool, string> done)
 	{
+		if (Server() == null)
+		{
+			done(false, null);
+			yield break;
+		}
 		using (UnityWebRequest request = new UnityWebRequest(Server() + path, "POST"))
 		{
 			request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body));
@@ -747,6 +669,11 @@ public static class ShiftAuth
 
 	private static IEnumerator SignedPost(string path, string body, Action<bool, string> done, bool verifyReply = false)
 	{
+		if (Server() == null)
+		{
+			done(false, null);
+			yield break;
+		}
 		Init();
 		float t = 0f;
 		while (sending && t < 20f)
